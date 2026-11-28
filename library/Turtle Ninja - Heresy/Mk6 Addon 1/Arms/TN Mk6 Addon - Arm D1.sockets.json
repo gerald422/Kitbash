@@ -4,51 +4,6 @@
  "category": "Arms",
  "sockets": [
   {
-   "type": "Pad L",
-   "name": "TN Mk6 Addon - Arm D1_socket_Pad L",
-   "matrix": [
-    0.960885,
-    0.049585,
-    0.272472,
-    7.907067,
-    -0.259407,
-    -0.183419,
-    0.948192,
-    12.319078,
-    0.096993,
-    -0.981784,
-    -0.163381,
-    8.85023,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "display_type": "ARROWS",
-   "display_size": 1.8484963178634644,
-   "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from MarFil Assault - Arm 2B R, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     6.546909809112549,
-     5.505754470825195,
-     7.581471920013428
-    ],
-    [
-     6.126331806182861,
-     5.777637958526611,
-     12.853538513183594
-    ],
-    [
-     8.463111877441406,
-     10.74543285369873,
-     9.991803169250488
-    ]
-   ]
-  },
-  {
    "type": "Hand L",
    "name": "TN Mk6 Addon - Arm D1_socket_Hand L",
    "matrix": [
@@ -73,6 +28,59 @@
    "display_size": 1.2323309183120728,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "Mk6_Arm_D_1_socket_Pad L",
+   "matrix": [
+    0.981894653,
+    0.076056893,
+    -0.173489625,
+    5.845110964,
+    0.165226871,
+    0.104065892,
+    0.980751838,
+    11.441476637,
+    0.0926471,
+    -0.991658231,
+    0.089614695,
+    10.105015401,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Turtle Ninja - Heresy/Librarian Custom/Arms/TN Librarian - Arm R",
+     "lands": 0.559
+    }
    }
   }
  ],

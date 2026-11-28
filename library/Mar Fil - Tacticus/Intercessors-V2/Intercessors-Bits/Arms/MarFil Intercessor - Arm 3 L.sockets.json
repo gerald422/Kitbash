@@ -3,31 +3,6 @@
  "part": "59-Arm-3-L",
  "sockets": [
   {
-   "type": "Pad L",
-   "name": "59-Arm-3-L_socket_Pad L",
-   "matrix": [
-    0.74555,
-    -0.079719,
-    0.661665,
-    0.39759,
-    0.181991,
-    0.979438,
-    -0.087059,
-    -0.830218,
-    -0.641119,
-    0.185323,
-    0.74473,
-    4.024312,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "props": {
-    "tiow_from": "cut intercessor arm pad spot, sure (write_joints Nov 20)"
-   }
-  },
-  {
    "type": "Hand L",
    "name": "MarFil Intercessor - Arm 3 L_socket_Hand L",
    "matrix": [
@@ -52,6 +27,59 @@
    "display_size": 1.0388355255126953,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "59-Arm-3-L_socket_Pad L",
+   "matrix": [
+    0.997400004,
+    -0.071827825,
+    0.005880525,
+    -1.992779637,
+    0.071091377,
+    0.967188056,
+    -0.243911679,
+    -1.165012572,
+    0.011833223,
+    0.243695494,
+    0.969779759,
+    4.308643408,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.73
+    }
    }
   }
  ],

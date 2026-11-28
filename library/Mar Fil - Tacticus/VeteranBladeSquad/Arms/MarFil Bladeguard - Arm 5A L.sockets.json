@@ -3,51 +3,6 @@
  "part": "44-Arm-5-A-Mirrored",
  "sockets": [
   {
-   "type": "Pad L",
-   "name": "MarFil Bladeguard - Arm 5A L_socket_Pad L",
-   "matrix": [
-    0.958866403,
-    -0.204130612,
-    0.197247226,
-    -0.754409781,
-    0.265658643,
-    0.400526672,
-    -0.876928757,
-    -2.66500598,
-    0.100004909,
-    0.893257841,
-    0.438279649,
-    1.637908557,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "display_type": "ARROWS",
-   "display_size": 1.9302937984466553,
-   "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from MarFil Intercessor - Arm 5 R, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     -2.391709141,
-     -2.307932084,
-     -0.95155155
-    ],
-    [
-     -1.18857161,
-     1.394100344,
-     2.340714226
-    ],
-    [
-     -1.535839391,
-     4.083752856,
-     -3.116932202
-    ]
-   ]
-  },
-  {
    "type": "Hand L",
    "name": "MarFil Bladeguard - Arm 5A L_socket_Hand L",
    "matrix": [
@@ -72,6 +27,59 @@
    "display_size": 1.2868626117706299,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "44-Arm-5-A-Mirrored_socket_Pad L",
+   "matrix": [
+    0.956950745,
+    0.016870909,
+    -0.289758505,
+    -2.52310376,
+    -0.267584336,
+    0.438030476,
+    -0.858213582,
+    -2.37271983,
+    0.112444479,
+    0.898802021,
+    0.423688215,
+    1.079337191,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.801
+    }
    }
   }
  ],

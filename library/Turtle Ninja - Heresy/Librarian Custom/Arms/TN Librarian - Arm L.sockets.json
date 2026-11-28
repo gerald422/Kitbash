@@ -31,30 +31,55 @@
   },
   {
    "type": "Pad L",
-   "name": "Arm_Left_socket_Pad L~kit",
+   "name": "Arm_Left_socket_Pad L",
    "matrix": [
-    -0.799996,
-    -0.121194,
-    -0.587638,
-    23.415938,
-    -0.3136,
-    0.919424,
-    0.237306,
-    12.683102,
-    0.511529,
-    0.374127,
-    -0.773542,
-    17.927103,
+    -0.943449524,
+    -0.331506504,
+    -0.002269318,
+    26.141211211,
+    -0.317137073,
+    0.900519708,
+    0.297472547,
+    13.552248669,
+    -0.096571045,
+    0.281369146,
+    -0.954729052,
+    16.580306076,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 2.0,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from MarFil Assault - Power Fist B5 L, turned about the shoulder joint to this arm's pose (was '')"
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Turtle Ninja - Heresy/Librarian Custom/Arms/TN Librarian - Arm R",
+     "lands": 0.419
+    }
    }
   }
  ],

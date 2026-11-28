@@ -3,50 +3,6 @@
  "part": "Mk10 Left Arm Bent A 1",
  "sockets": [
   {
-   "type": "Pad L",
-   "name": "TN Mk10 Assault - Arm Bent A1 L_socket_Pad L",
-   "matrix": [
-    0.8422005772590637,
-    -0.17518772184848785,
-    0.509909451007843,
-    7.885746002197266,
-    -0.4271225929260254,
-    0.3603719472885132,
-    0.829275906085968,
-    10.393908500671387,
-    -0.32903599739074707,
-    -0.9162102937698364,
-    0.2286788374185562,
-    9.114495277404785,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "display_type": "ARROWS",
-   "display_size": 1.7386070489883423,
-   "props": {
-    "tiow_anchor": "copied"
-   },
-   "points": [
-    [
-     4.9244489669799805,
-     7.01291036605835,
-     5.923643112182617
-    ],
-    [
-     5.837031841278076,
-     5.135671138763428,
-     10.69633960723877
-    ],
-    [
-     7.885746002197266,
-     10.393908500671387,
-     9.114495277404785
-    ]
-   ]
-  },
-  {
    "type": "Hand L",
    "name": "TN Mk10 Assault - Arm Bent A1 L_socket_Hand L",
    "matrix": [
@@ -71,6 +27,59 @@
    "display_size": 1.1590713262557983,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "Mk10 Left Arm Bent A 1_socket_Pad L",
+   "matrix": [
+    0.995301535,
+    0.006788173,
+    -0.096588123,
+    5.189433665,
+    0.094378642,
+    0.154876141,
+    0.983417381,
+    10.450466913,
+    0.021634645,
+    -0.987910998,
+    0.153506741,
+    9.144509352,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Turtle Ninja - Tacticus/Mk10 Assault Intercessor + Jumppack Addon/Arms/TN Mk10 Assault - Arm A1 R",
+     "lands": 0.544
+    }
    }
   }
  ],

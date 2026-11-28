@@ -6,25 +6,53 @@
    "type": "Pad L",
    "name": "98-Gun-4-B-Mirrored_socket_Pad L",
    "matrix": [
-    0.919202,
-    0.147508,
-    0.365113,
-    -0.203823,
-    0.183587,
-    0.659732,
-    -0.728732,
-    -1.980194,
-    -0.34837,
-    0.736881,
-    0.579347,
-    1.545614,
+    0.955870635,
+    0.208106433,
+    -0.207372816,
+    -2.643583987,
+    -0.293609312,
+    0.701331559,
+    -0.649560274,
+    -1.269217242,
+    0.010260528,
+    0.681781402,
+    0.731484654,
+    1.93546111,
     0.0,
     0.0,
     0.0,
     1.0
    ],
    "props": {
-    "tiow_from": "cut Assault Arm Pad spot, sure (write_joints Nov 20)"
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 1.0
+    }
    }
   }
  ],

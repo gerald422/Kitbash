@@ -4,51 +4,6 @@
  "category": "Arms",
  "sockets": [
   {
-   "type": "Pad L",
-   "name": "TN Mk6 Addon - Arm C1_socket_Pad L",
-   "matrix": [
-    0.850792,
-    -0.295397,
-    0.434616,
-    8.171943,
-    -0.393862,
-    0.189064,
-    0.899515,
-    11.57792,
-    -0.347884,
-    -0.93648,
-    0.044509,
-    10.753367,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "display_type": "ARROWS",
-   "display_size": 1.7812538146972656,
-   "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from MarFil Outrider - Arm With Handle F R, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     5.597992420196533,
-     9.729293823242188,
-     11.414734840393066
-    ],
-    [
-     7.467665195465088,
-     7.830753326416016,
-     7.046469211578369
-    ],
-    [
-     6.951108932495117,
-     5.1053924560546875,
-     11.141096115112305
-    ]
-   ]
-  },
-  {
    "type": "Hand L",
    "name": "TN Mk6 Addon - Arm C1_socket_Hand L",
    "matrix": [
@@ -73,6 +28,59 @@
    "display_size": 1.1875026226043701,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "Mk6_Arm_C_1_socket_Pad L",
+   "matrix": [
+    0.995643975,
+    0.067649097,
+    -0.064156707,
+    6.231033174,
+    0.066034928,
+    -0.025893337,
+    0.997482618,
+    11.814429606,
+    0.06581751,
+    -0.997373288,
+    -0.030248017,
+    9.647831035,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Turtle Ninja - Heresy/Librarian Custom/Arms/TN Librarian - Arm R",
+     "lands": 0.365
+    }
    }
   }
  ],

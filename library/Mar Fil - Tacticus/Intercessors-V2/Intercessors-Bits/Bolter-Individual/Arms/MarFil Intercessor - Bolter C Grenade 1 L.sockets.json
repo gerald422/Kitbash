@@ -3,31 +3,6 @@
  "part": "130-Bolter-C-Grenade-1-L",
  "sockets": [
   {
-   "type": "Pad L",
-   "name": "130-Bolter-C-Grenade-1-L_socket_Pad L",
-   "matrix": [
-    0.917141,
-    0.16954,
-    0.360703,
-    -0.433543,
-    0.311419,
-    0.259969,
-    -0.914022,
-    -3.675445,
-    -0.248734,
-    0.950616,
-    0.18563,
-    0.728285,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "props": {
-    "tiow_from": "cut intercessor arm pad spot, sure (write_joints Nov 20)"
-   }
-  },
-  {
    "type": "Hand L",
    "name": "130-Bolter-C-Grenade-1-L_socket_Hand L",
    "matrix": [
@@ -50,6 +25,59 @@
    ],
    "props": {
     "tiow_from": "cut intercessor arm wrist a, sure (write_joints Nov 20)"
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "130-Bolter-C-Grenade-1-L_socket_Pad L",
+   "matrix": [
+    0.944509042,
+    0.040940608,
+    -0.325925209,
+    -2.697997072,
+    -0.32724529,
+    0.20343377,
+    -0.922782574,
+    -3.132270667,
+    0.028525865,
+    0.97823215,
+    0.205541221,
+    0.806030495,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.759
+    }
    }
   }
  ],

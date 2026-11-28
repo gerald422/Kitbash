@@ -3,50 +3,6 @@
  "part": "52-Arm-9-A-Mirrored",
  "sockets": [
   {
-   "type": "Pad L",
-   "name": "MarFil Bladeguard - Arm 9A L_socket_Pad L",
-   "matrix": [
-    0.933519789,
-    -0.19830255,
-    0.298691793,
-    -0.402608179,
-    0.051375188,
-    0.898501992,
-    0.43595262,
-    1.089167487,
-    -0.354825698,
-    -0.391625104,
-    0.848957236,
-    3.046430672,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "display_type": "ARROWS",
-   "display_size": 2.046591281890869,
-   "props": {
-    "tiow_anchor": "copied"
-   },
-   "points": [
-    [
-     -2.378327239,
-     2.081705288,
-     -2.007828554
-    ],
-    [
-     -1.27330108,
-     -2.925130378,
-     0.1744732
-    ],
-    [
-     -0.402608179,
-     1.089167487,
-     3.046430672
-    ]
-   ]
-  },
-  {
    "type": "Hand L",
    "name": "MarFil Bladeguard - Arm 9A L_socket_Hand L",
    "matrix": [
@@ -71,6 +27,59 @@
    "display_size": 1.364394187927246,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "52-Arm-9-A-Mirrored_socket_Pad L",
+   "matrix": [
+    0.988869098,
+    0.039217118,
+    -0.143525689,
+    -2.266007389,
+    0.049212336,
+    0.82413762,
+    0.564250083,
+    2.041806237,
+    0.140413071,
+    -0.565032032,
+    0.813033457,
+    2.624432611,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/Intercessors-V2/Intercessors-Bits/Arms/MarFil Intercessor - Arm 5 R",
+     "lands": 0.483
+    }
    }
   }
  ],

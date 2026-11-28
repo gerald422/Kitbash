@@ -4,51 +4,6 @@
  "category": "Arms",
  "sockets": [
   {
-   "type": "Pad L",
-   "name": "TN Mk6 Addon - Arm B1_socket_Pad L",
-   "matrix": [
-    0.957301,
-    -0.100686,
-    0.270991,
-    7.750702,
-    -0.278447,
-    -0.069121,
-    0.957961,
-    11.211394,
-    -0.077722,
-    -0.992515,
-    -0.094205,
-    9.323657,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "display_type": "ARROWS",
-   "display_size": 2.167325973510742,
-   "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from MarFil Veteran - Arm E, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     6.355170249938965,
-     5.482902526855469,
-     7.044342994689941
-    ],
-    [
-     6.095348358154297,
-     5.829488754272461,
-     12.811826705932617
-    ],
-    [
-     8.45125961303711,
-     10.849621772766113,
-     9.85240650177002
-    ]
-   ]
-  },
-  {
    "type": "Hand L",
    "name": "TN Mk6 Addon - Arm B1_socket_Hand L",
    "matrix": [
@@ -73,6 +28,59 @@
    "display_size": 1.444883942604065,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "Mk6_Arm_B_1_socket_Pad L",
+   "matrix": [
+    0.998755725,
+    0.022493169,
+    -0.044505948,
+    6.686974929,
+    0.044131758,
+    0.016877581,
+    0.99888368,
+    11.895239045,
+    0.02321899,
+    -0.999605881,
+    0.015862583,
+    10.536618515,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Turtle Ninja - Heresy/Mk7-8 Assault Intercessors Addon 1/Arms/TN Mk7-8 Assault - Mk7 Arm Single A1",
+     "lands": 0.473
+    }
    }
   }
  ],

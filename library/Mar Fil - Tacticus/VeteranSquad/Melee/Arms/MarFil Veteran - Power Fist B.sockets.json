@@ -6,25 +6,53 @@
    "type": "Pad L",
    "name": "140-PowerFist-B_socket_Pad L",
    "matrix": [
-    0.767953,
-    0.303473,
-    0.564049,
-    -0.327645,
-    0.149683,
-    0.771215,
-    -0.618726,
-    -2.40279,
-    -0.622771,
-    0.559581,
-    0.546832,
-    2.622614,
+    0.927234154,
+    0.373957671,
+    -0.019805954,
+    -2.917857376,
+    -0.325306775,
+    0.778148434,
+    -0.537272337,
+    -1.704805777,
+    -0.185503047,
+    0.504619482,
+    0.843176493,
+    3.575787663,
     0.0,
     0.0,
     0.0,
     1.0
    ],
    "props": {
-    "tiow_from": "cut Assault Arm Pad spot, sure (write_joints Nov 20)"
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.971
+    }
    }
   }
  ],

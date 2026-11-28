@@ -32,30 +32,55 @@
   },
   {
    "type": "Pad L",
-   "name": "LM_L_Arm_socket_Pad L~kit",
+   "name": "LM_L_Arm_socket_Pad L",
    "matrix": [
-    0.887739,
-    0.05412,
-    0.457154,
-    -4.199734,
-    -0.403991,
-    0.56769,
-    0.717298,
-    10.334118,
-    -0.220702,
-    -0.82146,
-    0.525827,
-    11.005361,
+    0.921796908,
+    0.263170335,
+    -0.284660969,
+    -6.84639975,
+    0.056037795,
+    0.636117805,
+    0.769555735,
+    10.855072789,
+    0.383602397,
+    -0.725325386,
+    0.571622995,
+    11.123530074,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 2.0,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from TN Mk10 Assault - Arm Bent B2 L, turned about the shoulder joint to this arm's pose (was '')"
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Turtle Ninja - Heresy/Legion Moritat/Arms/TN Moritat - LM Arm R",
+     "lands": 0.729
+    }
    }
   }
  ],

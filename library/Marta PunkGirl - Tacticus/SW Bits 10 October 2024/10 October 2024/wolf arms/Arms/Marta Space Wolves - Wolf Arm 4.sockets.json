@@ -56,48 +56,56 @@
   },
   {
    "type": "Pad L",
-   "name": "Marta Space Wolves - Wolf Arm 4_socket_Pad L",
+   "name": "wolf_arm_4_socket_Pad L",
    "matrix": [
-    -0.963616,
-    0.129225,
-    -0.233977,
-    26.114921,
-    -0.264925,
-    -0.577973,
-    0.771857,
-    7.525792,
-    -0.03549,
-    0.805759,
-    0.591179,
-    2.661834,
+    -0.952506342,
+    -0.102866878,
+    0.286618213,
+    27.240769722,
+    0.277948492,
+    0.090827187,
+    0.956292669,
+    7.379137971,
+    -0.124403367,
+    0.990541513,
+    -0.057921697,
+    1.133912051,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 1.6938869953155518,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from MarFil Intercessor - Pyreblaster 9B, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     25.713335037231445,
-     1.3011640310287476,
-     3.0822441577911377
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
     ],
-    [
-     27.379703521728516,
-     1.9844038486480713,
-     -0.7645411491394043
-    ],
-    [
-     26.982553482055664,
-     7.0689616203308105,
-     1.6679883003234863
-    ]
-   ]
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/Apothecary/Arms/Marta Apothecary - Apoth Arm With Gun Aim On Angle R",
+     "lands": 0.617
+    }
+   }
   }
  ],
  "original": {

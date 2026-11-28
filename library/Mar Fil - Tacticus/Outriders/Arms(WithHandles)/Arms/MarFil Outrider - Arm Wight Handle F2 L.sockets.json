@@ -3,31 +3,6 @@
  "part": "12-ArmWightHandle-Left-F-2",
  "sockets": [
   {
-   "type": "Pad L",
-   "name": "12-ArmWightHandle-Left-F-2_socket_Pad L",
-   "matrix": [
-    0.835447,
-    -0.058275,
-    0.546472,
-    0.320533,
-    0.16228,
-    0.976181,
-    -0.143996,
-    -1.250308,
-    -0.525065,
-    0.208982,
-    0.825005,
-    3.566691,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "props": {
-    "tiow_from": "cut Assault Arm Pad spot, sure (write_joints Nov 19)"
-   }
-  },
-  {
    "type": "Hand L",
    "name": "MarFil Outrider - Arm Wight Handle F2 L_socket_Hand L",
    "matrix": [
@@ -52,6 +27,59 @@
    "display_size": 1.3112484216690063,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "12-ArmWightHandle-Left-F-2_socket_Pad L",
+   "matrix": [
+    0.995584115,
+    -0.041681751,
+    -0.084111152,
+    -2.408002167,
+    0.025899599,
+    0.983201267,
+    -0.180675214,
+    -1.207156318,
+    0.090230184,
+    0.177699136,
+    0.979940315,
+    3.787775836,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 1.0
+    }
    }
   }
  ],

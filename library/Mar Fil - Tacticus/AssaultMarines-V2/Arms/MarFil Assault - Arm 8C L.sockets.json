@@ -28,31 +28,6 @@
    }
   },
   {
-   "type": "Pad L",
-   "name": "115-Arm-8-L-C_socket_Pad L",
-   "matrix": [
-    0.960558,
-    0.036327,
-    0.275697,
-    -0.153243,
-    -0.056865,
-    0.996139,
-    0.066869,
-    -0.072899,
-    -0.272204,
-    -0.079909,
-    0.958916,
-    3.764042,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "props": {
-    "tiow_from": "cut Assault Arm Pad spot, sure (write_joints Nov 20)"
-   }
-  },
-  {
    "type": "Forearm L",
    "name": "115-Arm-8-L-C_socket_Forearm L",
    "matrix": [
@@ -75,6 +50,59 @@
    ],
    "props": {
     "tiow_from": "connector wrist B (seat.py Nov 15)"
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "115-Arm-8-L-C_socket_Pad L",
+   "matrix": [
+    0.929150227,
+    0.070358807,
+    -0.362944243,
+    -2.827586751,
+    -0.031693392,
+    0.993268894,
+    0.111413786,
+    0.182705262,
+    0.368340791,
+    -0.092017014,
+    0.925126584,
+    3.140640439,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 1.0
+    }
    }
   }
  ],

@@ -2,7 +2,61 @@
  "schemaVersion": 1,
  "part": "7-Arm-L",
  "category": "Arms",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad L",
+   "name": "7-Arm-L_socket_Pad L",
+   "matrix": [
+    0.948338564,
+    0.183460219,
+    -0.258835317,
+    -2.541132037,
+    -0.227379547,
+    0.961989999,
+    -0.151242611,
+    -0.326346546,
+    0.221251285,
+    0.202281935,
+    0.954008302,
+    3.947075815,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.594
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder L": [
    0.9999770770491507,

@@ -5,48 +5,56 @@
  "sockets": [
   {
    "type": "Pad L",
-   "name": "TN Mk7-8 Assault - Mk7 Power Fist B2_socket_Pad L",
+   "name": "Mk7_Powerfist_B_2_socket_Pad L",
    "matrix": [
-    0.43019,
-    -0.423988,
-    0.79697,
-    21.804077,
-    -0.481594,
-    -0.8545,
-    -0.194642,
-    5.013089,
-    0.763535,
-    -0.300087,
-    -0.571794,
-    1.249324,
+    0.883484585,
+    -0.264802574,
+    0.386438647,
+    19.615769308,
+    -0.341028841,
+    -0.92911255,
+    0.143004026,
+    6.307946691,
+    0.321175953,
+    -0.258129716,
+    -0.911162602,
+    -0.225561143,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 3.5025367736816406,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from Springles Pattern S - Slung Arm, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     18.1577205657959,
-     8.299309730529785,
-     2.056428909301758
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
     ],
-    [
-     18.12081527709961,
-     3.2699503898620605,
-     2.384422540664673
-    ],
-    [
-     16.401901245117188,
-     6.378855228424072,
-     6.542971611022949
-    ]
-   ]
+    "kb_shape": {
+     "type": "Turtle Ninja - Heresy/Mk7-8 Assault Intercessors Addon 1/Arms/TN Mk7-8 Assault - Mk7 Arm Single B1",
+     "lands": 0.911
+    }
+   }
   }
  ],
  "fits": {

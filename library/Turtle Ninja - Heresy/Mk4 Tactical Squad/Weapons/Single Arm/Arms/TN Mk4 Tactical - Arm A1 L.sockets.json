@@ -5,48 +5,56 @@
  "sockets": [
   {
    "type": "Pad L",
-   "name": "TN Mk4 Tactical - Arm A1 L_socket_Pad L",
+   "name": "Mk4_L_Arm_A_1_socket_Pad L",
    "matrix": [
-    0.978379,
-    -0.138866,
-    0.153272,
-    6.307424,
-    -0.202041,
-    -0.483252,
-    0.85185,
-    12.118691,
-    -0.044223,
-    -0.864398,
-    -0.50086,
-    4.15495,
+    0.892997244,
+    0.382274678,
+    -0.237535553,
+    4.602803746,
+    0.434732698,
+    -0.59607783,
+    0.675055841,
+    10.895938766,
+    0.116467534,
+    -0.706088922,
+    -0.698482348,
+    3.241817509,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 1.9736912250518799,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from MarFil Intercessor - Arm 2 L, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     5.580026149749756,
-     6.046085834503174,
-     4.021172523498535
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
     ],
-    [
-     5.735722064971924,
-     8.066668510437012,
-     9.205554962158203
-    ],
-    [
-     7.006266117095947,
-     11.495834350585938,
-     4.8185954093933105
-    ]
-   ]
+    "kb_shape": {
+     "type": "Turtle Ninja - Heresy/Legion Moritat/Arms/TN Moritat - LM Arm R",
+     "lands": 0.586
+    }
+   }
   }
  ],
  "fits": {

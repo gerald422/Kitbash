@@ -3,51 +3,6 @@
  "part": "Mk10 Left Arm Straight C 2",
  "sockets": [
   {
-   "type": "Pad L",
-   "name": "TN Mk10 Assault - Arm Straight C2 L_socket_Pad L",
-   "matrix": [
-    0.926847,
-    0.057681,
-    0.370982,
-    12.846046,
-    -0.370452,
-    0.301035,
-    0.878717,
-    9.272554,
-    -0.060993,
-    -0.951867,
-    0.300381,
-    6.072414,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "display_type": "ARROWS",
-   "display_size": 2.0156822204589844,
-   "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from TN Mk10 Assault - Arm Straight C1 L, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     11.382645606994629,
-     6.109172821044922,
-     2.595811128616333
-    ],
-    [
-     11.14001178741455,
-     4.644927024841309,
-     7.243309020996094
-    ],
-    [
-     12.784192085266113,
-     9.260756492614746,
-     6.0668792724609375
-    ]
-   ]
-  },
-  {
    "type": "Hand L",
    "name": "TN Mk10 Assault - Arm Straight C2 L_socket_Hand L",
    "matrix": [
@@ -72,6 +27,59 @@
    "display_size": 1.3437881469726562,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "Mk10 Left Arm Straight C 2_socket_Pad L",
+   "matrix": [
+    0.911623808,
+    -0.080141969,
+    0.403136977,
+    11.840196676,
+    -0.371172732,
+    0.260793255,
+    0.891190057,
+    9.542648414,
+    -0.176556776,
+    -0.962062907,
+    0.207997883,
+    6.061690831,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Turtle Ninja - Tacticus/Mk10 Assault Intercessor + Jumppack Addon/Arms/TN Mk10 Assault - Arm A1 R",
+     "lands": 0.382
+    }
    }
   }
  ],

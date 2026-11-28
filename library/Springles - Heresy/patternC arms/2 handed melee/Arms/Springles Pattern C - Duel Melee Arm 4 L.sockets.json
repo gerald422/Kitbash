@@ -36,28 +36,53 @@
    "type": "Pad L",
    "name": "patternC duel melee Larm 4_socket_Pad L",
    "matrix": [
-    0.089173,
-    -0.467075,
-    0.879706,
-    -261.676836,
-    0.959239,
-    0.278039,
-    0.050391,
-    854.657971,
-    -0.268127,
-    0.83936,
-    0.472837,
-    5.959964,
+    0.675314041,
+    -0.427161734,
+    0.601236405,
+    -263.535830681,
+    0.735883355,
+    0.335798728,
+    -0.587975823,
+    851.984330766,
+    0.049266895,
+    0.839508313,
+    0.541111166,
+    6.10929321,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 3.0,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from Springles Pattern S - Duel Melee Arm 4 L, turned about the shoulder joint to this arm's pose (was 'copied')"
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Springles - Heresy/patternP arms/2 handed melee/Arms/Springles Pattern P - Duel Melee Arm 1 R",
+     "lands": 0.538
+    }
    }
   }
  ],

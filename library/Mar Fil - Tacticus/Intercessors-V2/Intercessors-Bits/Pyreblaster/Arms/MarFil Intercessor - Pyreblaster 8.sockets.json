@@ -3,31 +3,6 @@
  "part": "202-Pyreblaster-8",
  "sockets": [
   {
-   "type": "Pad L",
-   "name": "202-Pyreblaster-8_socket_Pad L",
-   "matrix": [
-    0.919279,
-    0.220605,
-    0.325972,
-    -0.711989,
-    0.066409,
-    0.729371,
-    -0.680889,
-    -2.047705,
-    -0.387962,
-    0.647574,
-    0.655846,
-    2.250966,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "props": {
-    "tiow_from": "cut intercessor arm pad spot, sure (write_joints Nov 20)"
-   }
-  },
-  {
    "type": "Hand L",
    "name": "MarFil Intercessor - Pyreblaster 8_socket_Hand L",
    "matrix": [
@@ -52,6 +27,59 @@
    "display_size": 2.4845995903015137,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "202-Pyreblaster-8_socket_Pad L",
+   "matrix": [
+    0.954534417,
+    0.123984296,
+    -0.271091059,
+    -2.580991634,
+    -0.277111501,
+    0.704241634,
+    -0.653646797,
+    -1.514350476,
+    0.109873071,
+    0.6990509,
+    0.706581225,
+    2.153078566,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.746
+    }
    }
   }
  ],

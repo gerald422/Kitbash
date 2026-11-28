@@ -53,6 +53,59 @@
    "props": {
     "tiow_from": "Marta wrist: TIOW wrist face (round_tol 0.12), roll = torso up+forward (as Springles; TIOW armour roll scatters on Marta arms)"
    }
+  },
+  {
+   "type": "Pad L",
+   "name": "bionic_arm_2_socket_Pad L",
+   "matrix": [
+    -0.94589433,
+    -0.071016238,
+    0.316606689,
+    1.771536111,
+    0.18504496,
+    0.683464098,
+    0.706142619,
+    8.698993998,
+    -0.266536047,
+    0.726523855,
+    -0.633342685,
+    0.511920216,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/Apothecary/Arms/Marta Apothecary - Apoth Arm With Gun Aim On Angle R",
+     "lands": 0.698
+    }
+   }
   }
  ],
  "original": {

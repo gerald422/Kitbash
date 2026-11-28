@@ -58,48 +58,56 @@
   },
   {
    "type": "Pad L",
-   "name": "MarFil Techmarine - Arm 2 L_socket_Pad L",
+   "name": "14-Arm-2-L_socket_Pad L",
    "matrix": [
-    0.77426771,
-    0.098987093,
-    0.625068861,
-    0.053537541,
-    0.3205908,
-    0.790235354,
-    -0.522255,
-    -2.775120468,
-    -0.545647532,
-    0.604755656,
-    0.580119966,
-    2.594579126,
+    0.982929835,
+    0.118713672,
+    -0.140554423,
+    -3.089977945,
+    -0.178314809,
+    0.426575582,
+    -0.886701555,
+    -4.193086815,
+    -0.045306005,
+    0.896627423,
+    0.440462319,
+    2.302052267,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 2.019251823425293,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from MarFil Intercessor - Arm 6 R, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     -1.985047053,
-     1.487096916,
-     2.909425752
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
     ],
-    [
-     -2.3948778,
-     -0.015315109,
-     -1.500309663
-    ],
-    [
-     -0.44532732,
-     -3.983069444,
-     1.639532946
-    ]
-   ]
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.686
+    }
+   }
   }
  ],
  "fits": {

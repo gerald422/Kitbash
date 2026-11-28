@@ -3,50 +3,6 @@
  "part": "36-Arm-1-A-Mirrored",
  "sockets": [
   {
-   "type": "Pad L",
-   "name": "MarFil Bladeguard - Arm 1A L_socket_Pad L",
-   "matrix": [
-    0.831402351,
-    -0.150336512,
-    0.534947841,
-    0.075255078,
-    0.352811714,
-    0.886576297,
-    -0.299176272,
-    -0.696803805,
-    -0.429294966,
-    0.437471716,
-    0.790141981,
-    2.127901012,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "display_type": "ARROWS",
-   "display_size": 1.567569613456726,
-   "props": {
-    "tiow_anchor": "copied"
-   },
-   "points": [
-    [
-     -2.514312007,
-     2.953032189,
-     0.112347514
-    ],
-    [
-     -1.812473038,
-     -1.185907596,
-     -1.929968678
-    ],
-    [
-     0.075255078,
-     -0.696803805,
-     2.127901012
-    ]
-   ]
-  },
-  {
    "type": "Hand L",
    "name": "MarFil Bladeguard - Arm 1A L_socket_Hand L",
    "matrix": [
@@ -71,6 +27,59 @@
    "display_size": 1.0450464487075806,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "36-Arm-1-A-Mirrored_socket_Pad L",
+   "matrix": [
+    0.957189675,
+    0.26677731,
+    -0.112325499,
+    -2.910642894,
+    -0.287635541,
+    0.920123827,
+    -0.265778763,
+    -1.120173068,
+    0.032449834,
+    0.286710125,
+    0.957469111,
+    3.911954858,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/VeteranBladeSquad/Arms/MarFil Bladeguard - Arm 1A",
+     "lands": 1.0
+    }
    }
   }
  ],

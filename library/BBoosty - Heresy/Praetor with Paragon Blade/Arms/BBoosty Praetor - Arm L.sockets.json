@@ -34,28 +34,53 @@
    "type": "Pad L",
    "name": "LArm_socket_Pad L",
    "matrix": [
-    -0.820604,
-    -0.549553,
-    0.156702,
-    30.942303,
-    0.570913,
-    -0.776455,
-    0.266704,
-    5.119806,
-    -0.024896,
-    0.308334,
-    0.950951,
-    10.391687,
+    -0.522960054,
+    -0.561603861,
+    0.641162789,
+    33.126719553,
+    0.701279111,
+    -0.711051624,
+    -0.050823046,
+    3.437588115,
+    0.484451586,
+    0.423056697,
+    0.765720036,
+    9.458204966,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 3.0,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from Springles Pattern S - Ranged Arm 2 L, turned about the shoulder joint to this arm's pose (was 'dome')"
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "BBoosty - Heresy/Consul/Arms/BBoosty Consul - Arm Empty R",
+     "lands": 0.497
+    }
    }
   }
  ],

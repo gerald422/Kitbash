@@ -5,48 +5,56 @@
  "sockets": [
   {
    "type": "Pad L",
-   "name": "TN Mk7-8 Assault - Mk7 Power Fist A2_socket_Pad L",
+   "name": "Mk7_Powerfist_A_2_socket_Pad L",
    "matrix": [
-    0.13958,
-    -0.183872,
-    0.972989,
-    22.953116,
-    -0.37836,
-    -0.917953,
-    -0.119194,
-    5.323937,
-    0.915074,
-    -0.351502,
-    -0.197699,
-    4.074448,
+    0.555283945,
+    -0.173687542,
+    0.81332304,
+    22.322444164,
+    -0.244194399,
+    -0.968893703,
+    -0.040190665,
+    5.435712391,
+    0.795001927,
+    -0.176291546,
+    -0.580425679,
+    1.847773489,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 3.7365047931671143,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from MarFil Assault - Power Fist A2 L, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     19.456071853637695,
-     8.419270515441895,
-     4.1937384605407715
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
     ],
-    [
-     19.348154067993164,
-     3.014094829559326,
-     3.459038734436035
-    ],
-    [
-     15.53930950164795,
-     5.481369972229004,
-     6.264795303344727
-    ]
-   ]
+    "kb_shape": {
+     "type": "Turtle Ninja - Heresy/Librarian Custom/Arms/TN Librarian - Arm R",
+     "lands": 0.549
+    }
+   }
   }
  ],
  "fits": {

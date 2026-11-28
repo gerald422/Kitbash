@@ -3,50 +3,6 @@
  "part": "46-Arm-6-A-Mirrored",
  "sockets": [
   {
-   "type": "Pad L",
-   "name": "MarFil Bladeguard - Arm 6A L_socket_Pad L",
-   "matrix": [
-    0.938545867,
-    -0.117511413,
-    0.324534706,
-    -0.665315635,
-    -0.022230029,
-    0.917726673,
-    0.396590069,
-    1.147294656,
-    -0.344438011,
-    -0.37943239,
-    0.858716203,
-    2.872358781,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "display_type": "ARROWS",
-   "display_size": 1.9723542928695679,
-   "props": {
-    "tiow_anchor": "copied"
-   },
-   "points": [
-    [
-     -2.448251484,
-     2.154295989,
-     -2.050886697
-    ],
-    [
-     -1.792567357,
-     -2.966388261,
-     0.066250577
-    ],
-    [
-     -0.665315635,
-     1.147294656,
-     2.872358781
-    ]
-   ]
-  },
-  {
    "type": "Hand L",
    "name": "MarFil Bladeguard - Arm 6A L_socket_Hand L",
    "matrix": [
@@ -71,6 +27,59 @@
    "display_size": 1.314902901649475,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "46-Arm-6-A-Mirrored_socket_Pad L",
+   "matrix": [
+    0.959559945,
+    -0.157628776,
+    -0.233232396,
+    -2.322774372,
+    0.225662485,
+    0.926030322,
+    0.302563451,
+    1.097624419,
+    0.168288582,
+    -0.342959647,
+    0.924153772,
+    3.001688127,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.827
+    }
    }
   }
  ],

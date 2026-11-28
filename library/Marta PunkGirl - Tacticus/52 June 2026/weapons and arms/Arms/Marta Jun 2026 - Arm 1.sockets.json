@@ -56,48 +56,56 @@
   },
   {
    "type": "Pad L",
-   "name": "Marta Jun 2026 - Arm 1_socket_Pad L",
+   "name": "arm_1_socket_Pad L",
    "matrix": [
-    -0.609859,
-    0.130891,
-    -0.781628,
-    13.264778,
-    -0.658476,
-    0.46513,
-    0.591662,
-    7.421537,
-    0.441,
-    0.875512,
-    -0.197476,
-    -0.50691,
+    -0.990718503,
+    0.102082425,
+    0.089756009,
+    15.052031494,
+    0.135692626,
+    0.781731916,
+    0.608673606,
+    7.542258884,
+    -0.008031586,
+    0.61520294,
+    -0.788329127,
+    -3.14184484,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 1.5445319414138794,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from MarFil Bladeguard - Arm 8A L, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     14.717235565185547,
-     4.4651198387146,
-     -2.264962673187256
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
     ],
-    [
-     14.055785179138184,
-     4.625636100769043,
-     2.715757131576538
-    ],
-    [
-     19.547807693481445,
-     5.064357280731201,
-     1.0342403650283813
-    ]
-   ]
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/Techmarine/Arms/Marta Techmarine - Arms 1",
+     "lands": 0.703
+    }
+   }
   }
  ],
  "original": {

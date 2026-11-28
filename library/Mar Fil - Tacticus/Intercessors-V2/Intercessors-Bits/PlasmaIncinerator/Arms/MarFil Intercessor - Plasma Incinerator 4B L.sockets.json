@@ -6,25 +6,53 @@
    "type": "Pad L",
    "name": "189-PlasmaIncinerator-4-B-L_socket_Pad L",
    "matrix": [
-    0.911484,
-    0.05545,
-    0.407579,
-    -0.202575,
-    0.318524,
-    0.53181,
-    -0.78468,
-    -2.692533,
-    -0.260264,
-    0.845046,
-    0.467075,
-    1.345059,
+    0.962729008,
+    0.210939343,
+    -0.1692839,
+    -2.125643926,
+    -0.269649608,
+    0.797186968,
+    -0.540168681,
+    -1.430978065,
+    0.021009522,
+    0.565683058,
+    0.824355744,
+    2.358884014,
     0.0,
     0.0,
     0.0,
     1.0
    ],
    "props": {
-    "tiow_from": "cut intercessor arm pad spot, sure (write_joints Nov 20)"
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.727
+    }
    }
   }
  ],

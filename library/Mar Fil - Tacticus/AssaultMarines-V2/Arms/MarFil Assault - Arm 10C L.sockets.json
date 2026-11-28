@@ -58,25 +58,53 @@
    "type": "Pad L",
    "name": "125-Arm-10-L-C_socket_Pad L",
    "matrix": [
-    0.961996,
-    -0.04054,
-    0.270034,
-    0.338796,
-    0.077052,
-    0.989031,
-    -0.126014,
-    -0.73054,
-    -0.261964,
-    0.142032,
-    0.954569,
-    4.025301,
+    0.926863348,
+    0.076882243,
+    -0.367442168,
+    -2.337899196,
+    -0.123658469,
+    0.986704464,
+    -0.10546978,
+    -0.522335643,
+    0.354448645,
+    0.143193573,
+    0.924046672,
+    3.457771962,
     0.0,
     0.0,
     0.0,
     1.0
    ],
    "props": {
-    "tiow_from": "cut Assault Arm Pad spot, sure (write_joints Nov 20)"
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.931
+    }
    }
   }
  ],

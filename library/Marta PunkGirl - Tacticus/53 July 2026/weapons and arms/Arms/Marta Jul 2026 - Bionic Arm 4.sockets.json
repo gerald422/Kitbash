@@ -56,48 +56,56 @@
   },
   {
    "type": "Pad L",
-   "name": "Marta Jul 2026 - Bionic Arm 4_socket_Pad L",
+   "name": "bionic_arm_4_socket_Pad L",
    "matrix": [
-    -0.917516,
-    -0.027308,
-    -0.396764,
-    -0.625692,
-    -0.35157,
-    0.522072,
-    0.777072,
-    6.927605,
-    0.185917,
-    0.852464,
-    -0.488609,
-    1.916151,
+    -0.940468066,
+    -0.066353156,
+    0.333342054,
+    1.838832007,
+    0.09337122,
+    0.892587855,
+    0.441102792,
+    6.041384096,
+    -0.326805781,
+    0.44596824,
+    -0.833253444,
+    0.128632412,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 1.9110348224639893,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from TN Mk6 Addon - Bolter B1 R, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     0.8361053466796875,
-     5.177662372589111,
-     6.233184337615967
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
     ],
-    [
-     2.232771158218384,
-     1.3647844791412354,
-     3.1947309970855713
-    ],
-    [
-     0.06863832473754883,
-     5.722873210906982,
-     0.20874786376953125
-    ]
-   ]
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/Apothecary/Arms/Marta Apothecary - Apoth Arm With Gun Aim On Angle R",
+     "lands": 0.806
+    }
+   }
   }
  ],
  "original": {

@@ -4,48 +4,56 @@
  "sockets": [
   {
    "type": "Pad L",
-   "name": "TN Mk10 Assault - Power Fist Relaxed 6_socket_Pad L",
+   "name": "Mk10_Powerfist_Relaxed_6_socket_Pad L",
    "matrix": [
-    -0.02213,
-    0.961327,
-    -0.274522,
-    6.549165,
-    0.852947,
-    0.161396,
-    0.496421,
-    6.077903,
-    0.521531,
-    -0.223166,
-    -0.823531,
-    1.05156,
+    0.565537851,
+    0.255560118,
+    0.784129485,
+    12.456017377,
+    0.792608888,
+    -0.431156289,
+    -0.431133819,
+    0.595296899,
+    0.227901616,
+    0.865328966,
+    -0.44639344,
+    2.847455629,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 2.4441113471984863,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from MarFil Assault - Arm 1C L (turned to spin 0), turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     9.548826217651367,
-     2.8767147064208984,
-     1.7679080963134766
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
     ],
-    [
-     11.80593490600586,
-     1.024407982826233,
-     6.507658004760742
-    ],
-    [
-     6.6921892166137695,
-     4.643522262573242,
-     6.709508419036865
-    ]
-   ]
+    "kb_shape": {
+     "type": "Turtle Ninja - Tacticus/Mk10 Assault Intercessor + Jumppack Addon/Arms/TN Mk10 Assault - Arm A1 R",
+     "lands": 0.443
+    }
+   }
   }
  ],
  "category": "Arms",

@@ -7,28 +7,53 @@
    "type": "Pad L",
    "name": "LArm2_Sh_socket_Pad L",
    "matrix": [
-    -0.957293,
-    0.077314,
-    -0.278506,
-    -4.322148,
-    -0.182315,
-    -0.909197,
-    0.374269,
-    5.682046,
-    -0.224286,
-    0.409079,
-    0.884503,
-    15.459242,
+    -0.836109329,
+    0.040467766,
+    0.547042755,
+    -0.175013865,
+    -0.071653199,
+    -0.996776039,
+    -0.035769969,
+    3.904467412,
+    0.543835864,
+    -0.06911811,
+    0.836336466,
+    14.551977075,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 3.0,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from Springles Pattern S - Ranged Arm 5 R, turned about the shoulder joint to this arm's pose (was 'dome')"
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "BBoosty - Heresy/Praetor with Paragon Blade/Arms/BBoosty Praetor - Arm 2 R",
+     "lands": 0.581
+    }
    }
   }
  ],

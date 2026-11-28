@@ -3,51 +3,6 @@
  "part": "48-Arm-7-A-Mirrored",
  "sockets": [
   {
-   "type": "Pad L",
-   "name": "MarFil Bladeguard - Arm 7A L_socket_Pad L",
-   "matrix": [
-    0.820355015,
-    0.018805711,
-    0.571544935,
-    0.842259882,
-    -0.107473631,
-    0.986719701,
-    0.121793609,
-    0.353098615,
-    -0.561663922,
-    -0.161340327,
-    0.811481766,
-    4.839994796,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "display_type": "ARROWS",
-   "display_size": 1.906855821609497,
-   "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from MarFil Bladeguard - Arm 7B L, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     -2.767374975,
-     1.956253063,
-     0.098505859
-    ],
-    [
-     -1.510649111,
-     -3.258808979,
-     1.137966405
-    ],
-    [
-     0.637755097,
-     0.875439017,
-     4.760712453
-    ]
-   ]
-  },
-  {
    "type": "Hand L",
    "name": "MarFil Bladeguard - Arm 7A L_socket_Hand L",
    "matrix": [
@@ -72,6 +27,59 @@
    "display_size": 1.2712371349334717,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "48-Arm-7-A-Mirrored_socket_Pad L",
+   "matrix": [
+    0.992667814,
+    -0.095063973,
+    -0.074653811,
+    -1.902501691,
+    0.112952749,
+    0.949448166,
+    0.292899571,
+    0.686718274,
+    0.043036939,
+    -0.299184438,
+    0.953225491,
+    5.242589306,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.835
+    }
    }
   }
  ],

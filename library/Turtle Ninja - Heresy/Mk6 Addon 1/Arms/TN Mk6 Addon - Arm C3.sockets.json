@@ -4,51 +4,6 @@
  "category": "Arms",
  "sockets": [
   {
-   "type": "Pad L",
-   "name": "TN Mk6 Addon - Arm C3_socket_Pad L",
-   "matrix": [
-    0.842535,
-    -0.315048,
-    0.436895,
-    8.19921,
-    -0.399497,
-    0.178563,
-    0.899176,
-    11.590588,
-    -0.361296,
-    -0.932127,
-    0.024585,
-    10.708527,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "display_type": "ARROWS",
-   "display_size": 1.781254768371582,
-   "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from MarFil Outrider - Arm With Handle F R, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     5.608656883239746,
-     9.725293159484863,
-     11.42817211151123
-    ],
-    [
-     7.452655792236328,
-     7.819983005523682,
-     7.035409927368164
-    ],
-    [
-     6.958896160125732,
-     5.089472770690918,
-     11.11593246459961
-    ]
-   ]
-  },
-  {
    "type": "Hand L",
    "name": "TN Mk6 Addon - Arm C3_socket_Hand L",
    "matrix": [
@@ -73,6 +28,59 @@
    "display_size": 1.1875030994415283,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "Mk6_Arm_C_3_socket_Pad L",
+   "matrix": [
+    0.995624129,
+    0.067925616,
+    -0.064173738,
+    6.231237473,
+    0.06608509,
+    -0.026266122,
+    0.997469622,
+    11.815027041,
+    0.066068063,
+    -0.997344751,
+    -0.030640375,
+    9.646163368,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Turtle Ninja - Heresy/Librarian Custom/Arms/TN Librarian - Arm R",
+     "lands": 0.365
+    }
    }
   }
  ],

@@ -3,50 +3,6 @@
  "part": "13-Arm-1-Mirrored-A",
  "sockets": [
   {
-   "type": "Pad L",
-   "name": "MarFil Outrider - Arm 1A L_socket_Pad L",
-   "matrix": [
-    0.867816148,
-    -0.055559523,
-    0.493769483,
-    0.605665955,
-    0.436876099,
-    0.558728191,
-    -0.704955481,
-    -2.964120161,
-    -0.236715914,
-    0.827487853,
-    0.509145959,
-    2.479986198,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "display_type": "ARROWS",
-   "display_size": 1.9052364826202393,
-   "props": {
-    "tiow_anchor": "copied"
-   },
-   "points": [
-    [
-     -2.319026765,
-     2.607919759,
-     2.041465793
-    ],
-    [
-     -2.012174013,
-     -0.477911132,
-     -2.528712725
-    ],
-    [
-     0.605665955,
-     -2.964120161,
-     2.479986198
-    ]
-   ]
-  },
-  {
    "type": "Hand L",
    "name": "MarFil Outrider - Arm 1A L_socket_Hand L",
    "matrix": [
@@ -71,6 +27,59 @@
    "display_size": 1.2701575756072998,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "13-Arm-1-Mirrored-A_socket_Pad L",
+   "matrix": [
+    0.99240334,
+    0.061951852,
+    -0.106288236,
+    -1.903252071,
+    -0.122889931,
+    0.458773588,
+    -0.88001399,
+    -3.406387004,
+    -0.00575613,
+    0.886391842,
+    0.462901313,
+    2.522777585,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/Outriders/Arms/Right/MarFil Outrider - Arm 1",
+     "lands": 1.0
+    }
    }
   }
  ],
