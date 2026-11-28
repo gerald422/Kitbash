@@ -56,48 +56,56 @@
   },
   {
    "type": "Pad R",
-   "name": "Marta Monster Hunter - MH Arms 2_socket_Pad R",
+   "name": "MH_arms_2_socket_Pad R",
    "matrix": [
-    -0.941678,
-    -0.06232,
-    0.330671,
-    -13.435414,
-    0.158721,
-    0.784233,
-    0.599816,
-    21.432309,
-    -0.296701,
-    0.617319,
-    -0.728611,
-    7.738468,
+    -0.949372666,
+    0.068792182,
+    -0.306526887,
+    -15.432969309,
+    -0.24365658,
+    0.45466377,
+    0.856687515,
+    22.85932408,
+    0.198300014,
+    0.888003317,
+    -0.414883081,
+    9.747595904,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 1.7208595275878906,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from Springles Pattern C - Duel Melee Arm 1 L, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     -13.746233940124512,
-     18.852439880371094,
-     11.55222225189209
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
     ],
-    [
-     -17.411592483520508,
-     19.88909912109375,
-     10.341349601745605
-    ],
-    [
-     -17.061527252197266,
-     20.069744110107422,
-     16.343172073364258
-    ]
-   ]
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/Apothecary/Arms/Marta Apothecary - Apoth Arm With Gun Aim On Angle R",
+     "lands": 0.66
+    }
+   }
   }
  ],
  "original": {

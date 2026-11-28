@@ -34,29 +34,53 @@
    "type": "Pad R",
    "name": "RArm2_Bionic_socket_Pad R",
    "matrix": [
-    -0.9040343165397644,
-    -0.18526959419250488,
-    0.38522306084632874,
-    6.122943,
-    0.028351768851280212,
-    -0.9251958727836609,
-    -0.378429114818573,
-    -3.226698,
-    0.4265183210372925,
-    -0.33119136095046997,
-    0.8416616916656494,
-    14.174269,
+    -0.971249875,
+    -0.146042225,
+    -0.18792659,
+    3.199092531,
+    0.213437208,
+    -0.88382421,
+    -0.416256356,
+    -3.33142286,
+    -0.105307641,
+    -0.444413968,
+    0.889610206,
+    13.226802058,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 3.0,
    "props": {
-    "tiow_anchor": "dome",
-    "tiow_from": "Josh's 62 on the Springles heresy arm (actual.blend), moved so its inner shell centres on this arm's shoulder dome",
-    "tiow_corrected": 1
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "BBoosty - Heresy/Praetor with Paragon Blade/Arms/BBoosty Praetor - Arm 2 R",
+     "lands": 0.765
+    }
    }
   }
  ],

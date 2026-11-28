@@ -5,48 +5,56 @@
  "sockets": [
   {
    "type": "Pad R",
-   "name": "TN Mk4 Tactical - Merged Lightning Claw_socket_Pad R",
+   "name": "Mk4_Merged_Lightning_Claw_socket_Pad R",
    "matrix": [
-    0.892435,
-    0.195028,
-    -0.406845,
-    0.078855,
-    0.309804,
-    0.390656,
-    0.866838,
-    17.168946,
-    0.327994,
-    -0.89964,
-    0.288214,
-    14.811937,
+    0.952371858,
+    -0.091754166,
+    0.29080491,
+    2.797279577,
+    -0.299787978,
+    -0.107212861,
+    0.947963261,
+    17.583709302,
+    -0.055801574,
+    -0.989993411,
+    -0.129613357,
+    12.961758054,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 2.9243202209472656,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from TN Mk10 Assault - Arm A3 R, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     2.7204678058624268,
-     15.745223045349121,
-     15.357213973999023
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
     ],
-    [
-     1.5428543090820312,
-     13.360993385314941,
-     10.997279167175293
-    ],
-    [
-     0.8075337409973145,
-     10.908876419067383,
-     16.772510528564453
-    ]
-   ]
+    "kb_shape": {
+     "type": "Turtle Ninja - Heresy/Mk4 Tactical Squad/Weapons/Single Arm/Arms/TN Mk4 Tactical - Lightning Power Fist A",
+     "lands": 1.0
+    }
+   }
   }
  ],
  "fits": {

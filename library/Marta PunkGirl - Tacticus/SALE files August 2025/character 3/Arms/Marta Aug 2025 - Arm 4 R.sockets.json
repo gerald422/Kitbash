@@ -56,48 +56,56 @@
   },
   {
    "type": "Pad R",
-   "name": "Marta Aug 2025 - Arm 4 R_socket_Pad R",
+   "name": "R_arm_4_socket_Pad R",
    "matrix": [
-    -0.850611,
-    0.149853,
-    0.503988,
-    -23.165234,
-    0.461348,
-    -0.247096,
-    0.852115,
-    17.307688,
-    0.252225,
-    0.957334,
-    0.141049,
-    16.02212,
+    -0.957933713,
+    -0.116358871,
+    -0.262340073,
+    -26.54623439,
+    0.044157454,
+    -0.962993101,
+    0.265885612,
+    13.127052853,
+    -0.28357022,
+    0.243116109,
+    0.927622903,
+    20.462568889,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 2.1568641662597656,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from MarFil Bladeguard - Arm 7B (turned to spin 0), turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     -24.105030059814453,
-     14.22406005859375,
-     16.666595458984375
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
     ],
-    [
-     -25.449752807617188,
-     9.341606140136719,
-     16.812536239624023
-    ],
-    [
-     -29.41903305053711,
-     13.325611114501953,
-     14.089008331298828
-    ]
-   ]
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/SALE files August 2025/Pagan ARMS_Soulder pad/Arms/Marta Aug 2025 - Arm 1 R",
+     "lands": 0.656
+    }
+   }
   }
  ],
  "original": {

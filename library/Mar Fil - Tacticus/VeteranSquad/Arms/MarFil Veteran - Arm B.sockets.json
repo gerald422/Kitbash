@@ -3,31 +3,6 @@
  "part": "143-Arm-B",
  "sockets": [
   {
-   "type": "Pad R",
-   "name": "143-Arm-B_socket_Pad R",
-   "matrix": [
-    0.920268,
-    -0.242541,
-    -0.307048,
-    0.446774,
-    -0.32527,
-    -0.038006,
-    -0.944858,
-    -2.897002,
-    0.217497,
-    0.969395,
-    -0.113868,
-    -0.510912,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "props": {
-    "tiow_from": "cut Assault Arm Pad spot, sure (write_joints Nov 20)"
-   }
-  },
-  {
    "type": "Hand R",
    "name": "MarFil Veteran - Arm B_socket_Hand R",
    "matrix": [
@@ -52,6 +27,56 @@
    "display_size": 1.3555625677108765,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad R",
+   "name": "143-Arm-B_socket_Pad R",
+   "matrix": [
+    0.985517032,
+    -0.086203656,
+    0.14602238,
+    2.541637946,
+    0.14948767,
+    0.03516553,
+    -0.988138763,
+    -3.066089951,
+    0.080046573,
+    0.995657693,
+    0.047542766,
+    0.955957818,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "Josh's shell in '04 Stage 4 - Arm types, shell placed by shape (2026-11-28)' (notes 175, 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_josh": "04 Stage 4 - Arm types, shell placed by shape (2026-11-28).blend"
    }
   }
  ],

@@ -3,31 +3,6 @@
  "part": "61-Arm-5-R",
  "sockets": [
   {
-   "type": "Pad R",
-   "name": "61-Arm-5-R_socket_Pad R",
-   "matrix": [
-    0.953696,
-    -0.071821,
-    -0.292066,
-    0.455252,
-    -0.225821,
-    0.47042,
-    -0.853061,
-    -3.21868,
-    0.198661,
-    0.879515,
-    0.432419,
-    1.103417,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "props": {
-    "tiow_from": "cut intercessor arm pad spot, sure (write_joints Nov 20)"
-   }
-  },
-  {
    "type": "Hand R",
    "name": "61-Arm-5-R_socket_Hand R",
    "matrix": [
@@ -50,6 +25,56 @@
    ],
    "props": {
     "tiow_from": "cut intercessor arm wrist a, sure (write_joints Nov 20)"
+   }
+  },
+  {
+   "type": "Pad R",
+   "name": "61-Arm-5-R_socket_Pad R",
+   "matrix": [
+    0.942961416,
+    -0.07562018,
+    0.324196449,
+    2.910679181,
+    0.297448646,
+    0.628696563,
+    -0.71851622,
+    -2.084480642,
+    -0.149487506,
+    0.773966023,
+    0.615331137,
+    1.951068959,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "Josh's shell in '04 Stage 4 - Arm types, shell placed by shape (2026-11-28)' (notes 175, 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_josh": "04 Stage 4 - Arm types, shell placed by shape (2026-11-28).blend"
    }
   }
  ],

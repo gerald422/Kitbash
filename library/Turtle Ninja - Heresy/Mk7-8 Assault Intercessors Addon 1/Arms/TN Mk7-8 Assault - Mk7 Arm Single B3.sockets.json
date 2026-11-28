@@ -4,51 +4,6 @@
  "category": "Arms",
  "sockets": [
   {
-   "type": "Pad R",
-   "name": "TN Mk7-8 Assault - Mk7 Arm Single B3_socket_Pad R",
-   "matrix": [
-    0.9684,
-    0.034448,
-    -0.24701,
-    1.589415,
-    0.248753,
-    -0.062064,
-    0.966576,
-    8.484322,
-    0.017966,
-    -0.997478,
-    -0.068671,
-    11.011886,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "display_type": "ARROWS",
-   "display_size": 1.750251293182373,
-   "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from MarFil Assault - Arm 8A R, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     4.436165809631348,
-     5.443950176239014,
-     12.583297729492188
-    ],
-    [
-     1.959801197052002,
-     4.931559085845947,
-     8.42370319366455
-    ],
-    [
-     1.9755322933197021,
-     1.1690579652786255,
-     11.967910766601562
-    ]
-   ]
-  },
-  {
    "type": "Hand R",
    "name": "TN Mk7-8 Assault - Mk7 Arm Single B3_socket_Hand R",
    "matrix": [
@@ -73,6 +28,59 @@
    "display_size": 1.1668341159820557,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad R",
+   "name": "Mk7_Arm_Single_B_3_socket_Pad R",
+   "matrix": [
+    0.932632673,
+    -0.070512308,
+    0.353869034,
+    3.837258053,
+    -0.328951351,
+    0.236866491,
+    0.91415943,
+    7.336187041,
+    -0.148279299,
+    -0.968980158,
+    0.197714664,
+    11.646979144,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Turtle Ninja - Heresy/Mk7-8 Assault Intercessors Addon 1/Arms/TN Mk7-8 Assault - Mk7 Arm Single B1",
+     "lands": 1.0
+    }
    }
   }
  ],

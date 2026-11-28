@@ -35,48 +35,56 @@
  "sockets": [
   {
    "type": "Pad R",
-   "name": "Marta Aug 2025 - Update Craw Arm 2_socket_Pad R",
+   "name": "update_craw_arm_2_socket_Pad R",
    "matrix": [
-    -0.948595,
-    -0.018519,
-    0.315949,
-    9.909007,
-    0.296972,
-    -0.397236,
-    0.868338,
-    15.780632,
-    0.109425,
-    0.91753,
-    0.382315,
-    3.062724,
+    -0.939882585,
+    -0.147588563,
+    -0.307955351,
+    8.116276667,
+    -0.308463602,
+    -0.020016645,
+    0.951026752,
+    16.158436597,
+    -0.146525194,
+    0.988846067,
+    -0.026712402,
+    0.536064936,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 3.705960273742676,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from MarFil Intercessor - Plasma Incinerator 5 R, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     9.524764060974121,
-     13.990224838256836,
-     -1.146927833557129
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
     ],
-    [
-     10.309179306030273,
-     10.427020072937012,
-     2.192495346069336
-    ],
-    [
-     5.7440948486328125,
-     9.52830982208252,
-     0.49417734146118164
-    ]
-   ]
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/Techmarine/Arms/Marta Techmarine - Arms 1",
+     "lands": 0.628
+    }
+   }
   }
  ],
  "exact": [

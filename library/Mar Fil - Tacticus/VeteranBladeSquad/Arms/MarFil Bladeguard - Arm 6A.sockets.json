@@ -3,50 +3,6 @@
  "part": "46-Arm-6-A",
  "sockets": [
   {
-   "type": "Pad R",
-   "name": "MarFil Bladeguard - Arm 6A_socket_Pad R",
-   "matrix": [
-    0.937885877,
-    0.118556793,
-    -0.326058804,
-    0.659661115,
-    0.022961544,
-    0.916531344,
-    0.399303166,
-    1.12570189,
-    0.346183219,
-    -0.381987657,
-    0.856879546,
-    2.866660513,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "display_type": "ARROWS",
-   "display_size": 1.9722392559051514,
-   "props": {
-    "tiow_anchor": "copied"
-   },
-   "points": [
-    [
-     2.455704118,
-     2.155072176,
-     -2.0674877
-    ],
-    [
-     1.794180418,
-     -2.958993679,
-     0.063928728
-    ],
-    [
-     0.659661115,
-     1.12570189,
-     2.866660513
-    ]
-   ]
-  },
-  {
    "type": "Hand R",
    "name": "MarFil Bladeguard - Arm 6A_socket_Hand R",
    "matrix": [
@@ -71,6 +27,59 @@
    "display_size": 1.314826250076294,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad R",
+   "name": "46-Arm-6-A_socket_Pad R",
+   "matrix": [
+    0.96045853,
+    0.149659497,
+    0.23477715,
+    2.333278214,
+    -0.218307804,
+    0.928162452,
+    0.301424048,
+    1.09270763,
+    -0.172801342,
+    -0.340759401,
+    0.924134515,
+    2.989723997,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.829
+    }
    }
   }
  ],

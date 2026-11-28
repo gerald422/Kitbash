@@ -3,50 +3,6 @@
  "part": "41-Arm-3-B",
  "sockets": [
   {
-   "type": "Pad R",
-   "name": "MarFil Bladeguard - Arm 3B_socket_Pad R",
-   "matrix": [
-    0.834350776,
-    0.054046777,
-    -0.54857792,
-    0.511775537,
-    -0.474837421,
-    0.575933832,
-    -0.665454413,
-    -2.387004173,
-    0.27997893,
-    0.815707739,
-    0.506194346,
-    1.68295685,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "display_type": "ARROWS",
-   "display_size": 1.7335638999938965,
-   "props": {
-    "tiow_anchor": "copied"
-   },
-   "points": [
-    [
-     3.057252368,
-     2.07621097,
-     1.666816367
-    ],
-    [
-     2.791395589,
-     -0.756814755,
-     -2.345660374
-    ],
-    [
-     0.511775537,
-     -2.387004173,
-     1.68295685
-    ]
-   ]
-  },
-  {
    "type": "Hand R",
    "name": "MarFil Bladeguard - Arm 3B_socket_Hand R",
    "matrix": [
@@ -71,6 +27,59 @@
    "display_size": 1.1557092666625977,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad R",
+   "name": "41-Arm-3-B_socket_Pad R",
+   "matrix": [
+    0.973365948,
+    -0.19758466,
+    -0.11626639,
+    2.735363523,
+    0.05887977,
+    0.705593419,
+    -0.706167173,
+    -3.294891776,
+    0.221564136,
+    0.680513563,
+    0.698435476,
+    2.862798003,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/VeteranBladeSquad/Arms/MarFil Bladeguard - Arm 1A",
+     "lands": 0.572
+    }
    }
   }
  ],
@@ -124,50 +133,6 @@
    "sidecar": {
     "sockets": [
      {
-      "type": "Pad L",
-      "name": "MarFil Bladeguard - Arm 3B L_socket_Pad L",
-      "matrix": [
-       0.834258199,
-       -0.054857768,
-       0.548638225,
-       -0.496637184,
-       0.4748528,
-       0.577198684,
-       -0.664346695,
-       -2.393576004,
-       -0.280228674,
-       0.814759076,
-       0.507582068,
-       1.702432037,
-       0.0,
-       0.0,
-       0.0,
-       1.0
-      ],
-      "display_type": "ARROWS",
-      "display_size": 1.7335638999938965,
-      "props": {
-       "tiow_anchor": "copied"
-      },
-      "points": [
-       [
-        -3.044553596,
-        2.068851135,
-        1.678792358
-       ],
-       [
-        -2.77473243,
-        -0.770134904,
-        -2.328648209
-       ],
-       [
-        -0.496637184,
-        -2.393576004,
-        1.702432037
-       ]
-      ]
-     },
-     {
       "type": "Hand L",
       "name": "MarFil Bladeguard - Arm 3B L_socket_Hand L",
       "matrix": [
@@ -192,6 +157,59 @@
       "display_size": 1.1557092666625977,
       "props": {
        "tiow_anchor": "rule"
+      }
+     },
+     {
+      "type": "Pad L",
+      "name": "41-Arm-3-B-Mirrored_socket_Pad L",
+      "matrix": [
+       0.973365948,
+       0.19758466,
+       0.11626639,
+       -2.735363523,
+       -0.05887977,
+       0.705593419,
+       -0.706167173,
+       -3.294891776,
+       -0.221564136,
+       0.680513563,
+       0.698435476,
+       2.862798003,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "props": {
+       "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+       "kb_connectors": [
+        {
+         "kind": "guide",
+         "name": "shell",
+         "own_in_socket": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        }
+       ],
+       "kb_shape": {
+        "type": "Mar Fil - Tacticus/VeteranBladeSquad/Arms/MarFil Bladeguard - Arm 1A",
+        "lands": 0.572
+       }
       }
      }
     ],

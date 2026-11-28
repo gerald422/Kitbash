@@ -3,31 +3,6 @@
  "part": "58-Arm-2-R",
  "sockets": [
   {
-   "type": "Pad R",
-   "name": "58-Arm-2-R_socket_Pad R",
-   "matrix": [
-    0.939187,
-    0.079867,
-    -0.333988,
-    0.158338,
-    0.012247,
-    0.964169,
-    0.265004,
-    0.748609,
-    0.343187,
-    -0.252979,
-    0.904559,
-    3.674532,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "props": {
-    "tiow_from": "cut intercessor arm pad spot, sure (write_joints Nov 20)"
-   }
-  },
-  {
    "type": "Hand R",
    "name": "58-Arm-2-R_socket_Hand R",
    "matrix": [
@@ -50,6 +25,59 @@
    ],
    "props": {
     "tiow_from": "cut intercessor arm wrist a, sure (write_joints Nov 20)"
+   }
+  },
+  {
+   "type": "Pad R",
+   "name": "58-Arm-2-R_socket_Pad R",
+   "matrix": [
+    0.961430118,
+    0.074516277,
+    0.26476264,
+    2.709388442,
+    -0.195892534,
+    0.861225385,
+    0.468954881,
+    1.676119297,
+    -0.193074249,
+    -0.502732642,
+    0.842604451,
+    2.886957646,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/Intercessors-V2/Intercessors-Bits/Arms/MarFil Intercessor - Arm 5 R",
+     "lands": 0.674
+    }
    }
   }
  ],

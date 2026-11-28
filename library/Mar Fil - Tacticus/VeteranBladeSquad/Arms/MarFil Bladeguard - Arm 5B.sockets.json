@@ -3,51 +3,6 @@
  "part": "45-Arm-5-B",
  "sockets": [
   {
-   "type": "Pad R",
-   "name": "MarFil Bladeguard - Arm 5B_socket_Pad R",
-   "matrix": [
-    0.933086641,
-    0.041260178,
-    -0.357254368,
-    -0.559137492,
-    -0.303619008,
-    0.622766574,
-    -0.721086155,
-    -3.257115063,
-    0.192732551,
-    0.781312125,
-    0.593633294,
-    1.367685473,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "display_type": "ARROWS",
-   "display_size": 1.7503266334533691,
-   "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from Springles Pattern P - Duel Melee Arm 1 L, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     2.458681815,
-     -2.393453978,
-     -0.690896027
-    ],
-    [
-     1.239012472,
-     1.378426409,
-     2.359466584
-    ],
-    [
-     1.347056608,
-     3.753203726,
-     -3.075299045
-    ]
-   ]
-  },
-  {
    "type": "Hand R",
    "name": "MarFil Bladeguard - Arm 5B_socket_Hand R",
    "matrix": [
@@ -72,6 +27,59 @@
    "display_size": 1.166884422302246,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad R",
+   "name": "45-Arm-5-B_socket_Pad R",
+   "matrix": [
+    0.920495235,
+    -0.341974841,
+    0.189051695,
+    2.154542998,
+    0.372269867,
+    0.620446888,
+    -0.690262784,
+    -1.980689469,
+    0.118755181,
+    0.705761623,
+    0.698425512,
+    1.952281122,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.751
+    }
    }
   }
  ],
@@ -125,51 +133,6 @@
    "sidecar": {
     "sockets": [
      {
-      "type": "Pad L",
-      "name": "MarFil Bladeguard - Arm 5B L_socket_Pad L",
-      "matrix": [
-       0.933191,
-       -0.041663,
-       0.356935,
-       0.571225,
-       0.303466,
-       0.623342,
-       -0.720653,
-       -3.259235,
-       -0.192468,
-       0.780831,
-       0.594351,
-       1.374043,
-       0.0,
-       0.0,
-       0.0,
-       1.0
-      ],
-      "display_type": "ARROWS",
-      "display_size": 1.7503266334533691,
-      "props": {
-       "tiow_anchor": "pose",
-       "tiow_from": "Nov 8 pad fix: Josh's 62 seat from Springles Pattern P - Duel Melee Arm 1 L, turned about the shoulder joint to this arm's pose (was 'copied')"
-      },
-      "points": [
-       [
-        -2.493925888,
-        -2.40429125,
-        -0.614222168
-       ],
-       [
-        -1.125294525,
-        1.399686716,
-        2.318345428
-       ],
-       [
-        -1.389918167,
-        3.728102587,
-        -3.107481598
-       ]
-      ]
-     },
-     {
       "type": "Hand L",
       "name": "MarFil Bladeguard - Arm 5B L_socket_Hand L",
       "matrix": [
@@ -194,6 +157,59 @@
       "display_size": 1.166884422302246,
       "props": {
        "tiow_anchor": "rule"
+      }
+     },
+     {
+      "type": "Pad L",
+      "name": "45-Arm-5-B-Mirrored_socket_Pad L",
+      "matrix": [
+       0.920495235,
+       0.341974841,
+       -0.189051695,
+       -2.154542998,
+       -0.372269867,
+       0.620446888,
+       -0.690262784,
+       -1.980689469,
+       -0.118755181,
+       0.705761623,
+       0.698425512,
+       1.952281122,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "props": {
+       "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+       "kb_connectors": [
+        {
+         "kind": "guide",
+         "name": "shell",
+         "own_in_socket": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        }
+       ],
+       "kb_shape": {
+        "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+        "lands": 0.751
+       }
       }
      }
     ],

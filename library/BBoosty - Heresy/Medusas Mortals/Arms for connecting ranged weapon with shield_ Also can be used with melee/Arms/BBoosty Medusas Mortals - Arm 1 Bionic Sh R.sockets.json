@@ -34,28 +34,53 @@
    "type": "Pad R",
    "name": "RArm1_Bionic_Sh_socket_Pad R",
    "matrix": [
-    -0.946498,
-    0.052744,
-    0.318302,
-    2.91961,
-    0.023861,
-    -0.972383,
-    0.23208,
-    5.290143,
-    0.321759,
-    0.227269,
-    0.919138,
-    14.095645,
+    -0.91101857,
+    0.215268022,
+    -0.351674046,
+    -0.431367135,
+    -0.158905684,
+    -0.970303701,
+    -0.182297198,
+    2.50602395,
+    -0.380483006,
+    -0.11019125,
+    0.918200007,
+    14.89396371,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 3.0,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from Springles Pattern P - Melee Arm 1 R, turned about the shoulder joint to this arm's pose (was 'dome')"
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "BBoosty - Heresy/Consul/Arms/BBoosty Consul - Arm Empty R",
+     "lands": 0.597
+    }
    }
   }
  ],

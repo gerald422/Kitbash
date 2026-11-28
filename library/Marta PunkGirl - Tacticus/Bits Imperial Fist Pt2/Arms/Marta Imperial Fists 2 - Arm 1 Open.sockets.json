@@ -35,48 +35,56 @@
  "sockets": [
   {
    "type": "Pad R",
-   "name": "Marta Imperial Fists 2 - Arm 1 Open_socket_Pad R",
+   "name": "arm_1_open_socket_Pad R",
    "matrix": [
-    -0.974917,
-    -0.002245,
-    0.222518,
-    12.479418,
-    0.218092,
-    -0.208249,
-    0.953447,
-    18.200186,
-    0.044198,
-    0.978068,
-    0.20352,
-    6.078169,
+    -0.972929934,
+    0.047422959,
+    -0.226177342,
+    9.709938958,
+    -0.229791966,
+    -0.302357286,
+    0.925082358,
+    19.200674979,
+    -0.024516506,
+    0.952014338,
+    0.305069615,
+    6.792830802,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 2.7174830436706543,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from Springles Pattern P - Melee Arm 3 L, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     11.420427322387695,
-     16.93610191345215,
-     3.6589736938476562
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
     ],
-    [
-     12.057149887084961,
-     13.542896270751953,
-     7.160763740539551
-    ],
-    [
-     7.037060737609863,
-     12.721599578857422,
-     4.63317346572876
-    ]
-   ]
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/Bits Imperial Fist Pt2/Arms/Marta Imperial Fists 2 - Arm 1 Closed",
+     "lands": 1.0
+    }
+   }
   }
  ],
  "exact": [

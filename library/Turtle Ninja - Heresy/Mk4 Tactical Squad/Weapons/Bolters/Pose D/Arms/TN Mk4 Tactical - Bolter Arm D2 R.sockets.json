@@ -32,48 +32,56 @@
   },
   {
    "type": "Pad R",
-   "name": "TN Mk4 Tactical - Bolter Arm D2 R_socket_Pad R",
+   "name": "Mk4_Bolter_R_Arm_D_2_socket_Pad R",
    "matrix": [
-    0.911401,
-    0.022536,
-    -0.410904,
-    1.841522,
-    0.290034,
-    0.673181,
-    0.680226,
-    12.554339,
-    0.291943,
-    -0.739134,
-    0.607002,
-    13.707044,
+    0.962533331,
+    -0.066522996,
+    0.262873419,
+    4.214715742,
+    -0.152000038,
+    0.670444166,
+    0.726223986,
+    13.875449338,
+    -0.224553083,
+    -0.738972179,
+    0.635214564,
+    14.147792368,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 1.8103883266448975,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from TN Mk4 Tactical - Bolter Arm D4 R, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     4.3945393562316895,
-     11.889142990112305,
-     14.173884391784668
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
     ],
-    [
-     3.2106621265411377,
-     12.291597366333008,
-     9.403862953186035
-    ],
-    [
-     2.5761187076568604,
-     8.305227279663086,
-     11.482257843017578
-    ]
-   ]
+    "kb_shape": {
+     "type": "Turtle Ninja - Heresy/Mk4 Tactical Squad/Weapons/Single Arm/Arms/TN Mk4 Tactical - Lightning Power Fist A",
+     "lands": 0.761
+    }
+   }
   }
  ],
  "fits": {

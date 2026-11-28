@@ -35,48 +35,56 @@
  "sockets": [
   {
    "type": "Pad R",
-   "name": "Marta Deathwatch - DW Weapon T Ua 3_socket_Pad R",
+   "name": "DW_weapon_T_ua_3_socket_Pad R",
    "matrix": [
-    -0.85761,
-    -0.492547,
-    -0.147936,
-    0.778989,
-    -0.425533,
-    0.518087,
-    0.741959,
-    9.502178,
-    -0.288803,
-    0.699265,
-    -0.653918,
-    2.059549,
+    0.904222922,
+    0.042066606,
+    0.424981796,
+    4.214073686,
+    0.12111144,
+    0.929021717,
+    -0.349644896,
+    3.878530866,
+    -0.409525785,
+    0.367626898,
+    0.834949212,
+    10.784521928,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 3.008796215057373,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from Springles Pattern S - Duel Melee Arm 4 L (turned to spin 0), turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     3.024782657623291,
-     8.76002025604248,
-     7.836048126220703
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
     ],
-    [
-     1.6296247243881226,
-     3.347853899002075,
-     6.409025192260742
-    ],
-    [
-     1.108871579170227,
-     4.547138690948486,
-     12.058536529541016
-    ]
-   ]
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/Captain with Relic Shield/Arms/Marta Relic Captain - Set Arms 2.1",
+     "lands": 0.314
+    }
+   }
   }
  ],
  "exact": [

@@ -4,51 +4,6 @@
  "category": "Arms",
  "sockets": [
   {
-   "type": "Pad R",
-   "name": "TN Mk7-8 Assault - Mk7 Arm Single D3_socket_Pad R",
-   "matrix": [
-    0.492605,
-    0.853521,
-    -0.169837,
-    2.38282,
-    -0.704904,
-    0.505784,
-    0.497286,
-    7.675921,
-    0.510344,
-    -0.125246,
-    0.850801,
-    13.811564,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "display_type": "ARROWS",
-   "display_size": 2.2973859310150146,
-   "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from TN Mk7-8 Assault - Mk7 Arm Single D2 (turned to spin 0), turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     3.908773899078369,
-     6.7987775802612305,
-     9.02103042602539
-    ],
-    [
-     2.8210158348083496,
-     2.3735673427581787,
-     9.279525756835938
-    ],
-    [
-     1.1954212188720703,
-     5.291444778442383,
-     14.164658546447754
-    ]
-   ]
-  },
-  {
    "type": "Hand R",
    "name": "TN Mk7-8 Assault - Mk7 Arm Single D3_socket_Hand R",
    "matrix": [
@@ -73,6 +28,59 @@
    "display_size": 1.5315907001495361,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad R",
+   "name": "Mk7_Arm_Single_D_3_socket_Pad R",
+   "matrix": [
+    0.988302723,
+    -0.135085718,
+    0.070772498,
+    3.036710254,
+    0.121727518,
+    0.978329531,
+    0.167498273,
+    4.89237608,
+    -0.091865664,
+    -0.156922998,
+    0.98332936,
+    15.379055311,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Turtle Ninja - Heresy/Mk7-8 Assault Intercessors Addon 1/Arms/TN Mk7-8 Assault - Mk7 Arm Single A1",
+     "lands": 0.511
+    }
    }
   }
  ],

@@ -35,48 +35,56 @@
  "sockets": [
   {
    "type": "Pad R",
-   "name": "Marta Jul 2026 - Arm 5_socket_Pad R",
+   "name": "arm_5_socket_Pad R",
    "matrix": [
-    -0.96904,
-    0.021039,
-    0.245971,
-    13.588652,
-    0.240327,
-    -0.147405,
-    0.95943,
-    15.652753,
-    0.056443,
-    0.988846,
-    0.137791,
-    3.534414,
+    -0.94949497,
+    0.044117841,
+    -0.310662416,
+    11.405853303,
+    -0.312389868,
+    -0.22599633,
+    0.922680393,
+    16.246003846,
+    -0.029501848,
+    0.973129537,
+    0.228364194,
+    4.321236027,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 2.9328973293304443,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from Springles Pattern S - Melee Arm 3 R, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     13.087892532348633,
-     10.430861473083496,
-     4.673190116882324
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
     ],
-    [
-     11.048032760620117,
-     11.73239517211914,
-     0.6055593490600586
-    ],
-    [
-     12.871609687805176,
-     16.122190475463867,
-     4.061871528625488
-    ]
-   ]
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/Apothecary/Arms/Marta Apothecary - Apoth Arm With Gun Aim On Angle R",
+     "lands": 0.727
+    }
+   }
   }
  ],
  "exact": [

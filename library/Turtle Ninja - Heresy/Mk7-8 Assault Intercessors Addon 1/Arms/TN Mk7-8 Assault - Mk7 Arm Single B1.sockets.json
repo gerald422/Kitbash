@@ -4,51 +4,6 @@
  "category": "Arms",
  "sockets": [
   {
-   "type": "Pad R",
-   "name": "TN Mk7-8 Assault - Mk7 Arm Single B1_socket_Pad R",
-   "matrix": [
-    0.966979,
-    0.030424,
-    -0.253034,
-    1.566672,
-    0.254396,
-    -0.055553,
-    0.965503,
-    8.486518,
-    0.015318,
-    -0.997992,
-    -0.061458,
-    11.038336,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "display_type": "ARROWS",
-   "display_size": 1.7501776218414307,
-   "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from MarFil Assault - Arm 8A R, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     4.434447288513184,
-     5.415836811065674,
-     12.597774505615234
-    ],
-    [
-     1.9632678031921387,
-     4.927940845489502,
-     8.425451278686523
-    ],
-    [
-     1.984848976135254,
-     1.1504182815551758,
-     11.9608154296875
-    ]
-   ]
-  },
-  {
    "type": "Hand R",
    "name": "TN Mk7-8 Assault - Mk7 Arm Single B1_socket_Hand R",
    "matrix": [
@@ -73,6 +28,56 @@
    "display_size": 1.1667850017547607,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad R",
+   "name": "Mk7_Arm_Single_B_1_socket_Pad R",
+   "matrix": [
+    0.932177715,
+    -0.078170994,
+    0.353458868,
+    3.836554955,
+    -0.327906151,
+    0.231336222,
+    0.915949584,
+    7.34267526,
+    -0.153368569,
+    -0.969728407,
+    0.190014018,
+    11.618781302,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "Josh's shell in '04 Stage 4 - Arm types, shell placed by shape (2026-11-28)' (notes 175, 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_josh": "04 Stage 4 - Arm types, shell placed by shape (2026-11-28).blend"
    }
   }
  ],

@@ -35,48 +35,56 @@
  "sockets": [
   {
    "type": "Pad R",
-   "name": "Marta Blood Angels - BA Arms 1 Open Hand_socket_Pad R",
+   "name": "BA_arms_1_open_hand_socket_Pad R",
    "matrix": [
-    -0.943796,
-    -0.083624,
-    0.319778,
-    10.049873,
-    0.330124,
-    -0.190467,
-    0.924522,
-    19.018506,
-    -0.016405,
-    0.978125,
-    0.207369,
-    1.023308,
+    -0.956527176,
+    -0.144149502,
+    -0.253527856,
+    7.715027716,
+    -0.246743639,
+    -0.063443542,
+    0.967002721,
+    19.790434203,
+    -0.155477749,
+    0.987519814,
+    0.025117008,
+    0.114531377,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 2.514720916748047,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from MarFil Assault - Power Fist C2 L, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     8.854761123657227,
-     17.496742248535156,
-     -1.4572618007659912
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
     ],
-    [
-     9.706236839294434,
-     13.7301025390625,
-     1.5091819763183594
-    ],
-    [
-     4.743178844451904,
-     13.071789741516113,
-     -0.5821404457092285
-    ]
-   ]
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/Techmarine/Arms/Marta Techmarine - Arms 1",
+     "lands": 0.846
+    }
+   }
   }
  ],
  "exact": [

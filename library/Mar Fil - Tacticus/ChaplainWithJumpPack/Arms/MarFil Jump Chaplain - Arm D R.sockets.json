@@ -28,51 +28,6 @@
    }
   },
   {
-   "type": "Pad R",
-   "name": "MarFil Jump Chaplain - Arm D R_socket_Pad R",
-   "matrix": [
-    0.951955765,
-    -0.03031525,
-    -0.304731034,
-    0.329931461,
-    -0.046184646,
-    0.969493988,
-    -0.240724235,
-    -0.789141555,
-    0.302731821,
-    0.243232265,
-    0.921516497,
-    2.948732161,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "display_type": "ARROWS",
-   "display_size": 1.8609386682510376,
-   "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from MarFil Jump Chaplain - Arm B R, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     1.908691528,
-     3.413288234,
-     -2.382667456
-    ],
-    [
-     2.193483505,
-     -2.055484559,
-     -2.688817473
-    ],
-    [
-     0.369358223,
-     -0.119818691,
-     2.812632533
-    ]
-   ]
-  },
-  {
    "type": "Forearm R",
    "name": "16-Arm-Right-D_socket_Forearm R",
    "matrix": [
@@ -95,6 +50,59 @@
    ],
    "props": {
     "tiow_from": "connector wrist B (seat.py Nov 15)"
+   }
+  },
+  {
+   "type": "Pad R",
+   "name": "16-Arm-Right-D_socket_Pad R",
+   "matrix": [
+    0.959097699,
+    -0.093322929,
+    0.267245271,
+    2.977055955,
+    0.117182709,
+    0.990294673,
+    -0.074735237,
+    0.765711696,
+    -0.257677823,
+    0.102995691,
+    0.960725537,
+    2.886888286,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/ChaplainWithJumpPack/Arms/MarFil Jump Chaplain - Arm B R",
+     "lands": 0.757
+    }
    }
   }
  ],

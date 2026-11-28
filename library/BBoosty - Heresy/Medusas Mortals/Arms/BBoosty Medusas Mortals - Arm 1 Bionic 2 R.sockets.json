@@ -34,28 +34,53 @@
    "type": "Pad R",
    "name": "RArm1_Bionic2_socket_Pad R",
    "matrix": [
-    -0.928521,
-    -0.061072,
-    0.366161,
-    5.046591,
-    -0.118903,
-    -0.885456,
-    -0.449213,
-    -2.024157,
-    0.351662,
-    -0.460656,
-    0.814935,
-    12.276275,
+    -0.955325136,
+    0.060762257,
+    -0.28918954,
+    1.905605716,
+    0.051876545,
+    -0.928936405,
+    -0.366551603,
+    -1.789136194,
+    -0.290920719,
+    -0.365178677,
+    0.884312092,
+    12.425494297,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 3.0,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from Springles Pattern C - Helmet Hold Arm, turned about the shoulder joint to this arm's pose (was 'dome')"
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "BBoosty - Heresy/Medusas Mortals/Arms for connecting ranged weapon with shield_ Also can be used with melee/Arms/BBoosty Medusas Mortals - Arm 1 Bionic 2 Sh R",
+     "lands": 0.69
+    }
    }
   }
  ],

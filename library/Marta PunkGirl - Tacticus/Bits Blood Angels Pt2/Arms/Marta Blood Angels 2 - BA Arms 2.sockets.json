@@ -53,6 +53,59 @@
    "props": {
     "tiow_from": "Marta wrist: TIOW wrist face (round_tol 0.2), roll = torso up+forward (as Springles; TIOW armour roll scatters on Marta arms)"
    }
+  },
+  {
+   "type": "Pad R",
+   "name": "BA_arms_2_socket_Pad R",
+   "matrix": [
+    -0.96361352,
+    -0.11018048,
+    -0.243530898,
+    -6.687431095,
+    -0.259387721,
+    0.165458698,
+    0.951495447,
+    6.630319859,
+    -0.064542008,
+    0.980042625,
+    -0.188018512,
+    -3.779500072,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/Techmarine/Arms/Marta Techmarine - Arms 1",
+     "lands": 0.746
+    }
+   }
   }
  ],
  "original": {

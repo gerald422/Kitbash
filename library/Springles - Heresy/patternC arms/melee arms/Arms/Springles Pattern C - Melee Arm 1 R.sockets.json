@@ -36,28 +36,53 @@
    "type": "Pad R",
    "name": "patternC melee Rarm 1_socket_Pad R",
    "matrix": [
-    0.143792,
-    -0.973112,
-    0.179906,
-    -218.786065,
-    0.954423,
-    0.08833,
-    -0.285061,
-    17.047736,
-    0.261502,
-    0.212699,
-    0.941472,
-    13.610704,
+    0.032113146,
+    -0.998046239,
+    0.053609193,
+    -219.052663555,
+    0.975798317,
+    0.042914685,
+    0.214419686,
+    19.625080051,
+    -0.216301811,
+    0.045426241,
+    0.975270293,
+    13.321388305,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 3.0,
    "props": {
-    "tiow_anchor": "copied",
-    "tiow_from": "Josh's 62 on patternC heavy Rarm 4 (actual.blend, 20 Oct), turned with this arm's shoulder (match 0.07 mm), clear of its armour"
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Springles - Heresy/patternS arms/2 handed melee/Arms/Springles Pattern S - Duel Melee Arm 1 R",
+     "lands": 0.549
+    }
    }
   }
  ],

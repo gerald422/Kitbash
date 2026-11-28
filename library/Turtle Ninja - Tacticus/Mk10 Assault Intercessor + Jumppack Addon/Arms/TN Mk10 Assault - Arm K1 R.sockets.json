@@ -3,51 +3,6 @@
  "part": "Mk10_2.0_Arm_Right_K_1",
  "sockets": [
   {
-   "type": "Pad R",
-   "name": "TN Mk10 Assault - Arm K1 R_socket_Pad R",
-   "matrix": [
-    0.873522,
-    0.19033,
-    -0.448033,
-    0.864587,
-    0.370696,
-    0.336454,
-    0.865669,
-    11.724081,
-    0.315506,
-    -0.922265,
-    0.223345,
-    9.331419,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "display_type": "ARROWS",
-   "display_size": 1.8600256443023682,
-   "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from TN Mk10 Assault - Arm Bent A1 L, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     2.178215980529785,
-     6.849933624267578,
-     6.430752277374268
-    ],
-    [
-     3.0020060539245605,
-     7.0418381690979,
-     10.841383934020996
-    ],
-    [
-     0.6457252502441406,
-     11.953116416931152,
-     9.117226600646973
-    ]
-   ]
-  },
-  {
    "type": "Hand R",
    "name": "TN Mk10 Assault - Arm K1 R_socket_Hand R",
    "matrix": [
@@ -72,6 +27,59 @@
    "display_size": 1.2400171756744385,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad R",
+   "name": "Mk10_2.0_Arm_Right_K_1_socket_Pad R",
+   "matrix": [
+    0.997536727,
+    0.070134771,
+    -0.000998578,
+    2.764299742,
+    -0.017112069,
+    0.257140187,
+    0.966223937,
+    11.719603109,
+    0.068022442,
+    -0.963826158,
+    0.257706343,
+    9.57276429,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Turtle Ninja - Tacticus/Mk10 Assault Intercessor + Jumppack Addon/Arms/TN Mk10 Assault - Arm A1 R",
+     "lands": 0.537
+    }
    }
   }
  ],

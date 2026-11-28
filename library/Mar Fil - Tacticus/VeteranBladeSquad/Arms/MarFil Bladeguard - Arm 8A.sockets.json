@@ -3,51 +3,6 @@
  "part": "50-Arm-8-A",
  "sockets": [
   {
-   "type": "Pad R",
-   "name": "MarFil Bladeguard - Arm 8A_socket_Pad R",
-   "matrix": [
-    0.758148676,
-    0.081047625,
-    -0.647025971,
-    0.062172453,
-    -0.347626386,
-    0.889724986,
-    -0.29588107,
-    -1.28458168,
-    0.551694087,
-    0.449245008,
-    0.702718628,
-    2.76670558,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "display_type": "ARROWS",
-   "display_size": 1.8357081413269043,
-   "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from MarFil Bladeguard - Arm 8A L, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     2.864762932,
-     2.810015289,
-     0.956720224
-    ],
-    [
-     2.881637119,
-     -2.161997182,
-     -1.46257924
-    ],
-    [
-     0.617942005,
-     -1.770249856,
-     3.160953242
-    ]
-   ]
-  },
-  {
    "type": "Hand R",
    "name": "MarFil Bladeguard - Arm 8A_socket_Hand R",
    "matrix": [
@@ -72,6 +27,59 @@
    "display_size": 1.2238054275512695,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad R",
+   "name": "50-Arm-8-A_socket_Pad R",
+   "matrix": [
+    0.969784115,
+    0.129998833,
+    -0.206443467,
+    2.156314206,
+    -0.206016765,
+    0.889626332,
+    -0.407581564,
+    -1.821995847,
+    0.130671295,
+    0.437796636,
+    0.88952786,
+    3.891677672,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.858
+    }
    }
   }
  ],

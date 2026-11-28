@@ -3,51 +3,6 @@
  "part": "38-Arm-2-A",
  "sockets": [
   {
-   "type": "Pad R",
-   "name": "MarFil Bladeguard - Arm 2A_socket_Pad R",
-   "matrix": [
-    0.85534619,
-    0.348674634,
-    -0.383156978,
-    0.476573305,
-    -0.330127106,
-    0.936836218,
-    0.115564551,
-    0.089637994,
-    0.399248681,
-    0.027642762,
-    0.91642584,
-    2.799369489,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "display_type": "ARROWS",
-   "display_size": 1.6188182830810547,
-   "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from MarFil Bladeguard - Sword Handled A, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     2.26308161,
-     -2.59770677,
-     -0.843535498
-    ],
-    [
-     1.014944833,
-     1.875132813,
-     1.671737625
-    ],
-    [
-     0.466387431,
-     1.118644516,
-     -4.843382933
-    ]
-   ]
-  },
-  {
    "type": "Hand R",
    "name": "MarFil Bladeguard - Arm 2A_socket_Hand R",
    "matrix": [
@@ -72,6 +27,59 @@
    "display_size": 1.0792121887207031,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad R",
+   "name": "38-Arm-2-A_socket_Pad R",
+   "matrix": [
+    0.92501569,
+    -0.159614831,
+    0.34477203,
+    1.989017145,
+    0.067190087,
+    0.961892281,
+    0.265045371,
+    0.88117543,
+    -0.373939372,
+    -0.222006341,
+    0.900491293,
+    2.127147608,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.774
+    }
    }
   }
  ],

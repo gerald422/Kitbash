@@ -34,28 +34,53 @@
    "type": "Pad R",
    "name": "RArm2_Bionic2_socket_Pad R",
    "matrix": [
-    -0.903631,
-    -0.157425,
-    0.398277,
-    6.410943,
-    -0.109343,
-    -0.814333,
-    -0.569972,
-    -4.431303,
-    0.414069,
-    -0.558611,
-    0.718672,
-    14.042514,
+    -0.956430355,
+    -0.106588027,
+    -0.271753165,
+    2.372911158,
+    0.206118073,
+    -0.905799913,
+    -0.37015219,
+    -3.359446465,
+    -0.206705654,
+    -0.410053503,
+    0.888330794,
+    13.939424256,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 3.0,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from Springles Pattern C - Helmet Hold Arm, turned about the shoulder joint to this arm's pose (was 'dome')"
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "BBoosty - Heresy/Praetor with Paragon Blade/Arms/BBoosty Praetor - Arm 2 R",
+     "lands": 0.799
+    }
    }
   }
  ],

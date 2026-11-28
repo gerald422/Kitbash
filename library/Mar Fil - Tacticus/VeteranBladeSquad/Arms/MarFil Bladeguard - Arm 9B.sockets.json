@@ -3,50 +3,6 @@
  "part": "53-Arm-9-B",
  "sockets": [
   {
-   "type": "Pad R",
-   "name": "MarFil Bladeguard - Arm 9B_socket_Pad R",
-   "matrix": [
-    0.93456975,
-    0.200343956,
-    -0.294009628,
-    0.377182398,
-    -0.055785277,
-    0.898676262,
-    0.435050681,
-    1.031570268,
-    0.351379206,
-    -0.390183868,
-    0.851051852,
-    3.022646724,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "display_type": "ARROWS",
-   "display_size": 2.010161876678467,
-   "props": {
-    "tiow_anchor": "copied"
-   },
-   "points": [
-    [
-     2.354193037,
-     2.132178123,
-     -2.060911191
-    ],
-    [
-     1.240093847,
-     -2.865299731,
-     0.108874851
-    ],
-    [
-     0.377182398,
-     1.031570268,
-     3.022646724
-    ]
-   ]
-  },
-  {
    "type": "Hand R",
    "name": "MarFil Bladeguard - Arm 9B_socket_Hand R",
    "matrix": [
@@ -71,6 +27,59 @@
    "display_size": 1.3401079177856445,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad R",
+   "name": "53-Arm-9-B_socket_Pad R",
+   "matrix": [
+    0.924171893,
+    -0.034250803,
+    0.380436399,
+    2.027622572,
+    -0.127979279,
+    0.910641801,
+    0.392878041,
+    1.199108471,
+    -0.359898325,
+    -0.411775258,
+    0.837207478,
+    2.883397176,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.807
+    }
    }
   }
  ],
@@ -124,50 +133,6 @@
    "sidecar": {
     "sockets": [
      {
-      "type": "Pad L",
-      "name": "MarFil Bladeguard - Arm 9B L_socket_Pad L",
-      "matrix": [
-       0.934858263,
-       -0.201404691,
-       0.292363018,
-       -0.364294846,
-       0.057809718,
-       0.898876905,
-       0.434371322,
-       1.017942331,
-       -0.350282758,
-       -0.389174223,
-       0.851965666,
-       3.031854034,
-       0.0,
-       0.0,
-       0.0,
-       1.0
-      ],
-      "display_type": "ARROWS",
-      "display_size": 2.010162115097046,
-      "props": {
-       "tiow_anchor": "copied"
-      },
-      "points": [
-       [
-        -2.339569885,
-        2.132912777,
-        -2.055882095
-       ],
-       [
-        -1.219761688,
-        -2.864834883,
-        0.107922913
-       ],
-       [
-        -0.364294846,
-        1.017942331,
-        3.031854034
-       ]
-      ]
-     },
-     {
       "type": "Hand L",
       "name": "MarFil Bladeguard - Arm 9B L_socket_Hand L",
       "matrix": [
@@ -192,6 +157,59 @@
       "display_size": 1.3401081562042236,
       "props": {
        "tiow_anchor": "rule"
+      }
+     },
+     {
+      "type": "Pad L",
+      "name": "53-Arm-9-B-Mirrored_socket_Pad L",
+      "matrix": [
+       0.924171893,
+       0.034250803,
+       -0.380436399,
+       -2.027622572,
+       0.127979279,
+       0.910641801,
+       0.392878041,
+       1.199108471,
+       0.359898325,
+       -0.411775258,
+       0.837207478,
+       2.883397176,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ],
+      "props": {
+       "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+       "kb_connectors": [
+        {
+         "kind": "guide",
+         "name": "shell",
+         "own_in_socket": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        }
+       ],
+       "kb_shape": {
+        "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+        "lands": 0.807
+       }
       }
      }
     ],

@@ -3,51 +3,6 @@
  "part": "48-Arm-7-A",
  "sockets": [
   {
-   "type": "Pad R",
-   "name": "48-Arm-7-A_socket_Pad R",
-   "matrix": [
-    0.816080806,
-    -0.045515974,
-    -0.576143044,
-    -0.859503877,
-    0.128770221,
-    0.9861539,
-    0.104491222,
-    0.310715344,
-    0.563408952,
-    -0.159463368,
-    0.810642915,
-    4.789159194,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "display_type": "ARROWS",
-   "display_size": 1.9679536819458008,
-   "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from MarFil Bladeguard - Arm 7B L, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     2.78701609,
-     1.958472019,
-     0.076290379
-    ],
-    [
-     1.46799412,
-     -3.260842557,
-     1.075285573
-    ],
-    [
-     -0.665626332,
-     0.861998892,
-     4.709555534
-    ]
-   ]
-  },
-  {
    "type": "Hand R",
    "name": "48-Arm-7-A_socket_Hand R",
    "matrix": [
@@ -72,6 +27,59 @@
    "display_size": 1.3119690418243408,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad R",
+   "name": "48-Arm-7-A_socket_Pad R",
+   "matrix": [
+    0.992918951,
+    0.097141745,
+    0.068370629,
+    1.869479878,
+    -0.113021845,
+    0.949715215,
+    0.292005801,
+    0.677004403,
+    -0.036567854,
+    -0.297665857,
+    0.953970355,
+    5.205601504,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.833
+    }
    }
   }
  ],

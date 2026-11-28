@@ -35,48 +35,56 @@
  "sockets": [
   {
    "type": "Pad R",
-   "name": "Marta Bionics - Amrs Bionic Arm 3 With Rifle Primary_socket_Pad",
+   "name": "bionic-amrs-bionic-arm-3-with-rifle-primary_socket_Pad R",
    "matrix": [
-    -0.963075,
-    -0.008719,
-    0.269059,
-    -0.126156,
-    0.255765,
-    0.282128,
-    0.924653,
-    15.880844,
-    -0.083971,
-    0.959332,
-    -0.26948,
-    8.29533,
+    -0.972591842,
+    0.191150185,
+    -0.132382123,
+    -3.116116718,
+    0.047857698,
+    0.721729375,
+    0.690520868,
+    15.523433509,
+    0.227537392,
+    0.665259592,
+    -0.711096018,
+    7.415530283,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 3.255838394165039,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from Springles Pattern P - Heavy Arm 2 R, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     -0.7242293357849121,
-     11.383567810058594,
-     11.017241477966309
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
     ],
-    [
-     -4.52044677734375,
-     11.957902908325195,
-     8.7090425491333
-    ],
-    [
-     -2.954843044281006,
-     16.238643646240234,
-     9.930428504943848
-    ]
-   ]
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/bionics-for-bois-and-gurls-september-23/Arms/Marta Bionics - Amrs Bionic Arm 2 Primary",
+     "lands": 0.843
+    }
+   }
   }
  ],
  "exact": [

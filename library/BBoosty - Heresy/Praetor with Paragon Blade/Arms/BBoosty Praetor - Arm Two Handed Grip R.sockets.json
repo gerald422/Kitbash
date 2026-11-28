@@ -34,28 +34,53 @@
    "type": "Pad R",
    "name": "Rarm_TwoHandedGrip_socket_Pad R",
    "matrix": [
-    -0.903958,
-    -0.138117,
-    0.404649,
-    -0.263454,
-    0.323422,
-    -0.839885,
-    0.435833,
-    13.030481,
-    0.279666,
-    0.524866,
-    0.803926,
-    7.454071,
+    -0.923129845,
+    -0.280290441,
+    -0.263130298,
+    -3.692022956,
+    0.176989823,
+    -0.917429349,
+    0.356329843,
+    12.447113291,
+    -0.341288968,
+    0.282368164,
+    0.896542969,
+    8.344907713,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 3.0,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from Springles Pattern S - Ranged Arm 5 L, turned about the shoulder joint to this arm's pose (was 'dome')"
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "BBoosty - Heresy/Consul/Arms/BBoosty Consul - Arm Empty R",
+     "lands": 0.457
+    }
    }
   }
  ],

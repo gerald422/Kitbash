@@ -35,48 +35,56 @@
  "sockets": [
   {
    "type": "Pad R",
-   "name": "Marta Blood Angels - BA Arms 2 Closed Hand_socket_Pad R",
+   "name": "BA_arms_2_closed_hand_socket_Pad R",
    "matrix": [
-    -0.991481,
-    0.033693,
-    0.125754,
-    9.763991,
-    0.118862,
-    0.628298,
-    0.768835,
-    17.404499,
-    -0.053105,
-    0.777235,
-    -0.626955,
-    -2.050187,
+    -0.957238402,
+    0.054863451,
+    -0.284049503,
+    7.605711664,
+    -0.251760124,
+    0.325711918,
+    0.911334181,
+    18.246557203,
+    0.142516738,
+    0.943875947,
+    -0.297971219,
+    0.099351957,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 2.5783767700195312,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from Springles Pattern S - Ranged Arm 4 L, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     9.163162231445312,
-     12.995094299316406,
-     3.0413389205932617
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
     ],
-    [
-     6.890366077423096,
-     13.294987678527832,
-     -0.8463382720947266
-    ],
-    [
-     8.959765434265137,
-     18.450176239013672,
-     0.37664079666137695
-    ]
-   ]
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/Bits Death Watch Pt2/Arms/Marta Deathwatch 2 - DW Arms 2 R",
+     "lands": 0.637
+    }
+   }
   }
  ],
  "exact": [

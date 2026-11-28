@@ -6,25 +6,53 @@
    "type": "Pad R",
    "name": "132-Bolter-A-Grenade-2-individual-R_socket_Pad R",
    "matrix": [
-    0.918233,
-    0.005749,
-    -0.395997,
-    -0.266725,
-    -0.153236,
-    0.927173,
-    -0.341859,
-    -1.49707,
-    0.365192,
-    0.374586,
-    0.852244,
-    3.870865,
+    0.942997732,
+    0.009899592,
+    0.332651178,
+    2.217789245,
+    0.126344918,
+    0.914073855,
+    -0.385365119,
+    -1.331070664,
+    -0.307883481,
+    0.405427171,
+    0.860719465,
+    3.43041945,
     0.0,
     0.0,
     0.0,
     1.0
    ],
    "props": {
-    "tiow_from": "cut intercessor arm pad spot, sure (write_joints Nov 20)"
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.722
+    }
    }
   }
  ],

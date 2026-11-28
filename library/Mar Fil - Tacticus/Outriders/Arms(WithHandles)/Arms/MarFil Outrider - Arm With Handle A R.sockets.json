@@ -3,31 +3,6 @@
  "part": "7-ArmWithHandle-Right-A",
  "sockets": [
   {
-   "type": "Pad R",
-   "name": "7-ArmWithHandle-Right-A_socket_Pad R",
-   "matrix": [
-    0.957448,
-    -0.075262,
-    -0.27862,
-    0.030859,
-    -0.085088,
-    0.848877,
-    -0.521696,
-    -1.898028,
-    0.275779,
-    0.523203,
-    0.806352,
-    2.837841,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "props": {
-    "tiow_from": "cut Assault Arm Pad spot, sure (write_joints Nov 20)"
-   }
-  },
-  {
    "type": "Hand R",
    "name": "MarFil Outrider - Arm With Handle A R_socket_Hand R",
    "matrix": [
@@ -52,6 +27,56 @@
    "display_size": 1.766197919845581,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad R",
+   "name": "7-ArmWithHandle-Right-A_socket_Pad R",
+   "matrix": [
+    0.906911147,
+    -0.206743141,
+    0.367108231,
+    2.414520093,
+    0.345523347,
+    0.863557468,
+    -0.367262554,
+    -1.467465412,
+    -0.241090762,
+    0.459918162,
+    0.854605833,
+    3.342960355,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "Josh's shell in '04 Stage 4 - Arm types, shell placed by shape (2026-11-28)' (notes 175, 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_josh": "04 Stage 4 - Arm types, shell placed by shape (2026-11-28).blend"
    }
   }
  ],

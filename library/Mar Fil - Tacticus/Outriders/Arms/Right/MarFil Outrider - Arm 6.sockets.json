@@ -3,31 +3,6 @@
  "part": "18-Arm-6",
  "sockets": [
   {
-   "type": "Pad R",
-   "name": "18-Arm-6_socket_Pad R",
-   "matrix": [
-    0.917483,
-    0.145911,
-    -0.370047,
-    -0.16053,
-    -0.073739,
-    0.976557,
-    0.202234,
-    0.617103,
-    0.390881,
-    -0.158259,
-    0.906733,
-    3.958086,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "props": {
-    "tiow_from": "cut Assault Arm Pad spot, sure (write_joints Nov 20)"
-   }
-  },
-  {
    "type": "Hand R",
    "name": "MarFil Outrider - Arm 6_socket_Hand R",
    "matrix": [
@@ -52,6 +27,59 @@
    "display_size": 1.3750356435775757,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad R",
+   "name": "18-Arm-6_socket_Pad R",
+   "matrix": [
+    0.958280618,
+    0.050808271,
+    0.281274361,
+    2.63903984,
+    -0.108754492,
+    0.974870044,
+    0.19442179,
+    0.547097877,
+    -0.264329807,
+    -0.216901208,
+    0.939725541,
+    3.624724634,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.956
+    }
    }
   }
  ],

@@ -58,25 +58,53 @@
    "type": "Pad R",
    "name": "117-Arm-9-R-B_socket_Pad R",
    "matrix": [
-    0.955817,
-    -0.06426,
-    -0.28685,
-    0.067256,
-    0.025888,
-    0.990423,
-    -0.135613,
-    -0.561019,
-    0.292818,
-    0.122196,
-    0.948328,
-    3.636911,
+    0.942789536,
+    -0.103437785,
+    0.316935751,
+    2.601196445,
+    0.122838476,
+    0.991545837,
+    -0.041801549,
+    -0.022228427,
+    -0.309932827,
+    0.078341629,
+    0.947525427,
+    3.184902115,
     0.0,
     0.0,
     0.0,
     1.0
    ],
    "props": {
-    "tiow_from": "cut Assault Arm Pad spot, sure (write_joints Nov 20)"
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.999
+    }
    }
   }
  ],
@@ -183,27 +211,55 @@
      },
      {
       "type": "Pad L",
-      "name": "MarFil Assault - Arm 9A L_socket_Pad L",
+      "name": "118-Arm-9-L-A_socket_Pad L",
       "matrix": [
-       0.955817,
-       0.06426,
-       0.28685,
-       -0.067256,
-       -0.025888,
-       0.990423,
-       -0.135613,
-       -0.561019,
-       -0.292818,
-       0.122196,
-       0.948328,
-       3.636911,
+       0.942789536,
+       0.103437785,
+       -0.316935751,
+       -2.601196445,
+       -0.122838476,
+       0.991545837,
+       -0.041801549,
+       -0.022228427,
+       0.309932827,
+       0.078341629,
+       0.947525427,
+       3.184902115,
        0.0,
        0.0,
        0.0,
        1.0
       ],
       "props": {
-       "tiow_from": "cut Assault Arm Pad spot, sure (write_joints Nov 20)"
+       "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+       "kb_connectors": [
+        {
+         "kind": "guide",
+         "name": "shell",
+         "own_in_socket": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        }
+       ],
+       "kb_shape": {
+        "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+        "lands": 0.999
+       }
       }
      }
     ],

@@ -36,28 +36,53 @@
    "type": "Pad R",
    "name": "patternC slung arm_socket_Pad R",
    "matrix": [
-    0.002791,
-    -0.9741,
-    -0.22608,
-    -85.451043,
-    0.957221,
-    0.06801,
-    -0.281224,
-    49.654422,
-    0.289314,
-    -0.215622,
-    0.932629,
-    14.272025,
+    -0.062043314,
+    -0.982718575,
+    -0.174402579,
+    -85.599645748,
+    0.981623769,
+    -0.091675785,
+    0.167362645,
+    52.036913215,
+    -0.180459556,
+    -0.160813873,
+    0.970347934,
+    14.024556917,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 3.0,
    "props": {
-    "tiow_anchor": "copied",
-    "tiow_from": "Josh's 62 on patternC heavy Rarm 4 (actual.blend, 20 Oct), turned with this arm's shoulder (match 0.02 mm), clear of its armour"
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Springles - Heresy/patternP arms/tactical arms/Arms/Springles Pattern P - Ranged Arm 1 R",
+     "lands": 0.543
+    }
    }
   }
  ],

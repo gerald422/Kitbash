@@ -32,48 +32,56 @@
   },
   {
    "type": "Pad R",
-   "name": "TN Mk6 Addon - Bolter C3 R_socket_Pad R",
+   "name": "Mk6_Bolter_C_R_3_socket_Pad R",
    "matrix": [
-    0.960324,
-    0.061675,
-    -0.271983,
-    16.260685,
-    0.092639,
-    0.849322,
-    0.519683,
-    7.732888,
-    0.263051,
-    -0.524259,
-    0.80991,
-    19.652569,
+    0.881933069,
+    -0.101062128,
+    0.46041173,
+    19.338709616,
+    -0.119473339,
+    0.896926251,
+    0.425734957,
+    7.207011825,
+    -0.455981909,
+    -0.430475761,
+    0.778956224,
+    19.169150176,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 1.9897722005844116,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from TN Mk6 Addon - Bolter A2 L, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     19.639738082885742,
-     7.143919467926025,
-     18.065176010131836
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
     ],
-    [
-     17.163524627685547,
-     7.719442367553711,
-     12.874763488769531
-    ],
-    [
-     16.972822189331055,
-     2.2490768432617188,
-     15.854569435119629
-    ]
-   ]
+    "kb_shape": {
+     "type": "Turtle Ninja - Heresy/Mk7-8 Assault Intercessors Addon 1/Arms/TN Mk7-8 Assault - Mk7 Arm Single B1",
+     "lands": 0.397
+    }
+   }
   }
  ],
  "fits": {

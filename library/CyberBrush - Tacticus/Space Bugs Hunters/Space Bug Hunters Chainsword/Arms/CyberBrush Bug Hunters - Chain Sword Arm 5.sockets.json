@@ -7,28 +7,53 @@
    "type": "Pad R",
    "name": "5_socket_Pad R",
    "matrix": [
-    -0.995702,
-    2.3e-05,
-    0.092463,
-    4.507263,
-    0.087095,
-    -0.33552,
-    0.937982,
-    17.225354,
-    0.031045,
-    0.942031,
-    0.334086,
-    9.93978,
+    -0.924902625,
+    0.08213564,
+    -0.371185678,
+    2.065613296,
+    -0.218821692,
+    0.683394046,
+    0.696469543,
+    17.816827178,
+    0.310881107,
+    0.725396325,
+    -0.614122688,
+    6.303772388,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 3.0,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from TN Mk4 Tactical - Bolter Arm C1 R, turned about the shoulder joint to this arm's pose (was 'dome')"
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "CyberBrush - Tacticus/Space Bugs Hunters/Space Bug Hunters Fist/Arms/CyberBrush Bug Hunters - Fist 2 (3)",
+     "lands": 0.821
+    }
    }
   }
  ],

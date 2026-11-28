@@ -35,48 +35,56 @@
  "sockets": [
   {
    "type": "Pad R",
-   "name": "Marta Bionics - Power Fists Bionic Power Fist Closed_socket_Pad",
+   "name": "bionic-power-fists-bionic-power-fist-closed_socket_Pad R",
    "matrix": [
-    -0.907996,
-    -0.167881,
-    0.383873,
-    13.162587,
-    0.397963,
-    -0.05905,
-    0.915499,
-    18.666507,
-    -0.131026,
-    0.984037,
-    0.120428,
-    5.008158,
+    -0.94548103,
+    0.053619258,
+    -0.321229795,
+    10.941361465,
+    0.303724378,
+    0.501157306,
+    -0.810304683,
+    11.143112213,
+    0.117538886,
+    -0.863694317,
+    -0.490120705,
+    2.831578421,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 2.7148663997650146,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from MarFil Assault - Power Fist C1 L, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     12.633017539978027,
-     16.045324325561523,
-     3.321833848953247
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
     ],
-    [
-     11.368022918701172,
-     12.83377742767334,
-     7.643243312835693
-    ],
-    [
-     7.492501258850098,
-     12.442261695861816,
-     2.8405709266662598
-    ]
-   ]
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/Apothecary/Arms/Marta Apothecary - Apoth Arm With Gun Aim On Angle R",
+     "lands": 0.461
+    }
+   }
   }
  ],
  "exact": [

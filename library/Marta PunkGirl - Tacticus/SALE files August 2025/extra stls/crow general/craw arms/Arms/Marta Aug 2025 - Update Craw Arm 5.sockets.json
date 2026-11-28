@@ -35,48 +35,56 @@
  "sockets": [
   {
    "type": "Pad R",
-   "name": "Marta Aug 2025 - Update Craw Arm 5_socket_Pad R",
+   "name": "update_craw_arm_5_socket_Pad R",
    "matrix": [
-    -0.951907,
-    -0.216514,
-    0.216781,
-    9.643887,
-    -0.109674,
-    0.901453,
-    0.418753,
-    13.15491,
-    -0.286083,
-    0.374839,
-    -0.881845,
-    -1.94682,
+    -0.965359403,
+    0.063600286,
+    -0.253050379,
+    8.855687186,
+    -0.257166343,
+    -0.067997354,
+    0.963972074,
+    15.608048232,
+    0.044102065,
+    0.995657428,
+    0.081997692,
+    1.21799359,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 3.3012025356292725,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from MarFil Intercessor - Arm 5 R, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     10.286970138549805,
-     9.499872207641602,
-     0.15370941162109375
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
     ],
-    [
-     6.046387672424316,
-     11.278663635253906,
-     0.36142539978027344
-    ],
-    [
-     8.128795623779297,
-     9.397420883178711,
-     5.616582870483398
-    ]
-   ]
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/Apothecary/Arms/Marta Apothecary - Apoth Arm With Gun Aim On Angle R",
+     "lands": 0.646
+    }
+   }
   }
  ],
  "exact": [

@@ -3,31 +3,6 @@
  "part": "125-Bolter-A-1-R",
  "sockets": [
   {
-   "type": "Pad R",
-   "name": "125-Bolter-A-1-R_socket_Pad R",
-   "matrix": [
-    0.91717,
-    -0.153988,
-    -0.367539,
-    0.398488,
-    -0.246341,
-    0.505886,
-    -0.826678,
-    -3.270791,
-    0.313231,
-    0.848744,
-    0.42605,
-    1.810203,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "props": {
-    "tiow_from": "cut intercessor arm pad spot, sure (write_joints Nov 20)"
-   }
-  },
-  {
    "type": "Hand R",
    "name": "125-Bolter-A-1-R_socket_Hand R",
    "matrix": [
@@ -50,6 +25,59 @@
    ],
    "props": {
     "tiow_from": "cut intercessor arm wrist a, sure (write_joints Nov 20)"
+   }
+  },
+  {
+   "type": "Pad R",
+   "name": "125-Bolter-A-1-R_socket_Pad R",
+   "matrix": [
+    0.946665454,
+    -0.020204867,
+    0.321580469,
+    2.677470454,
+    0.29507962,
+    0.455236992,
+    -0.840052419,
+    -2.760683076,
+    -0.129423129,
+    0.890141342,
+    0.436918957,
+    1.70626815,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.759
+    }
    }
   }
  ],

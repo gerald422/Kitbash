@@ -3,50 +3,6 @@
  "part": "140-Bolter-B-Grenade-3-R",
  "sockets": [
   {
-   "type": "Pad R",
-   "name": "MarFil Intercessor - Bolter B Grenade 3 R_socket_Pad R",
-   "matrix": [
-    0.974541657,
-    0.058412951,
-    -0.216463685,
-    0.438650422,
-    0.028504094,
-    0.925352132,
-    0.378035658,
-    1.149265731,
-    0.222387337,
-    -0.374581599,
-    0.900129157,
-    3.817507074,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "display_type": "ARROWS",
-   "display_size": 4.718283653259277,
-   "props": {
-    "tiow_anchor": "copied"
-   },
-   "points": [
-    [
-     1.764440436,
-     1.409072512,
-     -2.025646339
-    ],
-    [
-     1.505195239,
-     -2.697774051,
-     -0.363199001
-    ],
-    [
-     0.438650422,
-     1.149265731,
-     3.817507074
-    ]
-   ]
-  },
-  {
    "type": "Hand R",
    "name": "MarFil Intercessor - Bolter B Grenade 3 R_socket_Hand R",
    "matrix": [
@@ -71,6 +27,59 @@
    "display_size": 3.071730136871338,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad R",
+   "name": "140-Bolter-B-Grenade-3-R_socket_Pad R",
+   "matrix": [
+    0.816495664,
+    -0.472517339,
+    0.33175475,
+    2.79132962,
+    0.176360902,
+    0.751274722,
+    0.635990294,
+    1.981538587,
+    -0.549757148,
+    -0.460774405,
+    0.696746111,
+    2.829475328,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.84
+    }
    }
   }
  ],

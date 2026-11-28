@@ -35,48 +35,56 @@
  "sockets": [
   {
    "type": "Pad R",
-   "name": "Marta Techmarine V2 - Apolo Arm R_socket_Pad R",
+   "name": "apolo_arm_R_socket_Pad R",
    "matrix": [
-    -0.778771,
-    0.019536,
-    0.627006,
-    -11.629867,
-    0.627295,
-    0.03124,
-    0.778155,
-    13.351508,
-    -0.004386,
-    0.999321,
-    -0.036583,
-    16.015577,
+    0.842098924,
+    -0.334990278,
+    -0.422671245,
+    -18.094003686,
+    0.105915276,
+    0.871165615,
+    -0.479429437,
+    7.777703042,
+    0.528820259,
+    0.35895937,
+    0.76908899,
+    19.255885255,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 1.833383321762085,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from TN Mk6 Addon - Arm E1, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     -13.268773078918457,
-     10.78639030456543,
-     18.670866012573242
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
     ],
-    [
-     -14.789894104003906,
-     9.035473823547363,
-     14.431534767150879
-    ],
-    [
-     -17.914920806884766,
-     13.883548736572266,
-     15.495780944824219
-    ]
-   ]
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/Techmarine/Arms/Marta Techmarine - Arms 1",
+     "lands": 0.445
+    }
+   }
   }
  ],
  "exact": [

@@ -35,48 +35,56 @@
  "sockets": [
   {
    "type": "Pad R",
-   "name": "Marta Blood Angels - BA Arms 1 Closed Hand_socket_Pad R",
+   "name": "BA_arms_1_closed_hand_socket_Pad R",
    "matrix": [
-    -0.950914,
-    -0.124874,
-    0.283113,
-    10.431681,
-    0.284759,
-    0.004812,
-    0.958584,
-    18.527542,
-    -0.121065,
-    0.992156,
-    0.030987,
-    0.119702,
+    -0.956498186,
+    -0.144006794,
+    -0.253715991,
+    7.714307214,
+    -0.246849762,
+    -0.064002257,
+    0.966938945,
+    19.790367821,
+    -0.155484655,
+    0.987504803,
+    0.025670279,
+    0.116388717,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 2.5146234035491943,
    "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from Springles Pattern S - Arm Melee 5 L, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     8.843592643737793,
-     17.498945236206055,
-     -1.4563381671905518
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
     ],
-    [
-     9.706287384033203,
-     13.730069160461426,
-     1.4956916570663452
-    ],
-    [
-     4.744164943695068,
-     13.071590423583984,
-     -0.5707640647888184
-    ]
-   ]
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/Techmarine/Arms/Marta Techmarine - Arms 1",
+     "lands": 0.845
+    }
+   }
   }
  ],
  "exact": [

@@ -3,51 +3,6 @@
  "part": "44-Arm-5-A",
  "sockets": [
   {
-   "type": "Pad R",
-   "name": "MarFil Bladeguard - Arm 5A_socket_Pad R",
-   "matrix": [
-    0.97306374,
-    -0.054106745,
-    -0.224063836,
-    -0.319630859,
-    -0.151264011,
-    0.583570801,
-    -0.79784365,
-    -3.258897499,
-    0.173922802,
-    0.810251199,
-    0.559675098,
-    1.172082093,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "display_type": "ARROWS",
-   "display_size": 1.9604929685592651,
-   "props": {
-    "tiow_anchor": "pose",
-    "tiow_from": "Nov 8 pad fix: Josh's 62 seat from Springles Pattern P - Heavy Arm 4 L, turned about the shoulder joint to this arm's pose (was 'copied')"
-   },
-   "points": [
-    [
-     2.422018292,
-     -2.082484816,
-     -1.33593596
-    ],
-    [
-     1.252287434,
-     1.145002184,
-     2.457971652
-    ],
-    [
-     1.210952871,
-     4.288453059,
-     -2.891528093
-    ]
-   ]
-  },
-  {
    "type": "Hand R",
    "name": "MarFil Bladeguard - Arm 5A_socket_Hand R",
    "matrix": [
@@ -72,6 +27,59 @@
    "display_size": 1.3069952726364136,
    "props": {
     "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad R",
+   "name": "44-Arm-5-A_socket_Pad R",
+   "matrix": [
+    0.95668144,
+    -0.01743504,
+    0.290611979,
+    2.525882392,
+    0.268833875,
+    0.436058822,
+    -0.858826569,
+    -2.374182836,
+    -0.111750314,
+    0.899749568,
+    0.42185665,
+    1.079873826,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-28",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.802
+    }
    }
   }
  ],
