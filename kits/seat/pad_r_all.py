@@ -1,0 +1,130 @@
+"""Pad R on every right arm by the combined shape method (Nov 28, Josh: "I'm happy enough with this for now ... Can you
+make similar cuts on the other arms using this same methodology?"). Notes 176.
+
+    BL kits/seat/pad_r_all.py -- CUTS.blend ARM_TYPES.blend OUT_DIR [--val] [--all] [--part K/N]
+  BL = blender --background --factory-startup --python
+
+Two cuts per arm type (an arm Josh set the shell on, or Arm 2B R with its written Pad R), both the arm's own surface
+resampled evenly by area (shape only, never the mesh's vertices):
+- the TURN cut: everything the shell covers (rim and all): a wrong turn lands far worse, so it says which way round;
+- the SHAPE cut: the dome under the crown (the inner 60% of that, out from the shell's axis), like Josh's hand cuts
+  on Assault Arm 1 R-A; on 2B R his own two cuts are used (fitted onto 2B R first).
+An arm: the turn cut fitted from 48 turns (posed arms turn the shoulder), then the shape cut settled from there, one
+way (cut to arm), 10% may miss, judged by the share of the shape cut within 0.10 mm. Types of the arm's kit first,
+its maker's if none lands 75%. Pad R = the shell carried through that fit.
+--val: each of Josh's shells predicted from the other types of its maker, against his.
+--all: every right arm (not not_arms.txt), into OUT_DIR/pad_r_all.json."""
+import os, sys, json, glob, random
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+for p in (REPO, HERE, os.path.join(REPO, "kits", "connectors")): sys.path.insert(0, p)
+import bpy
+from mathutils import Vector
+import geom as G, batch as B, make_torso_batch as MT
+from shell_to_group import tri_bvh, dense, covered, own_tris, kit_of
+from cut_shape_place import fit, SRC
+from kb import origin as OG
+
+NP, TOL, DOME, KITLAND = 3000, 0.10, 0.6, 0.75
+
+
+def josh_cuts(path, lib, rng):
+    """Josh's two Assault cuts, the cutter's faces left out, in Arm 1A R's own frame"""
+    bpy.ops.wm.open_mainfile(filepath=path, load_ui=False); bpy.context.view_layer.update()
+    F = np.array(OG.from_file(B.sidecar(lib, SRC)) or np.eye(4).ravel(), float).reshape(4, 4)
+    sb = tri_bvh(B.stl_tris(lib, SRC, B.sidecar(lib, SRC))); out = []
+    for nm in ("76-Arm-1-R-A.002", "76-Arm-1-R-A_AppliedMods"):
+        o = bpy.data.objects[nm]; T = G.tris(o); M = F @ np.array(o.matrix_world); T = T @ M[:3, :3].T + M[:3, 3]
+        on = np.array([max(G.near_d(sb, p, 1.0, 1.0) for p in (t.mean(0), (t[0] + t[1]) / 2, (t[1] + t[2]) / 2, (t[2] + t[0]) / 2)) < 0.01 for t in T])
+        out.append(dense(T[on], NP, rng))
+    return np.concatenate(out)
+
+
+def main(A):
+    cuts_blend, types_blend, outdir = A[0], A[1], A[2]; lib = MT.LIB; rng = np.random.default_rng(7)
+    S_sh = MT.sockets(MT.T2); Aof = lambda rel: S_sh["Shoulder R"] @ G.M4(B.sidecar(lib, rel)["fits"]["Shoulder R"])
+    Tsh = np.load(os.path.join(outdir, "shell_crown_tris.npy"))                  # the shell, its crown frame
+    JC = josh_cuts(cuts_blend, lib, rng)
+    bpy.ops.wm.open_mainfile(filepath=types_blend, load_ui=False); bpy.context.view_layer.update()
+    by = {o["kb_id"]: o for o in bpy.data.objects if "kb_id" in o}
+    types = []
+    def add(col, rel, T, PA, shape=None):
+        Tc = covered(T, Tsh @ PA[:3, :3].T + PA[:3, 3], PA)
+        if len(Tc) < 20: print("type %s: the shell covers %d faces: left out" % (rel, len(Tc))); return
+        C = Tc.mean(1) - PA[:3, 3]; rad = np.linalg.norm(C - np.outer(C @ PA[:3, 2], PA[:3, 2]), axis=1)
+        Td = Tc[rad <= DOME * rad.max()]
+        types.append(dict(col=col, rel=rel, PA=PA, turn=dense(Tc, NP, rng), shape=shape if shape is not None else dense(Td, NP, rng),
+                          A=Aof(rel), T=T))
+    # Arm 2B R: its written Pad R; its shape cut = Josh's own cuts, fitted onto it
+    T2b = B.stl_tris(lib, MT.ARM, B.sidecar(lib, MT.ARM)); b2 = tri_bvh(T2b)
+    add("ref", MT.ARM, T2b, MT.sockets(MT.ARM)["Pad R"])
+    s2, M2, _r, _o = fit(types[0]["turn"], tri_bvh(B.stl_tris(lib, SRC, B.sidecar(lib, SRC))), np.linalg.inv(Aof(SRC)) @ Aof(MT.ARM))
+    Ms = np.linalg.inv(M2)                                                       # Arm 1A R -> 2B R, as the turn cut puts it
+    R, t, _ = G.icp(b2, JC, Ms[:3, :3], Ms[:3, 3], iters=40, keep=0.9, lim=1.5)
+    types[0]["shape"] = JC @ R.T + t
+    print("Josh's cuts on 2B R: %.0f%% within 0.10 mm" % (100 * np.mean([G.near_d(b2, q, 1, 1) < TOL for q in types[0]["shape"]])), flush=True)
+    for i in sorted((i for i in by if i.endswith("_shell")), key=lambda i: int(i[1:-6])):
+        t = i[:-6]
+        if t + "_arm" not in by: continue
+        sh, arm = by[i], by[t + "_arm"]; rel = arm["kb_rel"]; rider = by.get(t + "_pad")
+        PA = np.linalg.inv(B.own(arm)) @ B.own(sh) @ (G.M4(rider["kb_on_frame"]) if rider else np.eye(4))
+        add(t, rel, B.stl_tris(lib, rel, B.sidecar(lib, rel)), PA)
+    print("%d arm types, each with a turn cut and a shape cut" % len(types), flush=True)
+
+    def place(ty, bvh, A_x):
+        sm, Mm, _r, oth = fit(ty["turn"], bvh, np.linalg.inv(A_x) @ ty["A"])       # which way round
+        R, t, _ = G.icp(bvh, ty["shape"], Mm[:3, :3], Mm[:3, 3], iters=40, keep=0.9, lim=1.5)   # settled by the shape
+        Mh = np.eye(4); Mh[:3, :3], Mh[:3, 3] = R, t
+        share = float(np.mean([G.near_d(bvh, q, 1.0, 1.0) < TOL for q in ty["shape"][::2] @ R.T + t]))
+        return share, Mh @ ty["PA"], sm, oth
+
+    def best(rel, pool_all, skip=None):
+        sc = B.sidecar(lib, rel); bvh = tri_bvh(B.stl_tris(lib, rel, sc)); A_x = Aof(rel)
+        mk = rel.split("/")[0]
+        kitp = [ty for ty in pool_all if ty is not skip and kit_of(ty["rel"]) == kit_of(rel)]
+        if mk.startswith("Mar Fil") and kit_of(rel) == kit_of(MT.ARM): kitp = kitp or [types[0]]
+        got = [(place(ty, bvh, A_x), ty) for ty in kitp]
+        if not got or max(g[0][0] for g in got) < KITLAND:
+            got += [(place(ty, bvh, A_x), ty) for ty in pool_all if ty is not skip and ty not in kitp and ty["rel"].split("/")[0] == mk]
+        if not got: return None
+        (share, pad, sm, oth), ty = max(got, key=lambda g: g[0][0]); return dict(rel=rel, type=ty["rel"], share=share, pad=pad, A=A_x, turn=sm, turn_other=oth)
+
+    part = [int(x) for x in B.opt(A, "--part", "0/1").split("/")]   # Nov 28: K/N, one of N Blenders side by side
+    if "--val" in A:
+        errs = []
+        for ty in types[1:][part[0]::part[1]]:
+            r = best(ty["rel"], types, skip=ty)
+            if r is None: continue
+            e = (float(np.linalg.norm(r["pad"][:3, 3] - ty["PA"][:3, 3])), G.ang(r["pad"], ty["PA"])); errs.append(e)
+            print("VAL %-46s from %-40s shape %3.0f%%  off %5.2f mm %5.1f deg" % (os.path.basename(ty["rel"])[:46], os.path.basename(r["type"])[:40], 100 * r["share"], *e), flush=True)
+        e = np.array(errs or [(0.0, 0.0)])
+        if part[1] == 1: print("VAL: %d of your shells from the other types: median %.2f mm %.1f deg; within 2 mm and 10 deg %d, within 2 mm and 20 deg %d, flipped (over 90 deg) %d"
+              % (len(e), np.median(e[:, 0]), np.median(e[:, 1]), ((e[:, 0] < 2) & (e[:, 1] < 10)).sum(), ((e[:, 0] < 2) & (e[:, 1] < 20)).sum(), (e[:, 1] > 90).sum()), flush=True)
+    if "--all" in A:
+        notarms = {l.split(" | ")[0].strip() for l in open(os.path.join(HERE, "not_arms.txt"), encoding="utf-8") if l.strip() and not l.startswith("#")}
+        trel = {ty["rel"] for ty in types}; arms = []
+        for p in sorted(glob.glob(os.path.join(lib, "*", "**", "*.sockets.json"), recursive=True)):
+            rel = os.path.relpath(p, lib).replace("\\", "/")[:-13]
+            if rel.startswith("_") or rel in notarms or rel in trel: continue
+            d = json.load(open(p, encoding="utf-8-sig"))
+            if d.get("category") == "Arms" and not d.get("noPad") and "Shoulder R" in (d.get("exact") or []): arms.append(rel)
+        res = [dict(rel=ty["rel"], type=ty["rel"], share=1.0, pad=G.flat16(ty["PA"]), A=G.flat16(ty["A"]), josh=True) for ty in types] if part[0] == 0 else []
+        arms = arms[part[0]::part[1]]
+        for n, rel in enumerate(arms):
+            r = best(rel, types)
+            if r is None: print("NONE", rel); continue
+            res.append(dict(rel=rel, type=r["type"], share=round(r["share"], 3), pad=G.flat16(r["pad"]), A=G.flat16(r["A"]), turn=round(r["turn"], 3), turn_other=round(r["turn_other"], 3)))
+            if n % 25 == 0: print("  %d of %d" % (n, len(arms)), flush=True)
+        json.dump(res, open(os.path.join(outdir, "pad_r_all.json" if part[1] == 1 else "pad_r_all_part%d.json" % part[0]), "w", encoding="utf-8"), indent=1)
+        sh = np.array([r["share"] for r in res if not r.get("josh")] or [0.0])
+        print("ALL: %d arms placed (+%d types); shape cut lands: median %.0f%%; 75%%+ %d, 50-75%% %d, under 50%% %d"
+              % (len(sh), len(types), 100 * np.median(sh), (sh >= .75).sum(), ((sh >= .5) & (sh < .75)).sum(), (sh < .5).sum()), flush=True)
+
+
+if __name__ == "__main__":
+    A = sys.argv[sys.argv.index("--") + 1:]
+    sys.stdout.reconfigure(encoding="utf-8")
+    try: main(A)
+    except SystemExit as e: print("STOPPED:", e, flush=True)
+    except BaseException: import traceback; traceback.print_exc(); sys.stdout.flush(); os._exit(1)
+    finally: sys.stdout.flush(); os._exit(0)
