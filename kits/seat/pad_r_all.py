@@ -78,8 +78,8 @@ def main(A):
         share = float(np.mean([G.near_d(bvh, q, 1.0, 1.0) < TOL for q in ty["shape"][::2] @ R.T + t]))
         return share, Mh @ ty["PA"], sm, oth
 
-    def best(rel, pool_all, skip=None):
-        sc = B.sidecar(lib, rel); bvh = tri_bvh(B.stl_tris(lib, rel, sc)); A_x = Aof(rel)
+    def best(rel, pool_all, skip=None, bvh=None, A_x=None):
+        if bvh is None: sc = B.sidecar(lib, rel); bvh = tri_bvh(B.stl_tris(lib, rel, sc)); A_x = Aof(rel)
         mk = rel.split("/")[0]
         kitp = [ty for ty in pool_all if ty is not skip and kit_of(ty["rel"]) == kit_of(rel)]
         if mk.startswith("Mar Fil") and kit_of(rel) == kit_of(MT.ARM): kitp = kitp or [types[0]]
@@ -119,6 +119,46 @@ def main(A):
         sh = np.array([r["share"] for r in res if not r.get("josh")] or [0.0])
         print("ALL: %d arms placed (+%d types); shape cut lands: median %.0f%%; 75%%+ %d, 50-75%% %d, under 50%% %d"
               % (len(sh), len(types), 100 * np.median(sh), (sh >= .75).sum(), ((sh >= .5) & (sh < .75)).sum(), (sh < .5).sum()), flush=True)
+
+    if "--left" in A:                                 # Nov 28, Josh: "Shouldn't anything for l be mirrored to the r anyway?"
+        import re                                     # a left-only arm is mirrored into a right one (as stage 3 showed
+        MXl = np.diag([-1.0, 1, 1, 1])                # it), placed as a right arm, and its Pad R mirrored back: Pad L
+        notarms = {l.split(" | ")[0].strip() for l in open(os.path.join(HERE, "not_arms.txt"), encoding="utf-8") if l.strip() and not l.startswith("#")}
+        written = {}
+        for r in json.load(open(os.path.join(REPO, "kits", "seat", "batches", "pad_r_all-2026-11-28.json"), encoding="utf-8")): written[r["rel"]] = G.M4(r["pad"])
+        lefts = []
+        for p in sorted(glob.glob(os.path.join(lib, "*", "**", "*.sockets.json"), recursive=True)):
+            rel = os.path.relpath(p, lib).replace("\\", "/")[:-13]
+            if rel.startswith("_") or rel in notarms: continue
+            d = json.load(open(p, encoding="utf-8-sig"))
+            if d.get("category") == "Arms" and not d.get("noPad") and "Shoulder R" not in (d.get("exact") or []) and "Shoulder L" in (d.get("exact") or []): lefts.append(rel)
+        lefts = lefts[part[0]::part[1]]; res = []
+        for n, rel in enumerate(lefts):
+            sc = B.sidecar(lib, rel); T = B.stl_tris(lib, rel, sc); Tm = T[:, ::-1] * np.array([-1.0, 1, 1])   # the mirror image
+            A_m = MXl @ S_sh["Shoulder L"] @ G.M4(sc["fits"]["Shoulder L"]) @ MXl; bvh = tri_bvh(Tm)
+            got = None
+            # its right twin (the same arm, mirrored by the maker)? by shape: the whole mirrored arm onto the right one
+            stem = os.path.basename(rel)
+            for cand in {re.sub(r"\bL\b", "R", stem), re.sub(r"\bLeft\b", "Right", stem), re.sub(r"\bL(\d)", r"R\1", stem), re.sub(r"(\d)L\b", r"\1R", stem)} - {stem}:
+                tw = os.path.dirname(rel) + "/" + cand
+                if tw not in written: continue
+                Tt = B.stl_tris(lib, tw, B.sidecar(lib, tw)); bt = tri_bvh(Tt)
+                P = Tm.reshape(-1, 3); P = P[np.linspace(0, len(P) - 1, min(len(P), 3000)).astype(int)]
+                M0 = np.linalg.inv(Aof(tw)) @ A_m
+                Rr, tt, rms = G.icp(bt, P, M0[:3, :3], M0[:3, 3], iters=30, keep=0.95, lim=2.0)
+                if rms < 0.02:
+                    Mt = np.eye(4); Mt[:3, :3], Mt[:3, 3] = Rr, tt
+                    got = dict(how="twin", twin=tw, share=1.0, padm=np.linalg.inv(Mt) @ written[tw], rms=rms)
+                    break
+            if got is None:
+                r = best(rel, types, bvh=bvh, A_x=A_m)
+                if r is None: print("NONE", rel); continue
+                got = dict(how="shape", type=r["type"], share=r["share"], padm=r["pad"])
+            PL = MXl @ got["padm"] @ MXl                                                   # mirrored back: Pad L
+            res.append(dict(rel=rel, how=got["how"], twin=got.get("twin"), type=got.get("type"), share=round(got["share"], 3), pad=G.flat16(PL)))
+            if n % 10 == 0: print("  %d of %d (%s)" % (n, len(lefts), got["how"]), flush=True)
+        json.dump(res, open(os.path.join(outdir, "pad_l_all.json" if part[1] == 1 else "pad_l_all_part%d.json" % part[0]), "w", encoding="utf-8"), indent=1)
+        print("LEFT: %d arms: %d by their right twin, %d mirrored and placed by shape" % (len(res), sum(r["how"] == "twin" for r in res), sum(r["how"] == "shape" for r in res)), flush=True)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # 176 Pad R on every right arm by shape (Nov 28)
 
-**Josh:** "the shape is what matters. not the cut. not the geometry". The shoulders have one consistent shape and are then posed. He cut two dome patches on Assault Arm 1 R-A (`~/Desktop/assault arm cuts.blend`).
+**Josh:** "the shape is what matters. not the cut. not the geometry". The shoulders have one consistent shape and are then posed. He cut two dome patches on Assault Arm 1 R-A (`~/Desktop/mar fil connectors/assault arm cuts.blend`).
 
 **Method** (`kits/seat/cut_shape_place.py` for the Assault tests, then `kits/seat/pad_r_all.py` for every arm):
 - **Shape only:** a cut is resampled evenly over its surface by area, so its own vertices and triangles never count. Cutter faces left in a boolean cut are dropped (faces not on the source arm). The fit is one way, cut to arm, so the arm beyond the cut and the cut's edge never count.
