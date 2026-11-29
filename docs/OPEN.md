@@ -14,8 +14,12 @@ is the record).
   `Write joints.bat restore`.
 - **New reference** (notes 117): TO CUT fits in the main file and the Turtle Ninja / Springles / Marta setup files;
   check Jump Chaplain Legs D and Intercessor Legs 22's shin spots (moved in run 26).
-- **Squad Builder is cut-only** (notes 116): only the parts and joints the cuts made are on the page (`_builder\cut_only.json`,
-  `"on": false` + Prepare shows everything again).
+- **Squad Builder shows signed-off parts only** (notes 180; was cut-only, notes 116): `tools/signed_off.py --yes` then
+  Prepare refreshes the list (`_builder\cut_only.json`; `"on": false` + Prepare shows everything again).
+- **Shoulder Shields** (notes 181): Josh, Nov 29: "they will need their own position but it will be an offset from the
+  pauldrons and torso". The type is on the pad joint for now; give it its own spot (an offset) when he comes back to it.
+- **Retags pending** in `_retype.txt` (notes 179, 181): ~280 to review in the Library section, then
+  `tools\library_types.py apply --yes`. The Loyalty 6-1 "2H Hammer P1-P3" pieces (in Legs) are his call.
 - **Springles arms** (notes 114): 14 arms in `arms.blend` have the shoulder flat 0.2-0.4 mm off the origin (use the
   measured flat? Josh not sure yet). The rest of Springles - Heresy (heads, backpacks, toppers, accessories, plate
   accessories, grenades) is still at 1.1: Josh will check each against Mar Fil before the 3% (by the median size,
