@@ -93,3 +93,10 @@ Mar Fil 2A R up 0.67 and levelled 3.5 deg, Marta 2 / Marta 6 Bionic / Springles 
 0.3 mm across, levelled 4.2 deg, BBoosty Bionic up 0.37, levelled 2.5 deg. The BBoosty cuffs rise past the face round
 the hand, as made. Hands untouched. Backup: "... (before flush 2339).blend". make_hand_setup.py still seats arms on the
 underside: a rebuild needs the same lift.
+
+## Arm 2B R as the reference arm (Nov 29, 23:44)
+
+Josh: "Can we use the 2b arm as the reference rather then a please? it makes it much easier to work out the angle" (its
+forearm plate shows the turn). Arm 2B R replaces Arm 2A R, first in "Arms on the adapter" and the one showing: put
+where 2A's Hand R socket was (2A x 2A's Hand R x inverse 2B's Hand R), then its wrist end face levelled at z = 0 (it
+moved 0.05 mm, so the two sockets agree). Backup: "... (before 2B 2344).blend". make_hand_setup.py still lists 2A.
