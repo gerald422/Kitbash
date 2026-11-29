@@ -36,3 +36,22 @@ Redwarden has no arms or hands in the library (pads, heads and a chest only), so
 **Next:**
 - Josh seats the hands on the adapter variant each one belongs to, and an adapter on each wrist.
 - Then the rest are carried by the shape of the wrist's mating surface (skill `kitbash-seat-by-shape`) in batches.
+
+## On the adapter (later Nov 29)
+
+**Josh:** "They should go fully on" (the adapter's frame, rotation included). "Try to find the wrist but mostly this is setting the file up so I can move them onto the correct position if needed."
+
+The file was rebuilt the same day, before he had opened it. Every example now sits on the flat adapter by a best guess, each in its own collection under:
+- "Hands on the adapter (check and move)"
+- "Arms on the adapter (check and move)"
+
+Only the first hand and the first arm are shown; the rest have their eyes off. Each object carries `kb_guess`.
+
+**Hands:** the round flat wrist face (`wrist_flat_test.py`) has its centre on the adapter's origin and its normal down. The hand is turned to the mean turn of his Turtle Ninja hands.
+- Right: the Mar Fil chain swords 1-3, the bolt pistol, the Marta bionic hand and the BBoosty pistol.
+- Wrong end, the pommel: the Marta chain sword, the Springles axe and the BBoosty axe.
+- Not found: the Springles knife, left standing above the adapter.
+
+**Arms:** each arm's old Hand R socket marks the wrist (centre, with Y into the arm). It is put on the adapter's underside, facing +Z, and the arm is turned the way his Turtle Ninja arm sits. All six land within 1.2 mm.
+
+**Bug found:** `o.matrix_world = [list(r) for r in M]` with numpy rows went in transposed. It is now `Matrix(M.tolist())`. Nothing else in the repo assigns a matrix that way.
