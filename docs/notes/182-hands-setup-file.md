@@ -55,3 +55,12 @@ Only the first hand and the first arm are shown; the rest have their eyes off. E
 **Arms:** each arm's old Hand R socket marks the wrist (centre, with Y into the arm). It is put on the adapter's underside, facing +Z, and the arm is turned the way his Turtle Ninja arm sits. All six land within 1.2 mm.
 
 **Bug found:** `o.matrix_world = [list(r) for r in M]` with numpy rows went in transposed. It is now `Matrix(M.tolist())`. Nothing else in the repo assigns a matrix that way.
+
+## Stood up, plus a torso (Nov 29 evening)
+
+Josh straightened his TN Chainsword Neutral blade-up on the adapter as the example: "essentially the longest part should be pointing up", "mine isnt perfectly straight but it should be", "dont worry about the wrist for now". He also asked for a torso "as it helps to judge it relatively".
+
+`kits/seat/hand_setup_upright.py` edits his saved file in place (his 21:10 save kept as "... (Josh 21-10, before upright).blend"):
+- **Hands:** the area-weighted long axis exactly +Z, the bulky end (the hand) down, the head up for axes / hammers / maces / mauls. The bottom goes on the origin. The wrist is not used. Pistols lean, because an L shape's long axis is its diagonal.
+- **Torso:** Mar Fil Torso 2 from the Mar Fil reference, carried by Arm 2A R, which is already on the adapter here. The two arm meshes have a different vertex order, so they are matched by ICP from the as-kept axes (0.0000 mm). The PCA starts settled at 0.24 mm, and the TN lean file's Mk10 torso doesn't have its arm seated. It hangs upside down under the adapter, as the arm does.
+- His TN chainsword and the arms are not touched.
