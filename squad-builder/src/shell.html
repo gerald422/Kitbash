@@ -72,6 +72,15 @@
     <span class="spacer"></span>
     <button class="btn small primary" id="libdone">Close</button>
   </div>
+  <div class="lsel">
+    <button class="btn small" id="lselall" title="Tick every part in this group (after the search)">Select all shown</button>
+    <button class="btn small" id="lselnone">Clear</button>
+    <span class="count" id="lselcount">Tick parts (shift-click for a run) to retag or hide them together</span>
+    <select id="lseltype" aria-label="Type for the selected parts"></select>
+    <button class="btn small primary" id="lselgo" disabled>Retag selected</button>
+    <button class="btn small" id="lselhide" disabled>Hide selected</button>
+    <button class="btn small" id="lselshow" disabled>Unhide selected</button>
+  </div>
   <div class="lnote" id="lnote"></div>
   <div class="lbody">
     <nav class="lgroups" id="lgroups" aria-label="Groups"></nav>

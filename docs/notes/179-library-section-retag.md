@@ -25,3 +25,8 @@ It was tested on a throwaway library: a Shoulder Pad retyped to Heads lost its P
 Misfiled parts are visible straight away, e.g. Medusas Mortals bolters under Accessories.
 
 **Josh's step:** open the page, use Library to retag, then run `python tools\library_types.py apply --yes` from the Kitbash folder. Retyped parts need seating in their new type's stage before they snap.
+
+**Batch (Nov 29, Josh: "something that allows me to batch retag similar to the batch hide function"):**
+- Every card has a tick box; shift-click ticks a run, and **Select all shown** ticks the whole group after the search.
+- One type dropdown with **Retag selected**, plus **Hide selected** / **Unhide selected**. Each is one save of `_retype.txt` / `_hidden.txt`.
+- Checked in the browser: 19 Accessories bolters selected with Select all shown, a shift-click run of 4 retyped to Two-Handed Guns, 3 hidden and brought back.

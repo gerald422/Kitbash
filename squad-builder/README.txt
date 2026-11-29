@@ -209,5 +209,7 @@ Library (the filing cabinet)
       python tools\library_types.py apply --yes    (writes it)
   from the Kitbash folder: it backs up, sets the part's type, drops the fits
   that only belonged to the old type and refreshes the lists. Hide / Unhide
-  work here too. The list itself is _builder\catalog.json:
+  work here too. Several at once: tick their boxes (shift-click ticks a run,
+  Select all shown ticks the whole group after the search), pick a type and
+  Retag selected, or Hide / Unhide selected. The list itself is _builder\catalog.json:
       python tools\library_types.py catalog        (after adding parts)
