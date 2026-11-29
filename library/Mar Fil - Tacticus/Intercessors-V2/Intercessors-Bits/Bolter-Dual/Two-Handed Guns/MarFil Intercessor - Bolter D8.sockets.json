@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "123-Bolter-D-8",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "123-Bolter-D-8_socket_Pad R",
+   "matrix": [
+    0.983089352,
+    0.026411853,
+    0.181209571,
+    2.318899136,
+    0.046953806,
+    0.920110265,
+    -0.388836598,
+    -0.766800036,
+    -0.177004198,
+    0.390769339,
+    0.90331084,
+    2.463471042,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.749
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "123-Bolter-D-8_socket_Pad L",
+   "matrix": [
+    0.948603104,
+    -0.012730437,
+    -0.316210312,
+    -13.190770082,
+    -0.104990932,
+    0.929941478,
+    -0.352402227,
+    -0.555427592,
+    0.298542527,
+    0.367488589,
+    0.880810032,
+    2.694883698,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.763
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    0.998754701253141,

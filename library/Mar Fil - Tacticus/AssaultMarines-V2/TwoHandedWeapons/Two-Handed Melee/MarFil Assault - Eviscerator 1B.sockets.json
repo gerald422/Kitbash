@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "141-Eviscerator-1-B",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "141-Eviscerator-1-B_socket_Pad R",
+   "matrix": [
+    0.926769792,
+    -0.202186883,
+    0.316570913,
+    2.460972474,
+    0.35069504,
+    0.767665903,
+    -0.536380603,
+    -1.372370675,
+    -0.134573209,
+    0.608121292,
+    0.782355403,
+    2.110980333,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 1.0
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "141-Eviscerator-1-B_socket_Pad L",
+   "matrix": [
+    0.93360415,
+    0.128542621,
+    -0.334452769,
+    -13.408034551,
+    -0.185105657,
+    0.972254578,
+    -0.143034173,
+    -0.260376321,
+    0.306786583,
+    0.195446039,
+    0.931495933,
+    2.937968612,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.987
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    1.0000001498151854,

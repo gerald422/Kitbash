@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "109-CombiWeapon-1-B",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "109-CombiWeapon-1-B_socket_Pad R",
+   "matrix": [
+    0.972817429,
+    -0.19593595,
+    0.123429182,
+    2.221473809,
+    0.231321628,
+    0.846981518,
+    -0.478657567,
+    -1.119290246,
+    -0.010757109,
+    0.49419771,
+    0.869282716,
+    2.521185047,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.996
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "109-CombiWeapon-1-B_socket_Pad L",
+   "matrix": [
+    0.947006182,
+    0.174249442,
+    -0.269843072,
+    -14.024389563,
+    -0.27385568,
+    0.87702649,
+    -0.394750423,
+    -0.376143743,
+    0.167874039,
+    0.447728747,
+    0.878269496,
+    2.428817985,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 1.0
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    1.0000002143884188,

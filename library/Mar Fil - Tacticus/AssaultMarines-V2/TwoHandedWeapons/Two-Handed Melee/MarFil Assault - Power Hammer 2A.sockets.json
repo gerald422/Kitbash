@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "154-PowerHammer-2-A",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "154-PowerHammer-2-A_socket_Pad R",
+   "matrix": [
+    0.930183833,
+    -0.130865463,
+    0.342972094,
+    2.817472668,
+    0.158322389,
+    0.985954059,
+    -0.053189784,
+    0.086730081,
+    -0.331193652,
+    0.10377605,
+    0.937838926,
+    2.890296025,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.951
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "154-PowerHammer-2-A_socket_Pad L",
+   "matrix": [
+    0.917200605,
+    0.192016069,
+    -0.349099035,
+    -13.752287161,
+    -0.270246988,
+    0.943659189,
+    -0.190983964,
+    -0.505430567,
+    0.292759519,
+    0.2695135,
+    0.917417457,
+    2.140613436,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.991
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    1.0000006213764165,

@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "113-CombiWeapon-2-C",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "113-CombiWeapon-2-C_socket_Pad R",
+   "matrix": [
+    0.958918238,
+    -0.176179851,
+    0.222339265,
+    2.793642123,
+    0.184709889,
+    0.982628436,
+    -0.018001708,
+    0.004772987,
+    -0.2153069,
+    0.058330652,
+    0.974803821,
+    2.644324745,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.964
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "113-CombiWeapon-2-C_socket_Pad L",
+   "matrix": [
+    0.928687157,
+    0.144944038,
+    -0.341364073,
+    -13.4643598,
+    -0.308000934,
+    0.814151745,
+    -0.49223303,
+    -0.734538151,
+    0.206575766,
+    0.562271088,
+    0.800736905,
+    1.887503548,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.999
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    0.9999988733679605,

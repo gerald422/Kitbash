@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "156-Spear-B",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "156-Spear-B_socket_Pad R",
+   "matrix": [
+    0.917174172,
+    0.001749983,
+    0.398480893,
+    2.328026956,
+    0.367324311,
+    0.383948425,
+    -0.847146515,
+    -2.153971144,
+    -0.15447933,
+    0.923352841,
+    0.35150502,
+    0.944096623,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.81
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "156-Spear-B_socket_Pad L",
+   "matrix": [
+    0.93622185,
+    0.022930917,
+    -0.350658985,
+    -13.182718717,
+    0.08368402,
+    0.954611711,
+    0.285855167,
+    1.165221125,
+    0.341297764,
+    -0.296968586,
+    0.891810617,
+    3.209158262,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.805
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    0.999994353232169,

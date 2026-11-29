@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "105-Bolter-C-6",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "105-Bolter-C-6_socket_Pad R",
+   "matrix": [
+    0.93778861,
+    0.012186725,
+    0.346990941,
+    2.299536471,
+    0.119140586,
+    0.927409409,
+    -0.354566791,
+    -0.691839785,
+    -0.326124485,
+    0.373848976,
+    0.868262989,
+    1.978744735,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.756
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "105-Bolter-C-6_socket_Pad L",
+   "matrix": [
+    0.889473596,
+    0.13845873,
+    -0.435505315,
+    -13.646286088,
+    -0.400319164,
+    0.695721166,
+    -0.596420741,
+    -1.513499654,
+    0.220410069,
+    0.704840968,
+    0.674254124,
+    1.613840114,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.724
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    0.9999963804044615,

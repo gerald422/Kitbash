@@ -2,7 +2,114 @@
  "schemaVersion": 1,
  "part": "2 (Bayonet)",
  "category": "Two-Handed Guns",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "2 (Bayonet)_socket_Pad R",
+   "matrix": [
+    -0.865949992,
+    0.16554527,
+    -0.471906785,
+    -16.033441011,
+    -0.475984024,
+    0.016678837,
+    0.879294746,
+    9.935982141,
+    0.153436363,
+    0.986046965,
+    0.064346563,
+    16.008832228,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "CyberBrush - Tacticus/Space Bugs Hunters/Space Bug Hunters Fist/Arms/CyberBrush Bug Hunters - Fist 2 (3)",
+     "lands": 0.689
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "2 (Bayonet)_socket_Pad L",
+   "matrix": [
+    -0.918372851,
+    -0.069153727,
+    0.38958779,
+    2.061304698,
+    0.387090971,
+    -0.361084922,
+    0.848398034,
+    9.502837962,
+    0.082005384,
+    0.929950295,
+    0.358382252,
+    17.265579226,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "CyberBrush - Tacticus/Space Bugs Hunters/Space Bug Hunters Fist/Arms/CyberBrush Bug Hunters - Fist 2 (3)",
+     "lands": 0.899
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    -0.999630247291642,

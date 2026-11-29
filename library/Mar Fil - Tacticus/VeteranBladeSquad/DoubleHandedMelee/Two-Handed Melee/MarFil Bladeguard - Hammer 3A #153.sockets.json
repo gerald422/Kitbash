@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "153-Hammer-3-A",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "153-Hammer-3-A_socket_Pad R",
+   "matrix": [
+    0.935632995,
+    -0.023649781,
+    0.352178528,
+    2.185605304,
+    0.169680363,
+    0.905040205,
+    -0.390016589,
+    -1.24866543,
+    -0.309511148,
+    0.424670183,
+    0.850798843,
+    2.442996313,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.83
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "153-Hammer-3-A_socket_Pad L",
+   "matrix": [
+    0.866220972,
+    0.004898689,
+    -0.499635029,
+    -13.334437341,
+    -0.363582196,
+    0.692088239,
+    -0.623557496,
+    -1.56912607,
+    0.342736798,
+    0.721797369,
+    0.601282674,
+    1.770045084,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.804
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    1.0000003280334488,

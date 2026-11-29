@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "143-Eviscerator-2-B",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "143-Eviscerator-2-B_socket_Pad R",
+   "matrix": [
+    0.92708582,
+    -0.223620452,
+    0.300839029,
+    2.376819094,
+    0.362948002,
+    0.334898247,
+    -0.869547551,
+    -2.447250936,
+    0.093697713,
+    0.915334881,
+    0.39164243,
+    0.745600684,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.961
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "143-Eviscerator-2-B_socket_Pad L",
+   "matrix": [
+    0.861890871,
+    0.204581602,
+    -0.463992326,
+    -13.655537041,
+    -0.505580514,
+    0.417289284,
+    -0.755154853,
+    -1.772116237,
+    0.039128346,
+    0.885447279,
+    0.46309095,
+    0.996905949,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.87
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    0.9999459874813041,

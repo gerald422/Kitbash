@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "145-Mirrored",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "145-Mirrored_socket_Pad R",
+   "matrix": [
+    0.93217684,
+    -0.006544109,
+    0.361942207,
+    2.268138472,
+    0.332981461,
+    0.407747415,
+    -0.850216128,
+    -2.072190617,
+    -0.14201707,
+    0.913071619,
+    0.3822719,
+    1.16941817,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.807
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "145-Mirrored_socket_Pad L",
+   "matrix": [
+    0.946563889,
+    0.016272598,
+    -0.322103513,
+    -13.364726905,
+    -0.311324817,
+    0.306898169,
+    -0.899384492,
+    -2.335374374,
+    0.084217448,
+    0.951603528,
+    0.295564785,
+    0.895976782,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.834
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    1.0000004478216125,

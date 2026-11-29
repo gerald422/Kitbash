@@ -2,7 +2,114 @@
  "schemaVersion": 1,
  "part": "set_arms_3_with_weapon_3",
  "category": "Two-Handed Guns",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "set_arms_3_with_weapon_3_socket_Pad R",
+   "matrix": [
+    -0.921904979,
+    0.27454733,
+    -0.273339136,
+    -17.55538609,
+    -0.008409431,
+    0.691198849,
+    0.722616959,
+    11.921760866,
+    0.387324198,
+    0.668483699,
+    -0.634910281,
+    -1.792450141,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/GURLS/Hooded models/arms/Marta Gurls - DA Arms 2",
+     "lands": 0.703
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "set_arms_3_with_weapon_3_socket_Pad L",
+   "matrix": [
+    -0.926773965,
+    -0.070976096,
+    0.368851637,
+    -1.532086603,
+    0.262322706,
+    0.580537768,
+    0.770820826,
+    11.810768078,
+    -0.268842296,
+    0.811134073,
+    -0.519409554,
+    -0.952734565,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/2023.09 Monster Hunter/Monster Hunter character/Arms/Marta Monster Hunter - MH Arm 3 R",
+     "lands": 0.661
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    -0.9991112812966375,

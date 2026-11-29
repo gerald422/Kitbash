@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "111-CombiWeapon-2-A",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "111-CombiWeapon-2-A_socket_Pad R",
+   "matrix": [
+    0.969743223,
+    -0.078435276,
+    0.231182187,
+    2.687847101,
+    0.07976401,
+    0.996807202,
+    0.003608674,
+    0.01124057,
+    -0.230728308,
+    0.01494015,
+    0.972904428,
+    2.983778517,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.96
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "111-CombiWeapon-2-A_socket_Pad L",
+   "matrix": [
+    0.948796163,
+    0.183327851,
+    -0.257246341,
+    -13.425402291,
+    -0.302982793,
+    0.758534146,
+    -0.57691305,
+    -1.113526288,
+    0.08936592,
+    0.625313443,
+    0.775240432,
+    1.625306289,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.996
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    0.9999990817634649,

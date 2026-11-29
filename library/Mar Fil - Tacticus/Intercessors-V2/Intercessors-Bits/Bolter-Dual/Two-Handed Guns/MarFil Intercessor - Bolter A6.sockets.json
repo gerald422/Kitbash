@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "101-Bolter-A-6",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "101-Bolter-A-6_socket_Pad R",
+   "matrix": [
+    0.939828176,
+    0.013603713,
+    0.341374642,
+    2.290020065,
+    0.115857816,
+    0.927308142,
+    -0.355918496,
+    -0.667004116,
+    -0.321401644,
+    0.374053062,
+    0.869934852,
+    1.936265574,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.756
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "101-Bolter-A-6_socket_Pad L",
+   "matrix": [
+    0.910316525,
+    0.149345845,
+    -0.386029013,
+    -13.431955147,
+    -0.372674586,
+    0.701544764,
+    -0.607412751,
+    -1.506869854,
+    0.180101789,
+    0.69680106,
+    0.694285737,
+    1.583557876,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.704
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    0.9998976328790752,

@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "109-Bolter-A-7",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "109-Bolter-A-7_socket_Pad R",
+   "matrix": [
+    0.969341203,
+    0.038792138,
+    0.242635984,
+    2.555502772,
+    0.051793978,
+    0.93301781,
+    -0.356086142,
+    -0.650327846,
+    -0.240198073,
+    0.3577347,
+    0.902403381,
+    2.521247221,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.751
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "109-Bolter-A-7_socket_Pad L",
+   "matrix": [
+    0.936328742,
+    0.084242693,
+    -0.34086789,
+    -13.408103054,
+    -0.281613392,
+    0.760008532,
+    -0.585733822,
+    -1.324347402,
+    0.209717953,
+    0.644431109,
+    0.735341684,
+    2.131284646,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.754
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    0.9998425181228605,

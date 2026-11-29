@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "146-GreatSword-B",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "146-GreatSword-B_socket_Pad R",
+   "matrix": [
+    0.94495408,
+    -0.013742819,
+    0.326912972,
+    2.267401587,
+    0.315082162,
+    0.30761899,
+    -0.897827932,
+    -2.313630004,
+    -0.088226371,
+    0.951410709,
+    0.295015617,
+    0.88398572,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.833
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "146-GreatSword-B_socket_Pad L",
+   "matrix": [
+    0.930957593,
+    0.204812388,
+    -0.302272914,
+    -13.157741824,
+    -0.363668704,
+    0.59404919,
+    -0.717531852,
+    -1.719321035,
+    0.032605488,
+    0.777918903,
+    0.627518534,
+    2.040966226,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.78
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    0.9999685047494083,

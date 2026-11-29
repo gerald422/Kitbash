@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "151-Hammer-1-A",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "151-Hammer-1-A_socket_Pad R",
+   "matrix": [
+    0.890004505,
+    -0.164887469,
+    0.425090974,
+    2.447826027,
+    -0.061384144,
+    0.880501768,
+    0.470051377,
+    1.356886764,
+    -0.451798536,
+    -0.444442106,
+    0.773530309,
+    2.646431446,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.838
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "151-Hammer-1-A_socket_Pad L",
+   "matrix": [
+    0.929376554,
+    0.18296433,
+    -0.320594801,
+    -13.130973503,
+    -0.368210533,
+    0.520810514,
+    -0.770180304,
+    -1.872512174,
+    0.02605262,
+    0.833834549,
+    0.551399265,
+    1.803212196,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.771
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    0.9999971817187194,

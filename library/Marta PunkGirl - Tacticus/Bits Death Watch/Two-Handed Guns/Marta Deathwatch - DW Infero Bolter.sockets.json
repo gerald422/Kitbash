@@ -2,7 +2,114 @@
  "schemaVersion": 1,
  "part": "DW_infero_bolter",
  "category": "Two-Handed Guns",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "DW_infero_bolter_socket_Pad R",
+   "matrix": [
+    -0.945078422,
+    -0.179090387,
+    -0.273410272,
+    3.414662315,
+    -0.237633345,
+    -0.197828958,
+    0.950996712,
+    24.205516429,
+    -0.224401731,
+    0.963738498,
+    0.144406645,
+    3.293729759,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/52 June 2026/weapons and arms/Arms/Marta Jun 2026 - Arm 2",
+     "lands": 0.51
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "DW_infero_bolter_socket_Pad L",
+   "matrix": [
+    -0.934303269,
+    -0.11942899,
+    0.335876208,
+    18.434070766,
+    0.238599975,
+    0.490522582,
+    0.838128371,
+    23.128897174,
+    -0.264851792,
+    0.863207012,
+    -0.429800759,
+    4.055792174,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/Apothecary/Arms/Marta Apothecary - Apoth Arm With Gun Aim On Angle R",
+     "lands": 0.63
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    -0.9991109919532847,

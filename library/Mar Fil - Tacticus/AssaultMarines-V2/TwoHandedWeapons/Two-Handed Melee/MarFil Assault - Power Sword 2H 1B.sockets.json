@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "137-PowerSword-2h-1-B",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "137-PowerSword-2h-1-B_socket_Pad R",
+   "matrix": [
+    0.931599864,
+    -0.216957112,
+    0.291635657,
+    2.33713741,
+    0.350027901,
+    0.319161728,
+    -0.880691361,
+    -2.497842413,
+    0.09799324,
+    0.922531878,
+    0.373272376,
+    0.627162331,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.966
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "137-PowerSword-2h-1-B_socket_Pad L",
+   "matrix": [
+    0.859512883,
+    0.200505978,
+    -0.470143893,
+    -13.670786357,
+    -0.508909953,
+    0.421057877,
+    -0.750813908,
+    -1.742709391,
+    0.047415403,
+    0.884594472,
+    0.463944553,
+    0.815279206,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.873
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    0.9999966043158153,

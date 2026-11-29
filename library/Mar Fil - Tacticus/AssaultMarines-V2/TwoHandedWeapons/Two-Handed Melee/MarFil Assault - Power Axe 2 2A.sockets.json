@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "150-PowerAxe-2-2-A",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "150-PowerAxe-2-2-A_socket_Pad R",
+   "matrix": [
+    0.924970343,
+    0.012668097,
+    0.379827163,
+    2.851512584,
+    -0.133386024,
+    0.946684742,
+    0.293252928,
+    0.808645337,
+    -0.355862272,
+    -0.321913416,
+    0.877345143,
+    2.150835062,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.998
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "150-PowerAxe-2-2-A_socket_Pad L",
+   "matrix": [
+    0.931298943,
+    0.023332062,
+    -0.363506931,
+    -13.86902031,
+    -0.352847969,
+    0.305568098,
+    -0.88437955,
+    -2.004473765,
+    0.090441566,
+    0.95188477,
+    0.292808585,
+    1.008813095,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.785
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    0.9999937809037773,

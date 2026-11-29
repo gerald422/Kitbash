@@ -2,7 +2,114 @@
  "schemaVersion": 1,
  "part": "arms_with_weapon_2_and_knife",
  "category": "Two-Handed Melee",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "arms_with_weapon_2_and_knife_socket_Pad R",
+   "matrix": [
+    -0.935049845,
+    0.053491703,
+    -0.350455318,
+    -25.032576762,
+    -0.240997996,
+    0.629093666,
+    0.73902824,
+    12.417768471,
+    0.260001328,
+    0.775487076,
+    -0.575343118,
+    -3.920794713,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/Bits Blood Angels Pt2/Arms/Marta Blood Angels 2 - BA Arms 1",
+     "lands": 0.61
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "arms_with_weapon_2_and_knife_socket_Pad L",
+   "matrix": [
+    -0.946419269,
+    -0.077683002,
+    0.313455437,
+    -9.684651263,
+    0.153140137,
+    0.746601728,
+    0.647406892,
+    11.917474107,
+    -0.284319007,
+    0.660721341,
+    -0.694701885,
+    -5.002755631,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/Apothecary/Arms/Marta Apothecary - Apoth Arm With Gun Aim On Angle R",
+     "lands": 0.678
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    -0.999111272172705,

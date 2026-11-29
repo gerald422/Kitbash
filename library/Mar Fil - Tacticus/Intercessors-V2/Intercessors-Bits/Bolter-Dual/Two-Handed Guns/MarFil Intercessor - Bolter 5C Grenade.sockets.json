@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "100-Bolter-5-C-Grenade",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "100-Bolter-5-C-Grenade_socket_Pad R",
+   "matrix": [
+    0.936204719,
+    -0.015122922,
+    0.351125988,
+    2.508043659,
+    0.280469272,
+    0.634207602,
+    -0.720498974,
+    -1.906848141,
+    -0.211791639,
+    0.773014627,
+    0.597989643,
+    1.522699031,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.761
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "100-Bolter-5-C-Grenade_socket_Pad L",
+   "matrix": [
+    0.915109587,
+    0.096973551,
+    -0.391367111,
+    -13.680953331,
+    -0.385553558,
+    0.494494787,
+    -0.778989383,
+    -1.931684204,
+    0.117986611,
+    0.863753602,
+    0.489905669,
+    1.623930614,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.752
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    0.9998940408767507,

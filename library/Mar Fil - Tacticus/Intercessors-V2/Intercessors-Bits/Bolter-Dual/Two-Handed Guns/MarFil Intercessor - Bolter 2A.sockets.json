@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "71-Bolter-2-A",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "71-Bolter-2-A_socket_Pad R",
+   "matrix": [
+    0.942593457,
+    -0.01024333,
+    0.33378455,
+    2.418556464,
+    0.196552226,
+    0.825075339,
+    -0.529733667,
+    -1.647621074,
+    -0.269971931,
+    0.564930781,
+    0.779724191,
+    2.597343966,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.759
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "71-Bolter-2-A_socket_Pad L",
+   "matrix": [
+    0.947507369,
+    0.064178507,
+    -0.313225889,
+    -13.645876727,
+    -0.308888591,
+    0.43671,
+    -0.844909381,
+    -1.783370675,
+    0.0825635,
+    0.897310661,
+    0.433610882,
+    0.929809991,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.77
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    0.9999624661659917,

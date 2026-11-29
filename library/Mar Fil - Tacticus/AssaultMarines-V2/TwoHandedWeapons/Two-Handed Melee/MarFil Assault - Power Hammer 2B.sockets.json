@@ -1,21 +1,155 @@
 {
  "schemaVersion": 1,
  "part": "155-PowerHammer-2-B",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Hand R",
+   "name": "MarFil Assault - Power Hammer 2B_socket_Hand R",
+   "matrix": [
+    -0.2176806777715683,
+    -0.8220049738883972,
+    -0.5262347459793091,
+    14.63217830657959,
+    0.9736292958259583,
+    -0.22059619426727295,
+    -0.058166272938251495,
+    18.124034881591797,
+    -0.0682724118232727,
+    -0.5250192284584045,
+    0.8483476042747498,
+    6.636434555053711,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "display_type": "ARROWS",
+   "display_size": 3.7411293983459473,
+   "props": {
+    "tiow_anchor": "rule"
+   }
+  },
+  {
+   "type": "Pad R",
+   "name": "155-PowerHammer-2-B_socket_Pad R",
+   "matrix": [
+    0.927967401,
+    -0.131532308,
+    0.348677492,
+    2.834564974,
+    0.160003365,
+    0.98563786,
+    -0.054017577,
+    0.095625452,
+    -0.336564994,
+    0.105915878,
+    0.935685372,
+    2.918154913,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.95
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "155-PowerHammer-2-B_socket_Pad L",
+   "matrix": [
+    0.918918292,
+    0.193374159,
+    -0.343796273,
+    -13.740806357,
+    -0.270752131,
+    0.943053922,
+    -0.19324503,
+    -0.498135857,
+    0.286849576,
+    0.270659621,
+    0.918946055,
+    2.262298227,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.991
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
-   0.999974,
-   0.001308,
-   -0.00698,
-   0.000642,
-   -0.001265,
-   0.99998,
-   0.006153,
-   0.001261,
-   0.006988,
-   -0.006144,
-   0.999957,
-   -0.032234,
+   0.9999766831642847,
+   0.0006846987870455094,
+   -0.006776559430104925,
+   0.09044104703085587,
+   -0.0006443613456034935,
+   0.9999816421772288,
+   0.0059348094336567105,
+   -0.003296761702422657,
+   0.006780778194559667,
+   -0.005930139431750426,
+   0.9999586719592987,
+   -0.035381031585217215,
    0.0,
    0.0,
    0.0,
@@ -29,7 +163,7 @@
   "path": "Mar Fil - Tacticus\\AssaultMarines-V2\\TwoHandedWeapons\\Two-Handed Melee\\155-PowerHammer-2-B.stl"
  },
  "notes": {
-  "Shoulder R": "cut Assault Arm Shoulder disc, sure (0.0008 mm, 98% on), write_joints Nov 20"
+  "Shoulder R": "Josh's fix in batch '03 Stage 3 - Two-armed Mar Fil Assault melee (2026-11-25 b)' (kits/seat/batch.py write, 2026-11-25)"
  },
  "origin": {
   "from_file": [
@@ -52,5 +186,8 @@
   ],
   "joint": "Shoulder R",
   "by": "origins.py Nov 15"
- }
+ },
+ "exact": [
+  "Shoulder R"
+ ]
 }

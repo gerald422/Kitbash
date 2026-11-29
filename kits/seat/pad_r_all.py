@@ -80,12 +80,12 @@ def main(A):
 
     def best(rel, pool_all, skip=None, bvh=None, A_x=None):
         if bvh is None: sc = B.sidecar(lib, rel); bvh = tri_bvh(B.stl_tris(lib, rel, sc)); A_x = Aof(rel)
-        mk = rel.split("/")[0]
+        mk = rel.split("/")[0].split(" - ")[0]          # the maker, any mark folder (Marta PunkGirl - Weapons too)
         kitp = [ty for ty in pool_all if ty is not skip and kit_of(ty["rel"]) == kit_of(rel)]
         if mk.startswith("Mar Fil") and kit_of(rel) == kit_of(MT.ARM): kitp = kitp or [types[0]]
         got = [(place(ty, bvh, A_x), ty) for ty in kitp]
         if not got or max(g[0][0] for g in got) < KITLAND:
-            got += [(place(ty, bvh, A_x), ty) for ty in pool_all if ty is not skip and ty not in kitp and ty["rel"].split("/")[0] == mk]
+            got += [(place(ty, bvh, A_x), ty) for ty in pool_all if ty is not skip and ty not in kitp and ty["rel"].split("/")[0].split(" - ")[0] == mk]
         if not got: return None
         (share, pad, sm, oth), ty = max(got, key=lambda g: g[0][0]); return dict(rel=rel, type=ty["rel"], share=share, pad=pad, A=A_x, turn=sm, turn_other=oth)
 
@@ -159,6 +159,29 @@ def main(A):
             if n % 10 == 0: print("  %d of %d (%s)" % (n, len(lefts), got["how"]), flush=True)
         json.dump(res, open(os.path.join(outdir, "pad_l_all.json" if part[1] == 1 else "pad_l_all_part%d.json" % part[0]), "w", encoding="utf-8"), indent=1)
         print("LEFT: %d arms: %d by their right twin, %d mirrored and placed by shape" % (len(res), sum(r["how"] == "twin" for r in res), sum(r["how"] == "shape" for r in res)), flush=True)
+
+    if "--two" in A:                                  # Nov 28: two-armed weapons (both arms in one part, on the spacer by
+        MXt = np.diag([-1.0, 1, 1, 1])                # its right shoulder): Pad R on its right shoulder as a right arm;
+        two = []                                      # Pad L: the whole piece mirrored, its left shoulder placed as a
+        for p in sorted(glob.glob(os.path.join(lib, "*", "**", "*.sockets.json"), recursive=True)):   # right arm, mirrored back
+            rel = os.path.relpath(p, lib).replace(chr(92), "/")[:-13]
+            if rel.startswith("_"): continue
+            d = json.load(open(p, encoding="utf-8-sig"))
+            if d.get("category") in ("Two-Handed Guns", "Two-Handed Melee") and "Shoulder R" in (d.get("exact") or []): two.append(rel)
+        only = [x for x in (B.opt(A, "--only", "") or "").split(",") if x]
+        if only: two = [t for t in two if any(o in t for o in only)]
+        two = two[part[0]::part[1]]; res = []
+        for n, rel in enumerate(two):
+            sc = B.sidecar(lib, rel); T = B.stl_tris(lib, rel, sc); A_x = Aof(rel)
+            rr = best(rel, types, bvh=tri_bvh(T), A_x=A_x)
+            Tm = T[:, ::-1] * np.array([-1.0, 1, 1]); A_m = MXt @ A_x @ MXt
+            rl = best(rel, types, bvh=tri_bvh(Tm), A_x=A_m)
+            if rr is None or rl is None: print("NONE", rel); continue
+            res.append(dict(rel=rel, R=dict(type=rr["type"], share=round(rr["share"], 3), pad=G.flat16(rr["pad"])),
+                            L=dict(type=rl["type"], share=round(rl["share"], 3), pad=G.flat16(MXt @ rl["pad"] @ MXt))))
+            if n % 5 == 0: print("  %d of %d" % (n, len(two)), flush=True)
+        json.dump(res, open(os.path.join(outdir, "pad_two_all.json" if part[1] == 1 else "pad_two_part%d.json" % part[0]), "w", encoding="utf-8"), indent=1)
+        print("TWO: %d two-armed weapons, both shoulders placed" % len(res), flush=True)
 
 
 if __name__ == "__main__":

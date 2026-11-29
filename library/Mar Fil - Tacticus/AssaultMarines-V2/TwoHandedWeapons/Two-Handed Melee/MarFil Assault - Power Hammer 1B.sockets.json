@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "153-PowerHammer-1-B",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "153-PowerHammer-1-B_socket_Pad R",
+   "matrix": [
+    0.939655642,
+    0.021714501,
+    0.341427372,
+    2.682932058,
+    -0.135931587,
+    0.939525357,
+    0.31434579,
+    0.91048133,
+    -0.313955311,
+    -0.341788535,
+    0.88578429,
+    2.215519915,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 1.0
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "153-PowerHammer-1-B_socket_Pad L",
+   "matrix": [
+    0.931825371,
+    0.021336095,
+    -0.362275669,
+    -13.86356591,
+    -0.35077289,
+    0.308899653,
+    -0.884047852,
+    -2.007214899,
+    0.09304317,
+    0.950854519,
+    0.295324942,
+    1.004854215,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.784
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    1.0000006696877102,

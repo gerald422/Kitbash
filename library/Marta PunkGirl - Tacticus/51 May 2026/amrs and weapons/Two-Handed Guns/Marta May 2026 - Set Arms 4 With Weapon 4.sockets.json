@@ -2,7 +2,114 @@
  "schemaVersion": 1,
  "part": "set_arms_4_with_weapon_4",
  "category": "Two-Handed Guns",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "set_arms_4_with_weapon_4_socket_Pad R",
+   "matrix": [
+    -0.980871685,
+    0.193773679,
+    -0.018471387,
+    4.880174684,
+    -0.00946076,
+    0.047320176,
+    0.998835782,
+    11.24510527,
+    0.194421591,
+    0.979904598,
+    -0.044582067,
+    2.025764595,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/51 May 2026/amrs and weapons/Arms/Marta May 2026 - Arm 2",
+     "lands": 0.659
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "set_arms_4_with_weapon_4_socket_Pad L",
+   "matrix": [
+    -0.936436415,
+    -0.069032194,
+    0.343976779,
+    20.977801381,
+    0.340366826,
+    0.058964632,
+    0.938442998,
+    9.69656192,
+    -0.085065209,
+    0.995870618,
+    -0.031719909,
+    2.572908874,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/Bits Blood Angels Pt2/Arms/Marta Blood Angels 2 - BA Arms 1",
+     "lands": 0.716
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    -0.9991112750756285,

@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "154-Hammer-3-B",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "154-Hammer-3-B_socket_Pad R",
+   "matrix": [
+    0.934618269,
+    -0.024671524,
+    0.354793617,
+    2.193473753,
+    0.171828002,
+    0.90475877,
+    -0.389726574,
+    -1.250748975,
+    -0.311387899,
+    0.425208865,
+    0.849844124,
+    2.446216393,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.832
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "154-Hammer-3-B_socket_Pad L",
+   "matrix": [
+    0.871964322,
+    0.092656184,
+    -0.480719904,
+    -13.238982271,
+    -0.384613436,
+    0.737181161,
+    -0.555551014,
+    -1.321617453,
+    0.302902195,
+    0.669311741,
+    0.678433218,
+    2.029673051,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.833
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    0.999997924169601,

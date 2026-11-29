@@ -2,7 +2,114 @@
  "schemaVersion": 1,
  "part": "2h_arms_for_hammer",
  "category": "Two-Handed Melee",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "2h_arms_for_hammer_socket_Pad R",
+   "matrix": [
+    -0.953470877,
+    0.055140826,
+    -0.296397972,
+    6.684799052,
+    -0.301312015,
+    -0.207448247,
+    0.930686355,
+    -7.251726696,
+    -0.010168527,
+    0.976691936,
+    0.214410646,
+    13.150802197,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/Apothecary/Arms/Marta Apothecary - Apoth Arm With Gun Aim On Angle R",
+     "lands": 0.647
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "2h_arms_for_hammer_socket_Pad L",
+   "matrix": [
+    -0.937640635,
+    -0.094568127,
+    0.334493446,
+    21.139036928,
+    0.208249528,
+    0.617650945,
+    0.75838064,
+    -8.208602284,
+    -0.278318985,
+    0.780747433,
+    -0.559440384,
+    13.106303249,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/Apothecary/Arms/Marta Apothecary - Apoth Arm With Gun Aim On Angle R",
+     "lands": 0.479
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    -0.9897068826096711,

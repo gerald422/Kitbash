@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "157-PowerSpear-1-B",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "157-PowerSpear-1-B_socket_Pad R",
+   "matrix": [
+    0.939496969,
+    0.020746956,
+    0.341927339,
+    2.683596366,
+    -0.13378865,
+    0.941110756,
+    0.310500988,
+    0.89396448,
+    -0.315349891,
+    -0.337460462,
+    0.886947842,
+    2.223833736,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 1.0
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "157-PowerSpear-1-B_socket_Pad L",
+   "matrix": [
+    0.93194827,
+    0.021427467,
+    -0.361956613,
+    -13.861350612,
+    -0.350719135,
+    0.306619585,
+    -0.884862841,
+    -2.011292466,
+    0.092022629,
+    0.951590684,
+    0.293269114,
+    1.016040805,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.784
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    0.9999988311334767,

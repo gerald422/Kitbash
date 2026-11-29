@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "111-Bolter-B-7",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "111-Bolter-B-7_socket_Pad R",
+   "matrix": [
+    0.969295058,
+    0.036842069,
+    0.24312351,
+    2.560439557,
+    0.053942859,
+    0.932769766,
+    -0.356415699,
+    -0.643875743,
+    -0.239909387,
+    0.358585956,
+    0.902141263,
+    2.524493228,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.752
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "111-Bolter-B-7_socket_Pad L",
+   "matrix": [
+    0.93751342,
+    0.079625287,
+    -0.338715277,
+    -13.397225266,
+    -0.27696129,
+    0.760033228,
+    -0.587914329,
+    -1.352980514,
+    0.210621221,
+    0.644988067,
+    0.734593979,
+    2.131862627,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.754
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    0.9999096671293396,

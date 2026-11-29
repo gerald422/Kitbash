@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "AdditionalPowerSword",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "AdditionalPowerSword_socket_Pad R",
+   "matrix": [
+    0.879197995,
+    -0.141441423,
+    0.45497758,
+    2.747077303,
+    0.464623003,
+    0.466021994,
+    -0.752960982,
+    -2.051326785,
+    -0.105530559,
+    0.873395463,
+    0.475441724,
+    1.420637552,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 1.0
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "AdditionalPowerSword_socket_Pad L",
+   "matrix": [
+    0.917586432,
+    0.132358308,
+    -0.374854701,
+    -13.767936373,
+    0.124330911,
+    0.800091904,
+    0.586852331,
+    1.100280295,
+    0.377592461,
+    -0.58509465,
+    0.717697206,
+    2.486041247,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.895
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    0.9999935013284194,

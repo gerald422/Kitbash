@@ -2,7 +2,114 @@
  "schemaVersion": 1,
  "part": "set_arms_3_with_katana",
  "category": "Two-Handed Melee",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "set_arms_3_with_katana_socket_Pad R",
+   "matrix": [
+    -0.937509266,
+    0.064051521,
+    -0.342012682,
+    4.090852076,
+    -0.277387846,
+    0.455845586,
+    0.845732303,
+    19.38227537,
+    0.210075348,
+    0.887751734,
+    -0.409591979,
+    13.516436397,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/Apothecary/Arms/Marta Apothecary - Apoth Arm With Gun Aim On Angle R",
+     "lands": 0.649
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "set_arms_3_with_katana_socket_Pad L",
+   "matrix": [
+    -0.907987762,
+    -0.103140692,
+    0.406102231,
+    19.613925553,
+    0.349539525,
+    0.347984825,
+    0.869901892,
+    19.70070518,
+    -0.231039825,
+    0.931809982,
+    -0.279915355,
+    13.231625976,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/Regular sharks May25/shark ARMS and WEAPONS/Arms/Marta Sharks - Arm Fist 1",
+     "lands": 0.738
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    -0.9971676350228476,

@@ -2,7 +2,114 @@
  "schemaVersion": 1,
  "part": "set_arms_6_with_weapon",
  "category": "Two-Handed Guns",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "set_arms_6_with_weapon_socket_Pad R",
+   "matrix": [
+    -0.95614744,
+    0.125762021,
+    -0.264508497,
+    3.851571976,
+    0.02332932,
+    0.932951885,
+    0.35924691,
+    7.293408997,
+    0.291953404,
+    0.337322934,
+    -0.894973472,
+    -0.398868771,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/47 January Asian theme 2026/arms and weapons/Arms/Marta Jan 2026 - Set Arms 1 Asian R",
+     "lands": 0.647
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "set_arms_6_with_weapon_socket_Pad L",
+   "matrix": [
+    -0.903759153,
+    -0.096965869,
+    0.416911976,
+    20.258530624,
+    0.225865087,
+    0.719332609,
+    0.656922163,
+    7.61432586,
+    -0.363597491,
+    0.68786524,
+    -0.628203384,
+    1.215331569,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/Regular sharks May25/shark ARMS and WEAPONS/Arms/Marta Sharks - Arm Fist 1",
+     "lands": 0.673
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    -0.9991112777712721,

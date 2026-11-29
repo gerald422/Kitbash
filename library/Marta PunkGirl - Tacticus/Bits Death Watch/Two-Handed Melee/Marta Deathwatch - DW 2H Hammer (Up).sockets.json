@@ -2,7 +2,114 @@
  "schemaVersion": 1,
  "part": "DW_2h_hammer_(up)",
  "category": "Two-Handed Melee",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "DW_2h_hammer_(up)_socket_Pad R",
+   "matrix": [
+    -0.921603175,
+    0.109134134,
+    -0.372472734,
+    3.929291436,
+    -0.315069065,
+    0.350080705,
+    0.882143369,
+    17.758175306,
+    0.226667495,
+    0.930340586,
+    -0.288250969,
+    2.869209282,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/2023.09 Monster Hunter/Monster Hunter character/Arms/Marta Monster Hunter - MH Arm 3 R",
+     "lands": 0.613
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "DW_2h_hammer_(up)_socket_Pad L",
+   "matrix": [
+    -0.945390091,
+    -0.073507214,
+    0.317541748,
+    19.207666937,
+    0.169454865,
+    0.721375329,
+    0.671494242,
+    17.880050002,
+    -0.278426569,
+    0.688633564,
+    -0.669524828,
+    0.540652316,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/Apothecary/Arms/Marta Apothecary - Apoth Arm With Gun Aim On Angle R",
+     "lands": 0.697
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    -0.9991112742463077,

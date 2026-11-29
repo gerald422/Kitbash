@@ -2,7 +2,114 @@
  "schemaVersion": 1,
  "part": "deathhandle",
  "category": "Two-Handed Melee",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "deathhandle_socket_Pad R",
+   "matrix": [
+    -0.889198325,
+    0.34005944,
+    -0.306079609,
+    5.861035692,
+    0.300718737,
+    0.938591167,
+    0.169164471,
+    12.013463743,
+    0.344809429,
+    0.058377222,
+    -0.936856077,
+    -2.183945074,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/GURLS/Hooded models/arms/Marta Gurls - DA Arms 2",
+     "lands": 0.66
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "deathhandle_socket_Pad L",
+   "matrix": [
+    -0.964931125,
+    -0.025419539,
+    0.261266621,
+    21.448161268,
+    -0.125973232,
+    0.918044046,
+    -0.375933973,
+    9.218603421,
+    -0.230298286,
+    -0.395663845,
+    -0.889052721,
+    -3.565292834,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/Bits Death Watch Pt2/Arms/Marta Deathwatch 2 - DW Arms 2 R",
+     "lands": 0.617
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    -0.9992728367285425,

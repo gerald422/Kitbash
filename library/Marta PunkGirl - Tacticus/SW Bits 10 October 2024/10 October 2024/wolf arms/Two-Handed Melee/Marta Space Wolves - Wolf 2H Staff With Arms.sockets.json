@@ -2,7 +2,114 @@
  "schemaVersion": 1,
  "part": "wolf_2h_staff_with_arms",
  "category": "Two-Handed Melee",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "wolf_2h_staff_with_arms_socket_Pad R",
+   "matrix": [
+    -0.920742106,
+    0.325283181,
+    -0.21545957,
+    -18.482490102,
+    -0.004740942,
+    0.54285328,
+    0.83981491,
+    7.45562023,
+    0.390140795,
+    0.77427505,
+    -0.498285814,
+    -1.30870324,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/SW Bits 10 October 2024/10 October 2024/wolf arms/Arms/Marta Space Wolves - Wolf Arm 3",
+     "lands": 1.0
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "wolf_2h_staff_with_arms_socket_Pad L",
+   "matrix": [
+    -0.951822846,
+    -0.086544935,
+    0.294178632,
+    -3.231921932,
+    -0.112387203,
+    0.991047964,
+    -0.072072932,
+    4.17613364,
+    -0.285307853,
+    -0.101662594,
+    -0.953029256,
+    -3.045731532,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/Apothecary/Arms/Marta Apothecary - Apoth Arm With Gun Aim On Angle R",
+     "lands": 0.658
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    -0.9991192875322642,

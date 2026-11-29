@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "145-GreatSword-A",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "145-GreatSword-A_socket_Pad R",
+   "matrix": [
+    0.945040516,
+    -0.016724948,
+    0.326522064,
+    2.266553435,
+    0.315690693,
+    0.306527117,
+    -0.89798728,
+    -2.313835384,
+    -0.085069083,
+    0.951715159,
+    0.29496078,
+    0.900998604,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.833
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "145-GreatSword-A_socket_Pad L",
+   "matrix": [
+    0.933397898,
+    0.010219802,
+    -0.358694742,
+    -13.371650104,
+    -0.331693177,
+    0.405965093,
+    -0.851570692,
+    -2.093836298,
+    0.136914352,
+    0.913831676,
+    0.382317176,
+    1.207290683,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.806
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    0.9999560905460697,

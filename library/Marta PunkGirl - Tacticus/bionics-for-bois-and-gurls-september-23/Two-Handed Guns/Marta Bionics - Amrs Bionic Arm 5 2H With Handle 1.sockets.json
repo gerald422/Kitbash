@@ -2,7 +2,114 @@
  "schemaVersion": 1,
  "part": "bionic-amrs-bionic-arm-5-2h-with-handle-1",
  "category": "Two-Handed Guns",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "bionic-amrs-bionic-arm-5-2h-with-handle-1_socket_Pad R",
+   "matrix": [
+    -0.935332691,
+    0.069022506,
+    -0.34696829,
+    -5.714238967,
+    -0.283493299,
+    0.440455836,
+    0.851840956,
+    14.913226406,
+    0.211620526,
+    0.895117882,
+    -0.392405343,
+    -3.217546436,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/07 July 2025/ARMS and WEAPONS/Arms/Marta Jul 2025 - Arm 2 R",
+     "lands": 0.729
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "bionic-amrs-bionic-arm-5-2h-with-handle-1_socket_Pad L",
+   "matrix": [
+    -0.932151601,
+    -0.089514797,
+    0.35082605,
+    10.297363574,
+    0.361909479,
+    -0.201824379,
+    0.910105062,
+    14.278486928,
+    -0.010662511,
+    0.975323151,
+    0.220527288,
+    -1.663734415,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Marta PunkGirl - Tacticus/Regular sharks May25/shark ARMS and WEAPONS/Arms/Marta Sharks - Arm Fist 1",
+     "lands": 0.688
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    -0.9991268216733287,

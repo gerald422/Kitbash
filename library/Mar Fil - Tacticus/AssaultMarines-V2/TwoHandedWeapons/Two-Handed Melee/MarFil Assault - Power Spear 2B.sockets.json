@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "159-PowerSpear-2-B",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "159-PowerSpear-2-B_socket_Pad R",
+   "matrix": [
+    0.930831967,
+    -0.131673122,
+    0.340899532,
+    2.811774312,
+    0.159874907,
+    0.985554801,
+    -0.055871017,
+    0.09202987,
+    -0.328618573,
+    0.106508063,
+    0.938439024,
+    2.880874606,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.95
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "159-PowerSpear-2-B_socket_Pad L",
+   "matrix": [
+    0.916486947,
+    0.1910931,
+    -0.35147302,
+    -13.757905587,
+    -0.27121149,
+    0.942621555,
+    -0.194702414,
+    -0.492299735,
+    0.294100598,
+    0.273766001,
+    0.915728643,
+    2.089204642,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.992
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    0.999999024760856,

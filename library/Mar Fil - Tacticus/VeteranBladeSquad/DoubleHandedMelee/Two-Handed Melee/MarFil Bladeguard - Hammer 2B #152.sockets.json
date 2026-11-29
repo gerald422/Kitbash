@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "152-Hammer-2-B",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "152-Hammer-2-B_socket_Pad R",
+   "matrix": [
+    0.889446029,
+    -0.154975717,
+    0.429960855,
+    2.462976505,
+    -0.069079865,
+    0.884361731,
+    0.461662215,
+    1.326095257,
+    -0.451788644,
+    -0.440325545,
+    0.775888137,
+    2.666078609,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.84
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "152-Hammer-2-B_socket_Pad L",
+   "matrix": [
+    0.904160631,
+    0.239790115,
+    -0.353542881,
+    -13.319378342,
+    -0.426924349,
+    0.478004999,
+    -0.76762521,
+    -1.797393401,
+    -0.015074071,
+    0.844992076,
+    0.534566328,
+    1.721929101,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.822
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    0.9999907896867872,

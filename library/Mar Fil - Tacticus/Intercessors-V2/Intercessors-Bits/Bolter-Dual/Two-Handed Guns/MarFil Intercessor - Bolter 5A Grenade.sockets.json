@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "96-Bolter-5-A-Grenade",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "96-Bolter-5-A-Grenade_socket_Pad R",
+   "matrix": [
+    0.936167984,
+    -0.014674511,
+    0.351244624,
+    2.508617892,
+    0.280773049,
+    0.6324592,
+    -0.721916384,
+    -1.91243112,
+    -0.211554763,
+    0.774454429,
+    0.596209504,
+    1.517405353,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.76
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "96-Bolter-5-A-Grenade_socket_Pad L",
+   "matrix": [
+    0.914766389,
+    0.09834715,
+    -0.391827824,
+    -13.682627387,
+    -0.386858754,
+    0.492642065,
+    -0.779516432,
+    -1.932989143,
+    0.11636779,
+    0.864656757,
+    0.488699902,
+    1.631006677,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.753
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    0.999868621125104,

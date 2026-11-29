@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "145-PowerAxe-1-1-B",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "145-PowerAxe-1-1-B_socket_Pad R",
+   "matrix": [
+    0.976478355,
+    -0.136767179,
+    0.1666882,
+    2.304734318,
+    0.183388318,
+    0.933390695,
+    -0.308465566,
+    -1.123474766,
+    -0.113398331,
+    0.331778485,
+    0.936517417,
+    3.496359973,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.952
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "145-PowerAxe-1-1-B_socket_Pad L",
+   "matrix": [
+    0.957704274,
+    0.163694968,
+    -0.236656162,
+    -13.500375969,
+    -0.270087171,
+    0.79509463,
+    -0.543026998,
+    -1.464254335,
+    0.09927278,
+    0.583976822,
+    0.805678193,
+    3.247597035,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.994
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    0.9999864821171414,

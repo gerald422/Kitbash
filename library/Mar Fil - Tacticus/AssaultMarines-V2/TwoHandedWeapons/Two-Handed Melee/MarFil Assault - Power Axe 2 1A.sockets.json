@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "148-PowerAxe-2-1-A",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "148-PowerAxe-2-1-A_socket_Pad R",
+   "matrix": [
+    0.923778486,
+    0.011260056,
+    0.38275958,
+    2.858059058,
+    -0.133743754,
+    0.946104979,
+    0.294952514,
+    0.816681192,
+    -0.358810243,
+    -0.323662907,
+    0.875498461,
+    2.160341445,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.998
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "148-PowerAxe-2-1-A_socket_Pad L",
+   "matrix": [
+    0.932385319,
+    0.023957994,
+    -0.36066912,
+    -13.855055238,
+    -0.350286849,
+    0.306099442,
+    -0.88521316,
+    -2.001196857,
+    0.08919209,
+    0.951697547,
+    0.293794969,
+    1.071009504,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.783
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    0.9999804117322265,

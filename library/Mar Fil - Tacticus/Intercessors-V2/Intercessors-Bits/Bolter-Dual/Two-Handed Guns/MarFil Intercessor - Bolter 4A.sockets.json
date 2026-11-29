@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "87-Bolter-4-A",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "87-Bolter-4-A_socket_Pad R",
+   "matrix": [
+    0.626260896,
+    -0.187644946,
+    0.756694103,
+    3.849245552,
+    -0.314775586,
+    -0.948830568,
+    0.025226572,
+    0.599324107,
+    0.713241172,
+    -0.253988091,
+    -0.653282747,
+    -3.302517874,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.637
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "87-Bolter-4-A_socket_Pad L",
+   "matrix": [
+    0.926328363,
+    0.084490731,
+    -0.367118573,
+    -13.442056274,
+    -0.277584301,
+    0.811918525,
+    -0.51355135,
+    -1.364781981,
+    0.25467966,
+    0.577623883,
+    0.775557943,
+    2.068772322,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.704
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    0.9999977390255791,

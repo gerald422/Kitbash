@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "112-CombiWeapon-2-B",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "112-CombiWeapon-2-B_socket_Pad R",
+   "matrix": [
+    0.972761922,
+    -0.06110803,
+    0.223603897,
+    2.567551442,
+    0.092203882,
+    0.987035143,
+    -0.131380848,
+    -0.571452692,
+    -0.212677094,
+    0.148419726,
+    0.965784462,
+    3.090877121,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.957
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "112-CombiWeapon-2-B_socket_Pad L",
+   "matrix": [
+    0.876385205,
+    0.098987719,
+    -0.471327034,
+    -14.214176139,
+    -0.396703435,
+    0.703288319,
+    -0.589925712,
+    -1.238313963,
+    0.273082388,
+    0.703980069,
+    0.655620616,
+    1.34669266,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.948
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    1.0000003810427627,

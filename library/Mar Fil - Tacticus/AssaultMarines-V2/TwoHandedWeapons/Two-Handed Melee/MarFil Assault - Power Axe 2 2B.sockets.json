@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "151-PowerAxe-2-2-B",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "151-PowerAxe-2-2-B_socket_Pad R",
+   "matrix": [
+    0.93555598,
+    0.022012446,
+    0.352492142,
+    2.709469214,
+    -0.139912768,
+    0.939500218,
+    0.312673653,
+    0.914007541,
+    -0.324284666,
+    -0.341840971,
+    0.882034848,
+    2.275071648,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 1.0
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "151-PowerAxe-2-2-B_socket_Pad L",
+   "matrix": [
+    0.931409497,
+    0.032120091,
+    -0.362553613,
+    -13.8582004,
+    -0.354350812,
+    0.307546516,
+    -0.8830923,
+    -1.922311675,
+    0.083136717,
+    0.950991034,
+    0.297834281,
+    1.242542778,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.784
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    0.9999272486023417,

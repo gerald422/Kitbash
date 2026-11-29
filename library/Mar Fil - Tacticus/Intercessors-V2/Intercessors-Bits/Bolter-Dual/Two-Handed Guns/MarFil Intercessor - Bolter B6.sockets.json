@@ -1,7 +1,114 @@
 {
  "schemaVersion": 1,
  "part": "103-Bolter-B-6",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "103-Bolter-B-6_socket_Pad R",
+   "matrix": [
+    0.940125864,
+    0.012031445,
+    0.340614119,
+    2.325579689,
+    0.11692205,
+    0.927346497,
+    -0.355470151,
+    -0.568198422,
+    -0.320144684,
+    0.374012273,
+    0.870414772,
+    2.463851846,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.756
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "103-Bolter-B-6_socket_Pad L",
+   "matrix": [
+    0.886966342,
+    0.135200141,
+    -0.441600931,
+    -13.622206961,
+    -0.402703887,
+    0.694527164,
+    -0.596206548,
+    -1.36573019,
+    0.226095637,
+    0.706650195,
+    0.670467324,
+    1.978997143,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.724
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
    0.9999502592838403,

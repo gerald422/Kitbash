@@ -185,3 +185,4 @@ Add a new entry as the next number and append its line here.
 | `177-pad-r-written.md` | Nov 28 | Pad R written on 445 right arms (65 Josh's types kb_josh, 380 by shape); old Pad R (incl. copied anchors) dropped; 36 mirror copies got Pad L; read back exact; 2B R untouched |
 | `178-pad-l-left-arms.md` | Nov 28 | Pad L on 363 left-only arms: mirrored into a right arm, placed by shape (or its right twin, 3), mirrored back; old Pad L dropped; read back exact |
 | `179-library-section-retag.md` | Nov 29 | Squad Builder Library section: every part by type or folder (catalog.json, 6,887), retag on the card -> `_retype.txt`, `tools/library_types.py apply` sets category and drops the old type's fits |
+| `180-two-armed-pads-signed-off-builder.md` | Nov 29 | Pad R/L on 188 two-armed weapons by shape (mirrored for L; maker family pool); Squad Builder rebuilt from `tools/signed_off.py`: only signed-off parts, 1,417; wrist flat test set aside |

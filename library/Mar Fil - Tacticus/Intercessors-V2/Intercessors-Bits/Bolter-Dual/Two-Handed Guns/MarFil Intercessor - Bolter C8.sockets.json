@@ -1,21 +1,128 @@
 {
  "schemaVersion": 1,
  "part": "121-Bolter-C-8",
- "sockets": [],
+ "sockets": [
+  {
+   "type": "Pad R",
+   "name": "121-Bolter-C-8_socket_Pad R",
+   "matrix": [
+    0.984160006,
+    0.021265492,
+    0.175998813,
+    2.282258511,
+    0.049941629,
+    0.919315639,
+    -0.390341105,
+    -0.701210936,
+    -0.170099674,
+    0.392947734,
+    0.903691805,
+    2.557477026,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "the shell by shape (kits/seat/pad_r_all.py, notes 176), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.747
+    }
+   }
+  },
+  {
+   "type": "Pad L",
+   "name": "121-Bolter-C-8_socket_Pad L",
+   "matrix": [
+    0.946591704,
+    -0.017794676,
+    -0.321941059,
+    -13.231909277,
+    -0.103297823,
+    0.9291132,
+    -0.355077363,
+    -0.535427423,
+    0.305438047,
+    0.369368961,
+    0.877653072,
+    2.676747272,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "mirrored into a right arm, the shell by shape, mirrored back (notes 178), 2026-11-29",
+    "kb_connectors": [
+     {
+      "kind": "guide",
+      "name": "shell",
+      "own_in_socket": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
+    "kb_shape": {
+     "type": "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R",
+     "lands": 0.763
+    }
+   }
+  }
+ ],
  "fits": {
   "Shoulder R": [
-   0.999003,
-   0.020041,
-   -0.039893,
-   -0.034798,
-   -0.018896,
-   0.999404,
-   0.028877,
-   -0.233142,
-   0.040448,
-   -0.028094,
-   0.998787,
-   0.439459,
+   0.9990235855188706,
+   0.019413515674983617,
+   -0.03970395194000493,
+   0.05517215157897226,
+   -0.018283112452436887,
+   0.9994219912663485,
+   0.028638571832192067,
+   -0.23782256572248256,
+   0.04023716736057269,
+   -0.027884115611646138,
+   0.9988003504009592,
+   0.43628385409397197,
    0.0,
    0.0,
    0.0,
@@ -29,7 +136,7 @@
   "path": "Mar Fil - Tacticus\\Intercessors-V2\\Intercessors-Bits\\Bolter-Dual\\Two-Handed Guns\\121-Bolter-C-8.stl"
  },
  "notes": {
-  "Shoulder R": "cut Assault Arm Shoulder disc, sure (0.0003 mm, 100% on), write_joints Nov 20"
+  "Shoulder R": "Josh's fix in batch '03 Stage 3 - Two-armed Mar Fil Intercessor bolters and heavy (2026-11-25)' (kits/seat/batch.py write, 2026-11-25)"
  },
  "origin": {
   "from_file": [
@@ -52,5 +159,8 @@
   ],
   "joint": "Shoulder R",
   "by": "origins.py Nov 15"
- }
+ },
+ "exact": [
+  "Shoulder R"
+ ]
 }
