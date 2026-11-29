@@ -73,7 +73,7 @@
 bl_info = {
     "name": "TIOW Inbox",
     "author": "Josh",
-    "version": (1, 17, 11),
+    "version": (1, 17, 13),
     "blender": (5, 1, 0),
     "location": "View3D > Sidebar > Sockets > TIOW Inbox",
     "description": "Imports STLs sent from TIOW-FTRP (Send to Blender) into "
@@ -614,6 +614,8 @@ DEFAULT_JOINTS = {
     "Adapters": {"socket": "Waist", "exclusive": ["Waist", "Flat Waist"]},
     "Bases": {"socket": "Base"},
     "Shoulder Pads": {"socket": "Pad", "sided": True, "mirrorLeft": True},
+    "Shoulder Shields": {"socket": "Pad", "sided": True, "mirrorLeft": True},
+    "Weapon Heads": {"socket": "Weapon Head"},
     "Knee Pads": {"socket": "Shin", "sided": True, "mirrorLeft": True},
     "Accessories": {"socket": ["Hip R", "Hip L", "Belt Back"], "rock": 8, "settle": "-Z", "sink": 0.1},
     "Grenades": {"socket": ["Hip R", "Hip L", "Belt Back"], "rock": 8, "settle": "-Z", "sink": 0.1},

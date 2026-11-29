@@ -18,6 +18,8 @@
     "Heads": {socket: "Neck"}, "Backpacks": {socket: "Back"}, "Jump Packs": {socket: "Back"},
     "Legs": {socket: ["Waist", "Flat Waist"]}, "Adapters": {socket: "Waist"}, "Bases": {socket: "Base"},
     "Shoulder Pads": {socket: "Pad", sided: true, mirrorLeft: true},
+    "Shoulder Shields": {socket: "Pad", sided: true, mirrorLeft: true},
+    "Weapon Heads": {socket: "Weapon Head"},    // on a hand's or two-handed handle's stub (Marta's modular handles); no page step yet
     "Knee Pads": {socket: "Shin", sided: true, mirrorLeft: true},
     "Loincloths": {socket: "Belt Front"},
     // blade wings bring their connector (the wing's "adaptor") onto the pack's Wing Mount and hang from it (TIOW Inbox 1.17.5)
@@ -57,7 +59,7 @@
     {key: "pack", label: "Back", types: ["Backpacks", "Jump Packs"], slots: [{k: "pack", host: "torso", sock: "Back"}]},
     {key: "wings", label: "Wings", types: ["Wings"],
       slots: [{k: "wingR", side: "R", host: "pack", sock: "Wing R"}, {k: "wingL", side: "L", host: "pack", sock: "Wing L"}]},
-    {key: "pads", label: "Shoulder pads", types: ["Shoulder Pads"],
+    {key: "pads", label: "Shoulder pads", types: ["Shoulder Pads", "Shoulder Shields"],
       slots: [{k: "padR", side: "R", host: "armR", sock: "Pad R"}, {k: "padL", side: "L", host: "armL", sock: "Pad L"}]},
     {key: "weapons", label: "Weapons", types: ["Pistols", "Melee", "Two-Handed Held", "Shields", "Hands"],
       slots: [{k: "handR", side: "R", host: "armR", sock: "Hand R"}, {k: "handL", side: "L", host: "armL", sock: "Hand L"}]},

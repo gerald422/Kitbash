@@ -73,6 +73,8 @@ DEFAULT_JOINTS = {
     "Adapters": {"socket": "Waist", "exclusive": ["Waist", "Flat Waist"]},
     "Bases": {"socket": "Base"},
     "Shoulder Pads": {"socket": "Pad", "sided": True, "mirrorLeft": True},
+    "Shoulder Shields": {"socket": "Pad", "sided": True, "mirrorLeft": True},
+    "Weapon Heads": {"socket": "Weapon Head"},
     "Knee Pads": {"socket": "Shin", "sided": True, "mirrorLeft": True},
     "Accessories": {"socket": ["Hip R", "Hip L", "Belt Back"], "rock": 8, "settle": "-Z", "sink": 0.1},
     "Grenades": {"socket": ["Hip R", "Hip L", "Belt Back"], "rock": 8, "settle": "-Z", "sink": 0.1},
