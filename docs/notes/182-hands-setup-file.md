@@ -82,3 +82,14 @@ What went wrong:
 ## Put back to the original (Nov 29, 21:50)
 
 Josh: "can we start this again ... lets just go back to how it was originally as this is becoming harder then it should be". The file was rebuilt with `make_hand_setup.py` from his Wrist adapters file: hands and arms on the flat adapter, as first given. It was checked identical to his 21:10 save apart from his TN chainsword example. The stood-up and on-the-marine versions were set aside, and his 21:10 and 21:23 saves are kept beside it. Next steps are his call.
+
+## Arms flush with the adapter (Nov 29, 23:39)
+
+Josh: the adapters "should be sitting just inside the arm really so the top face is flush with the top face of the arm.
+They really only have thickness to act as an adaptor for those with rounded wrist spaces". make_hand_setup.py had put
+each arm's wrist on the adapter's underside, so the adapter stood 0.9 mm proud. Each library arm was moved so its wrist
+end face (the biggest upward flat at the wrist) is level, centred and at z = 0, the adapter's top, as his TN arm sits:
+Mar Fil 2A R up 0.67 and levelled 3.5 deg, Marta 2 / Marta 6 Bionic / Springles up 0.9, BBoosty Arm 1 R up 0.89 and
+0.3 mm across, levelled 4.2 deg, BBoosty Bionic up 0.37, levelled 2.5 deg. The BBoosty cuffs rise past the face round
+the hand, as made. Hands untouched. Backup: "... (before flush 2339).blend". make_hand_setup.py still seats arms on the
+underside: a rebuild needs the same lift.
