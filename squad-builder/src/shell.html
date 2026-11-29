@@ -14,6 +14,7 @@
     <span class="conn"><span class="dot" id="libdot"></span><span id="libtxt">No library</span></span>
     <span class="conn"><span class="dot" id="inbdot"></span><span id="inbtxt">No inbox</span></span>
     <button class="btn small" id="setupbtn">Folders…</button>
+    <button class="btn small" id="libbtn" title="Every part in the library, by type or by folder: retag parts filed under the wrong type">Library</button>
     <span class="spacer"></span>
     <label class="squad" title="Only parts for this armour are listed (bases, belt bits and Bits fit them all)">Armour <select id="armour" aria-label="Armour">
       <option>Tacticus</option><option>Terminator</option><option>Gravis</option></select></label>
@@ -59,6 +60,22 @@
       <div class="count" id="pnote"></div>
       <div class="cards" id="cards"></div>
     </section>
+  </div>
+</div>
+<div class="lib" id="lib" hidden>
+  <div class="lhead">
+    <h2>Library</h2>
+    <span class="seg" id="lgroup"><button data-g="type" class="on">By type</button><button data-g="folder">By folder</button></span>
+    <input type="search" id="lq" placeholder="Search names" aria-label="Search the library">
+    <label class="showhid" title="Only parts you've retagged and not applied yet"><input type="checkbox" id="lpend"> Retagged only</label>
+    <span class="count" id="lcount"></span>
+    <span class="spacer"></span>
+    <button class="btn small primary" id="libdone">Close</button>
+  </div>
+  <div class="lnote" id="lnote"></div>
+  <div class="lbody">
+    <nav class="lgroups" id="lgroups" aria-label="Groups"></nav>
+    <div class="cards lcards" id="lcards"></div>
   </div>
 </div>
 <div class="setup" id="setup" hidden>

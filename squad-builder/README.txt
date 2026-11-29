@@ -199,3 +199,15 @@ Sharing (a username and password per person)
   next to no CPU while idle. It only answers people who sign in; eight wrong
   passwords lock that address out for 15 minutes. Your hidden parts stay
   hidden for them, and they can't change the hidden list.
+
+Library (the filing cabinet)
+  The Library button shows every part in the library, by type or by maker and
+  kit, with a search. A part filed under the wrong type (a head among the
+  pauldrons, a bike body among the heads): pick its real type on its card. That
+  is saved in the library's _retype.txt and changes nothing yet; then run
+      python tools\library_types.py apply          (a report)
+      python tools\library_types.py apply --yes    (writes it)
+  from the Kitbash folder: it backs up, sets the part's type, drops the fits
+  that only belonged to the old type and refreshes the lists. Hide / Unhide
+  work here too. The list itself is _builder\catalog.json:
+      python tools\library_types.py catalog        (after adding parts)

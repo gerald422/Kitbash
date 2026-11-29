@@ -112,3 +112,28 @@ header h1 { font: 700 18px var(--font-head); letter-spacing: .02em; margin: 0 8p
 .adj .adjdelta { color: var(--muted); min-height: 15px; }
 .adj .seg button:disabled { opacity: .45; cursor: default; }
 .adj .adjlbl { color: var(--muted); }
+
+/* Library: every part by type or by folder; retag parts filed under the wrong type (notes 179) */
+.lib { position: fixed; inset: 48px 0 0 0; background: var(--bg); z-index: 4; display: grid; grid-template-rows: auto auto 1fr; }
+.lhead { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--line); }
+.lhead h2 { margin: 0; font: 600 16px var(--font-head); letter-spacing: .02em; }
+.lhead input[type=search] { background: var(--panel2); border: 1px solid var(--line); border-radius: 5px; padding: 4px 6px; width: 220px; max-width: 100%; }
+.lhead .count { padding: 0; }
+.lnote { color: var(--muted); font-size: 12px; padding: 4px max(16px, env(safe-area-inset-left, 0px)); }
+.lnote:empty { display: none; }
+.lbody { display: grid; grid-template-columns: 260px 1fr; min-height: 0; }
+.lgroups { border-right: 1px solid var(--line); overflow: auto; padding: 6px 0 14px; }
+.lgroups .g { display: flex; gap: 6px; padding: 4px 14px; cursor: pointer; font-size: 12.5px; border-left: 3px solid transparent; }
+.lgroups .g:hover { background: var(--panel); }
+.lgroups .g.on { border-left-color: var(--accent); background: var(--panel); }
+.lgroups .g .n { margin-left: auto; color: var(--muted); font-family: var(--font-mono); font-size: 11.5px; }
+.lgroups .g .p { color: var(--warn); font-family: var(--font-mono); font-size: 11.5px; }
+.lgroups .mk { padding: 8px 14px 2px; font: 600 12.5px var(--font-head); color: var(--muted); letter-spacing: .02em; cursor: pointer; }
+.lgroups .mk.on { color: var(--accent); }
+.lgroups .g.kit { padding-left: 24px; }
+.lcards { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.lcards .card { cursor: default; }
+.lcards .card select { background: var(--panel2); border: 1px solid var(--line); border-radius: 4px; padding: 2px 4px; font-size: 11.5px; width: 100%; }
+.lcards .card.re { border-color: var(--warn); }
+.lcards .card .tag.re { color: var(--warn); }
+@media (max-width: 900px) { .lbody { grid-template-columns: 1fr; grid-template-rows: 30vh 1fr; } .lgroups { border-right: 0; border-bottom: 1px solid var(--line); } }

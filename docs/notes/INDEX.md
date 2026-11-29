@@ -184,3 +184,4 @@ Add a new entry as the next number and append its line here.
 | `176-pad-r-by-shape-every-arm.md` | Nov 28 | Pad R on every right arm by shape: turn cut (shell-covered) + shape cut (dome; Josh's on 2B R), 48-turn fit, 0.10 mm; check on his 64 shells median 1.0 mm 13 deg; 380 arms placed; zero-distance bug fixed |
 | `177-pad-r-written.md` | Nov 28 | Pad R written on 445 right arms (65 Josh's types kb_josh, 380 by shape); old Pad R (incl. copied anchors) dropped; 36 mirror copies got Pad L; read back exact; 2B R untouched |
 | `178-pad-l-left-arms.md` | Nov 28 | Pad L on 363 left-only arms: mirrored into a right arm, placed by shape (or its right twin, 3), mirrored back; old Pad L dropped; read back exact |
+| `179-library-section-retag.md` | Nov 29 | Squad Builder Library section: every part by type or folder (catalog.json, 6,887), retag on the card -> `_retype.txt`, `tools/library_types.py apply` sets category and drops the old type's fits |

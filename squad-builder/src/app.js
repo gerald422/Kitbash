@@ -199,7 +199,7 @@
   function geometry(id) {
     if (S.geo[id]) return Promise.resolve(S.geo[id]);
     if (S.geoWait[id]) return S.geoWait[id];
-    var p = S.byId[id];
+    var p = S.byId[id] || (S.lib && S.lib.byId[id]);          // a library-only part (the Library section): its preview by id
     if (!p || !p.prev) return Promise.resolve(null);
     var get;
     if (p.prev.indexOf("#") > 0) {          // a slice of a pack file (the online demo)
@@ -636,7 +636,7 @@
     var job = thumbQ.shift();
     if (!job[1].isConnected) { thumbBusy = false; return pump(); }
     geometry(job[0]).then(function (g) {
-      if (g) S.thumbs[job[0]] = drawThumb(S.byId[job[0]], g);
+      if (g) S.thumbs[job[0]] = drawThumb(S.byId[job[0]] || (S.lib && S.lib.byId[job[0]]) || {}, g);
       if (S.thumbs[job[0]]) job[1].src = S.thumbs[job[0]]; else job[1].replaceWith(Object.assign(document.createElement("span"), {textContent: "no preview", className: "tag"}));
       thumbBusy = false; pump();
     });
@@ -1238,6 +1238,108 @@
     });
   }
 
+  // ------------------------------------------------------------------ Library: every part, by type or by folder (notes 179)
+  // Josh, Nov 29: "an additional section in the squad builder that works as the filing cabinet but allows for retagging
+  // parts". The folders stay as they are; a part's type is its sidecar's category. Retags go into the library's
+  // _retype.txt (one line each: "<library path> | <type>"); tools/library_types.py apply writes them into the sidecars
+  // (and drops the fits that only belonged to the old type). The list is _builder/catalog.json (every part); without it,
+  // the builder's own index.
+  var RE_HEAD = ["# Parts filed under the wrong type: the Squad Builder's Library section writes these. One line each:",
+    "# <library path>.stl | <its real type>. Nothing changes until tools/library_types.py apply is run; take a",
+    "# line out to forget it."];
+  function libLoad() {
+    if (S.lib) return Promise.resolve(S.lib);
+    var L = {parts: [], byId: {}, types: [], lines: RE_HEAD.slice(), re: {}, group: "type", sel: "", note: ""};
+    return readBytes(BDIR() + "catalog.json").then(function (b) {
+      var c = JSON.parse(new TextDecoder().decode(b)); L.parts = c.parts; L.types = c.types || [];
+      L.note = "Every part in the library (" + c.parts.length + ", listed " + c.built + ").";
+    }, function () {
+      L.parts = S.parts.map(function (p) { var f = p.path.split("\\"); return {id: p.id, path: p.path, name: p.name, type: p.type, maker: f[0],
+        kit: f.length > 2 ? f[1] : "", folder: f.slice(0, -1).join("\\"), prev: p.prev}; });
+      L.note = "Only the builder's own parts: run tools/library_types.py catalog to list the whole library.";
+    }).then(function () {
+      L.parts.forEach(function (p) { L.byId[p.id] = p; });
+      var t = {}; L.types.concat(Object.keys(JOINTS)).concat(L.parts.map(function (p) { return p.type; })).forEach(function (x) { if (x) t[x] = 1; });
+      L.types = Object.keys(t).sort();
+      return readBytes("_retype.txt").then(function (b) { libReadRe(L, new TextDecoder().decode(b)); }, function () {});
+    }).then(function () { S.lib = L; return L; });
+  }
+  function libReadRe(L, txt) {
+    var lines = txt.replace(/^﻿/, "").split(/\r?\n/); L.re = {};
+    if (!txt.trim()) lines = RE_HEAD.slice();
+    lines.forEach(function (l) { var t = l.trim(), i = t.indexOf("|"); if (t && t[0] !== "#" && i > 0) L.re[t.slice(0, i).trim().toLowerCase()] = t.slice(i + 1).trim(); });
+    L.lines = lines.filter(function (l) { return l.trim(); });
+  }
+  function libType(p) { return S.lib.re[p.path.toLowerCase()] || p.type; }
+  function libSaveRe() {
+    var body = S.lib.lines.join("\r\n") + "\r\n";
+    if (!S.libHandle) return Promise.resolve();          // a test or a shared page: kept for this visit
+    return S.libHandle.getFileHandle("_retype.txt", {create: true}).then(function (fh) { return fh.createWritable(); })
+      .then(function (w) { return w.write(body).then(function () { return w.close(); }); })
+      .catch(function (e) { status("Couldn't save _retype.txt in the library: " + e.message); });
+  }
+  function libRetype(p, typ) {
+    var L = S.lib, key = p.path.toLowerCase();
+    L.lines = L.lines.filter(function (l) { var t = l.trim(), i = t.indexOf("|"); return !(t && t[0] !== "#" && i > 0 && t.slice(0, i).trim().toLowerCase() === key); });
+    if (typ && typ !== p.type) L.lines.push(p.path + " | " + typ);
+    libReadRe(L, L.lines.join("\n")); libSaveRe(); libRender();
+    status(typ && typ !== p.type ? p.name + ": " + p.type + " -> " + typ + " (saved in _retype.txt; tools/library_types.py apply writes it)" : p.name + " is back to " + p.type + ".");
+  }
+  function libShow(on) {
+    $("lib").hidden = !on; $("libbtn").classList.toggle("on", on);
+    if (on) libLoad().then(libRender).catch(function (e) { status("Couldn't read the library list: " + e.message); });
+  }
+  function libRender() {
+    var L = S.lib; if (!L) return;
+    var q = $("lq").value.trim().toLowerCase(), pend = $("lpend").checked, list = [], h = "";
+    var all = L.parts.filter(function (p) { return (!q || (p.name + " " + p.path).toLowerCase().indexOf(q) >= 0) && (!pend || L.re[p.path.toLowerCase()]); });
+    $("lgroup").querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-g") === L.group); });
+    var nre = Object.keys(L.re).length;
+    if (L.group === "type") {
+      var by = {}; all.forEach(function (p) { var t = libType(p); (by[t] = by[t] || []).push(p); });
+      var ts = Object.keys(by).sort(); if (L.sel && !by[L.sel]) L.sel = "";
+      if (!L.sel && ts.length) L.sel = ts[0];
+      h = ts.map(function (t) {
+        var np = by[t].filter(function (p) { return L.re[p.path.toLowerCase()]; }).length;
+        return '<div class="g' + (t === L.sel ? " on" : "") + '" data-sel="' + esc(t) + '">' + esc(t) + (np ? ' <span class="p">+' + np + "</span>" : "") + '<span class="n">' + by[t].length + "</span></div>";
+      }).join("");
+      list = by[L.sel] || [];
+    } else {
+      var mk = {}; all.forEach(function (p) { var m = p.maker, k = p.kit || "(top)"; mk[m] = mk[m] || {}; (mk[m][k] = mk[m][k] || []).push(p); });
+      var keys = [];
+      Object.keys(mk).sort().forEach(function (m) { keys.push(m); Object.keys(mk[m]).sort().forEach(function (k) { keys.push(m + "\\" + k); }); });
+      if (L.sel && keys.indexOf(L.sel) < 0) L.sel = "";
+      if (!L.sel && keys.length) L.sel = keys[0];
+      h = Object.keys(mk).sort().map(function (m) {
+        var n = 0; Object.keys(mk[m]).forEach(function (k) { n += mk[m][k].length; });
+        return '<div class="mk' + (L.sel === m ? " on" : "") + '" data-sel="' + esc(m) + '">' + esc(m) + " · " + n + "</div>" + Object.keys(mk[m]).sort().map(function (k) {
+          var key = m + "\\" + k; return '<div class="g kit' + (L.sel === key ? " on" : "") + '" data-sel="' + esc(key) + '">' + esc(k) + '<span class="n">' + mk[m][k].length + "</span></div>";
+        }).join("");
+      }).join("");
+      var sm = L.sel.split("\\")[0], sk = L.sel.split("\\")[1];
+      list = all.filter(function (p) { return p.maker === sm && (!sk || (p.kit || "(top)") === sk); });
+    }
+    $("lgroups").innerHTML = h || '<div class="empty">Nothing matches.</div>';
+    $("lcount").textContent = list.length + " here · " + all.length + (q || pend ? " found" : " parts") + (nre ? " · " + nre + " retagged, not applied" : "");
+    $("lnote").textContent = L.note + (nre ? " Retags are saved in _retype.txt; tools/library_types.py apply writes them into the parts." : "");
+    var html = list.slice(0, 600).map(function (p) {
+      var t = libType(p), re = L.re[p.path.toLowerCase()], hid = hiddenBy(p);
+      var opts = L.types.map(function (x) { return "<option" + (x === t ? " selected" : "") + ">" + esc(x) + "</option>"; }).join("");
+      return '<div class="card' + (re ? " re" : "") + (hid ? " hid" : "") + '" data-lid="' + p.id + '" title="' + esc(p.path) + '">' +
+        '<button class="hide" data-lhide="' + p.id + '" title="' + (hid ? "Bring this part back into the builder" : "Leave this part out of the builder (nothing is deleted)") + '">' + (hid ? "Unhide" : "Hide") + "</button>" +
+        '<div class="img">' + (p.prev ? '<img alt="" data-t="' + p.id + '">' : '<span class="tag">no preview</span>') + "</div>" +
+        '<div class="nm">' + esc(p.name) + "</div>" +
+        '<div class="tag' + (re ? " re" : "") + '">' + esc(re ? "was " + p.type : L.group === "type" ? p.maker + " · " + p.kit : p.type) + "</div>" +
+        '<select data-lre="' + p.id + '" aria-label="Type">' + opts + "</select></div>";
+    }).join("");
+    if (list.length > 600) html += '<div class="empty">Showing 600 of ' + list.length + ": narrow it with the search.</div>";
+    $("lcards").innerHTML = html || '<div class="empty">Nothing here.</div>';
+    document.querySelectorAll("#lcards img[data-t]").forEach(function (im) { libIO.observe(im); });
+  }
+  var libIO = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { libIO.unobserve(e.target); thumb(e.target.getAttribute("data-t"), e.target); } });
+  }, {rootMargin: "200px"});
+
   // ------------------------------------------------------------------ events
   function bind() {
     $("steps").addEventListener("click", function (e) {
@@ -1299,6 +1401,14 @@
     $("adjsave").addEventListener("click", adjSave);
     $("adjdone").addEventListener("click", function () { adjToggle(false); });
     $("setupbtn").addEventListener("click", function () { setupUI(true); });
+    $("libbtn").addEventListener("click", function () { libShow($("lib").hidden); });
+    $("libdone").addEventListener("click", function () { libShow(false); });
+    $("lgroup").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b && S.lib) { S.lib.group = b.getAttribute("data-g"); S.lib.sel = ""; libRender(); } });
+    $("lgroups").addEventListener("click", function (e) { var g = e.target.closest("[data-sel]"); if (g && S.lib) { S.lib.sel = g.getAttribute("data-sel"); libRender(); $("lcards").scrollTop = 0; } });
+    $("lq").addEventListener("input", libRender);
+    $("lpend").addEventListener("change", libRender);
+    $("lcards").addEventListener("change", function (e) { var sel = e.target.closest("select[data-lre]"); if (sel) libRetype(S.lib.byId[sel.getAttribute("data-lre")], sel.value); });
+    $("lcards").addEventListener("click", function (e) { var h = e.target.closest("[data-lhide]"); if (h) { toggleHide(S.lib.byId[h.getAttribute("data-lhide")]); libRender(); } });
     $("picklib").addEventListener("click", pickLibrary);
     $("setupdone").addEventListener("click", function () {
       S.libPath = $("libpath").value.trim() || S.libPath;
@@ -1311,10 +1421,10 @@
 
   // ------------------------------------------------------------------ start
   initView(); bind();
-  window.__sb = {S: S, adj: {toggle: adjToggle, select: adjSelect, save: adjSave, reset: adjReset, around: adjAround, inst: adjInst, seat: adjSeat, nudge: adjNudge, meshes: adjMeshes, replay: replayCorrections, cam: function () { return camera.position.toArray(); }, snapClick: adjSnapClick, snap: adjSnap, sidecarWithFit: sidecarWithFit, ljParse: ljParse, ljText: ljText, pivot: function () { return pivot; }, changed: adjChanged}, setArmour: setArmour, armourOf: armourOf, prune: prune, layout: layout, requestsFor: requestsFor, asFor: asFor, candidates: candidates, SLOT: SLOT, choose: choose, goSlot: goSlot, redraw: redraw, nextSlot: nextSlot, skippable: skippable, renderAll: renderAll, hiddenBy: hiddenBy, toggleHide: toggleHide};
+  window.__sb = {S: S, adj: {toggle: adjToggle, select: adjSelect, save: adjSave, reset: adjReset, around: adjAround, inst: adjInst, seat: adjSeat, nudge: adjNudge, meshes: adjMeshes, replay: replayCorrections, cam: function () { return camera.position.toArray(); }, snapClick: adjSnapClick, snap: adjSnap, sidecarWithFit: sidecarWithFit, ljParse: ljParse, ljText: ljText, pivot: function () { return pivot; }, changed: adjChanged}, setArmour: setArmour, armourOf: armourOf, prune: prune, layout: layout, requestsFor: requestsFor, asFor: asFor, candidates: candidates, SLOT: SLOT, choose: choose, goSlot: goSlot, redraw: redraw, nextSlot: nextSlot, skippable: skippable, renderAll: renderAll, hiddenBy: hiddenBy, toggleHide: toggleHide, lib: {show: libShow, load: libLoad, retype: libRetype, render: libRender, type: libType}};
   if (window.SB_DEMO) {                                       // the online demo: its own files, nothing sent
     S.source = "./";
-    $("setupbtn").hidden = true;
+    $("setupbtn").hidden = true; $("libbtn").hidden = true;
     $("inbtxt").textContent = "Demo: Send shows what would go to Blender";
     loadIndex().catch(function (e) { status("Could not read the demo index: " + e.message); });
   } else if (params.get("lib")) {                              // served for a test or shared (share_server.py): read over HTTP
@@ -1322,6 +1432,7 @@
     if (SHARE) {
       $("setupbtn").hidden = true;
       $("showhid").closest("label").hidden = true;            // they can't change the owner's hidden parts
+      $("libbtn").hidden = true;                                // nor retag the owner's parts
       $("inbtxt").textContent = "Shared: Send saves your models for printing";
     }
     loadIndex().catch(function (e) { status("Could not read the index: " + e.message); });
