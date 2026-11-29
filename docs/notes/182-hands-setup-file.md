@@ -64,3 +64,17 @@ Josh straightened his TN Chainsword Neutral blade-up on the adapter as the examp
 - **Hands:** the area-weighted long axis exactly +Z, the bulky end (the hand) down, the head up for axes / hammers / maces / mauls. The bottom goes on the origin. The wrist is not used. Pistols lean, because an L shape's long axis is its diagonal.
 - **Torso:** Mar Fil Torso 2 from the Mar Fil reference, carried by Arm 2A R, which is already on the adapter here. The two arm meshes have a different vertex order, so they are matched by ICP from the as-kept axes (0.0000 mm). The PCA starts settled at 0.24 mm, and the TN lean file's Mk10 torso doesn't have its arm seated. It hangs upside down under the adapter, as the arm does.
 - His TN chainsword and the arms are not touched.
+
+## On the marine, by the written fits (Nov 29, late)
+
+The stood-up hands read as left hands next to the arms, and the torso wasn't on its arm. Josh: "you are wrong. Actually look at the file"; the arm on the torso "was done and should be correct everytime"; then "please redo the file using the torso and arm fits as they are ideally with the wrists landing at the world origin ... as long as they are now correct and not left or right mixed up".
+
+What went wrong:
+- **Hands:** the arms were upside down under the adapter. A right hand seated on such an arm points its weapon down. The hands, turned blade-up, were therefore facing the wrong way for those arms, though not mirrored.
+- **Torso:** it was carried from the arm's position in "Kitbash reference NEW". That file's Arm 2A R doesn't sit on its torso, so the torso came out wrong. Placement must come from the written fits, never from a reference file's layout.
+
+`kits/seat/hand_setup_on_marine.py` rebuilt the file from his 21:23 save; his TN and adapter changes were kept.
+- **Arms:** each sits on Mar Fil Torso 2 by its exact Shoulder R fit (all six have one). The pair is moved, not turned, so that arm's Hand R socket centre is on the origin. Each arm has its own copy of the torso.
+- **Hands:** each goes on Arm 2A R's wrist by its Hand R fit. Chain Swords 1-3 use exact fits; the rest use their older fits; all are right hands. The Springles knife has no fit and no wrist face, so it stands 25 mm beside the wrist for him to place.
+
+`hand_setup_upright.py` is kept for its `upright()` helper and its torso-by-fit code; its `--hands` stand-up is superseded.
