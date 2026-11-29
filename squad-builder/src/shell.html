@@ -68,6 +68,7 @@
     <span class="seg" id="lgroup"><button data-g="type" class="on">By type</button><button data-g="folder">By folder</button></span>
     <input type="search" id="lq" placeholder="Search names" aria-label="Search the library">
     <label class="showhid" title="Only parts you've retagged and not applied yet"><input type="checkbox" id="lpend"> Retagged only</label>
+    <label class="showhid" title="Only hands and arms whose wrist tags are still a guess (not set by you)"><input type="checkbox" id="lwguess"> Wrist guesses only</label>
     <span class="count" id="lcount"></span>
     <span class="spacer"></span>
     <button class="btn small primary" id="libdone">Close</button>
@@ -80,6 +81,11 @@
     <button class="btn small primary" id="lselgo" disabled>Retag selected</button>
     <button class="btn small" id="lselhide" disabled>Hide selected</button>
     <button class="btn small" id="lselshow" disabled>Unhide selected</button>
+    <span class="wrbar" title="Wrist tags for hands and arms: which adapter the hand sits on, and which wrist it fits">
+      <select id="lselgrip" aria-label="Adapter for the selected hands"></select>
+      <select id="lselfit" aria-label="Wrist fitting for the selected parts"></select>
+      <select id="lselbio" aria-label="Bionic for the selected parts"></select>
+      <button class="btn small" id="lselwr" disabled>Set wrist</button></span>
   </div>
   <div class="lnote" id="lnote"></div>
   <div class="lbody">

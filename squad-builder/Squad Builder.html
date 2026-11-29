@@ -150,6 +150,10 @@ header h1 { font: 700 18px var(--font-head); letter-spacing: .02em; margin: 0 8p
 .lsel .btn:disabled { opacity: .45; cursor: default; }
 .lcards .card .lchk { position: absolute; top: 8px; left: 8px; z-index: 1; width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
 .lcards .card.sel { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.lcards .card .wr { display: grid; gap: 3px; margin-top: 4px; }
+.lcards .card .wr.guess select { border-style: dashed; color: var(--muted); font-style: italic; }
+.lsel .wrbar { display: inline-flex; gap: 6px; align-items: center; padding-left: 8px; border-left: 1px solid var(--line); }
+.lcards .card .wr .bio { font-size: 11.5px; color: var(--muted); display: flex; gap: 4px; align-items: center; }
 </style>
 </head>
 <body>
@@ -213,6 +217,7 @@ header h1 { font: 700 18px var(--font-head); letter-spacing: .02em; margin: 0 8p
     <span class="seg" id="lgroup"><button data-g="type" class="on">By type</button><button data-g="folder">By folder</button></span>
     <input type="search" id="lq" placeholder="Search names" aria-label="Search the library">
     <label class="showhid" title="Only parts you've retagged and not applied yet"><input type="checkbox" id="lpend"> Retagged only</label>
+    <label class="showhid" title="Only hands and arms whose wrist tags are still a guess (not set by you)"><input type="checkbox" id="lwguess"> Wrist guesses only</label>
     <span class="count" id="lcount"></span>
     <span class="spacer"></span>
     <button class="btn small primary" id="libdone">Close</button>
@@ -225,6 +230,11 @@ header h1 { font: 700 18px var(--font-head); letter-spacing: .02em; margin: 0 8p
     <button class="btn small primary" id="lselgo" disabled>Retag selected</button>
     <button class="btn small" id="lselhide" disabled>Hide selected</button>
     <button class="btn small" id="lselshow" disabled>Unhide selected</button>
+    <span class="wrbar" title="Wrist tags for hands and arms: which adapter the hand sits on, and which wrist it fits">
+      <select id="lselgrip" aria-label="Adapter for the selected hands"></select>
+      <select id="lselfit" aria-label="Wrist fitting for the selected parts"></select>
+      <select id="lselbio" aria-label="Bionic for the selected parts"></select>
+      <button class="btn small" id="lselwr" disabled>Set wrist</button></span>
   </div>
   <div class="lnote" id="lnote"></div>
   <div class="lbody">
@@ -3921,6 +3931,8 @@ header h1 { font: 700 18px var(--font-head); letter-spacing: .02em; margin: 0 8p
       var t = {}; L.types.concat(Object.keys(JOINTS)).concat(L.parts.map(function (p) { return p.type; })).forEach(function (x) { if (x) t[x] = 1; });
       L.types = Object.keys(t).sort();
       return readBytes("_retype.txt").then(function (b) { libReadRe(L, new TextDecoder().decode(b)); }, function () {});
+    }).then(function () {
+      return readBytes("_wrist.txt").then(function (b) { libReadWr(L, new TextDecoder().decode(b)); }, function () { L.wr = {}; });
     }).then(function () { S.lib = L; return L; });
   }
   function libReadRe(L, txt) {
@@ -3930,6 +3942,47 @@ header h1 { font: 700 18px var(--font-head); letter-spacing: .02em; margin: 0 8p
     L.lines = lines.filter(function (l) { return l.trim(); });
   }
   function libType(p) { return S.lib.re[p.path.toLowerCase()] || p.type; }
+
+  // Wrist tags (Josh, Nov 29: "the three wrist types or if it's bionic. If I can batch tag them I'm fine to do that";
+  // notes 183). The library's _wrist.txt, one line each: "<library path>.stl | <adapter> | <fitting> | <bionic> | <by>". Adapter:
+  // which of his wrist adapters the hand sits on (hands only); fitting: the maker's wrist the hand or arm fits; bionic:
+  // "Bionic" or "-"; by: "guess" (tools/wrist_tags.py) or "Josh" (set here). Saved straight away; the hand carry reads it.
+  var WR_HEAD = ["# Wrist tags: the Squad Builder's Library section writes these (tools/wrist_tags.py adds guesses). One line each:",
+    "# <library path>.stl | <adapter: Flat, Pointing, Relaxed, Pistol or -> | <fitting> | <Bionic or -> | <guess or Josh>"];
+  var WR_GRIPS = ["Flat", "Pointing", "Relaxed", "Pistol"];
+  var WR_FITS = ["Flat wrist", "Springles", "BBoosty", "Redwarden"];
+  var WR_HANDS = {"Melee": 1, "Pistols": 1, "Hands": 1, "Shields": 1}, WR_ARMS = {"Arms": 1};
+  function wrKind(p) { var t = libType(p); return WR_HANDS[t] ? "hand" : WR_ARMS[t] ? "arm" : ""; }
+  function libReadWr(L, txt) {
+    L.wr = {};
+    txt.replace(/^﻿/, "").split(/\r?\n/).forEach(function (l) {
+      var t = l.trim(); if (!t || t[0] === "#") return;
+      var f = t.split("|").map(function (x) { return x.trim(); }); if (f.length < 5) return;
+      L.wr[f[0].toLowerCase()] = {path: f[0], grip: f[1] === "-" ? "" : f[1], fit: f[2] === "-" ? "" : f[2], bio: f[3] === "Bionic", by: f[4] || "Josh"};
+    });
+  }
+  function libSaveWr() {
+    var L = S.lib, ks = Object.keys(L.wr).sort();
+    var body = WR_HEAD.concat(ks.map(function (k) { var e = L.wr[k]; return e.path + " | " + (e.grip || "-") + " | " + (e.fit || "-") + " | " + (e.bio ? "Bionic" : "-") + " | " + e.by; })).join("\r\n") + "\r\n";
+    if (!S.libHandle) return Promise.resolve();
+    return S.libHandle.getFileHandle("_wrist.txt", {create: true}).then(function (fh) { return fh.createWritable(); })
+      .then(function (w) { return w.write(body).then(function () { return w.close(); }); })
+      .catch(function (e) { status("Couldn't save _wrist.txt in the library: " + e.message); });
+  }
+  function libWristMany(ps, grip, fit, bio) {   // grip / fit / bio: a value, "-" to clear, "" to keep; everything set here is Josh's
+    var L = S.lib, n = 0, skip = 0;
+    ps.forEach(function (p) {
+      var kind = wrKind(p); if (!kind) { skip++; return; }
+      var k = p.path.toLowerCase(), e = L.wr[k] || {path: p.path, grip: "", fit: "", bio: false};
+      if (grip && kind === "hand") e.grip = grip === "-" ? "" : grip;
+      if (fit) e.fit = fit === "-" ? "" : fit;
+      if (bio) e.bio = bio === "Bionic";
+      e.by = "Josh"; L.wr[k] = e;
+      n++;
+    });
+    libSaveWr(); libRender();
+    status(n + (n === 1 ? " part's" : " parts'") + " wrist set (saved in _wrist.txt)" + (skip ? "; " + skip + " skipped: not a hand or arm" : "") + ".");
+  }
   function libSaveRe() {
     var body = S.lib.lines.join("\r\n") + "\r\n";
     if (!S.libHandle) return Promise.resolve();          // a test or a shared page: kept for this visit
@@ -3963,8 +4016,13 @@ header h1 { font: 700 18px var(--font-head); letter-spacing: .02em; margin: 0 8p
   function libSelBar() {
     var L = S.lib, n = Object.keys(L.picked).length;
     $("lselcount").textContent = n ? n + " selected" : "Tick parts (shift-click for a run) to retag or hide them together";
-    ["lselgo", "lselhide", "lselshow"].forEach(function (id) { $(id).disabled = !n; });
+    ["lselgo", "lselhide", "lselshow", "lselwr"].forEach(function (id) { $(id).disabled = !n; });
     if (!$("lseltype").options.length) $("lseltype").innerHTML = L.types.map(function (t) { return "<option>" + esc(t) + "</option>"; }).join("");
+    if (!$("lselgrip").options.length) {
+      $("lselgrip").innerHTML = '<option value="">Adapter: keep</option>' + WR_GRIPS.map(function (g) { return "<option>" + g + "</option>"; }).join("") + '<option value="-">Adapter: none</option>';
+      $("lselfit").innerHTML = '<option value="">Fitting: keep</option>' + WR_FITS.map(function (g) { return "<option>" + g + "</option>"; }).join("") + '<option value="-">Fitting: none</option>';
+      $("lselbio").innerHTML = '<option value="">Bionic: keep</option><option>Bionic</option><option value="-">Not bionic</option>';
+    }
   }
   function libShow(on) {
     $("lib").hidden = !on; $("libbtn").classList.toggle("on", on);
@@ -3972,8 +4030,9 @@ header h1 { font: 700 18px var(--font-head); letter-spacing: .02em; margin: 0 8p
   }
   function libRender() {
     var L = S.lib; if (!L) return;
-    var q = $("lq").value.trim().toLowerCase(), pend = $("lpend").checked, list = [], h = "";
-    var all = L.parts.filter(function (p) { return (!q || (p.name + " " + p.path).toLowerCase().indexOf(q) >= 0) && (!pend || L.re[p.path.toLowerCase()]); });
+    var q = $("lq").value.trim().toLowerCase(), pend = $("lpend").checked, wg = $("lwguess").checked, list = [], h = "";
+    var all = L.parts.filter(function (p) { return (!q || (p.name + " " + p.path).toLowerCase().indexOf(q) >= 0) && (!pend || L.re[p.path.toLowerCase()]) &&
+      (!wg || (wrKind(p) && (L.wr[p.path.toLowerCase()] || {}).by !== "Josh")); });
     $("lgroup").querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-g") === L.group); });
     var nre = Object.keys(L.re).length;
     if (L.group === "type") {
@@ -4013,12 +4072,23 @@ header h1 { font: 700 18px var(--font-head); letter-spacing: .02em; margin: 0 8p
         '<div class="img">' + (p.prev ? '<img alt="" data-t="' + p.id + '">' : '<span class="tag">no preview</span>') + "</div>" +
         '<div class="nm">' + esc(p.name) + "</div>" +
         '<div class="tag' + (re ? " re" : "") + '">' + esc(re ? "was " + p.type : L.group === "type" ? p.maker + " · " + p.kit : p.type) + "</div>" +
-        '<select data-lre="' + p.id + '" aria-label="Type">' + opts + "</select></div>";
+        '<select data-lre="' + p.id + '" aria-label="Type">' + opts + "</select>" + wrRow(p) + "</div>";
     }).join("");
     if (list.length > 600) html += '<div class="empty">Showing 600 of ' + list.length + ": narrow it with the search.</div>";
     $("lcards").innerHTML = html || '<div class="empty">Nothing here.</div>';
     document.querySelectorAll("#lcards img[data-t]").forEach(function (im) { libIO.observe(im); });
     libSelBar();
+  }
+  function wrRow(p) {                    // a hand's adapter and fitting, an arm's fitting; a guess shows as one
+    var kind = wrKind(p); if (!kind) return "";
+    var e = S.lib.wr[p.path.toLowerCase()] || {}, g = e.by === "guess";
+    function sel(attr, vals, v, lab) {
+      return '<select data-' + attr + '="' + p.id + '" aria-label="' + lab + '"><option value="-"' + (v ? "" : " selected") + ">" + lab + ": ?</option>" +
+        vals.map(function (x) { return "<option" + (x === v ? " selected" : "") + ">" + x + "</option>"; }).join("") + "</select>";
+    }
+    return '<div class="wr' + (g ? " guess" : "") + '" title="' + (g ? "A guess: change it, or Set wrist to confirm it" : "Wrist tags (saved in _wrist.txt)") + '">' +
+      (kind === "hand" ? sel("lwg", WR_GRIPS, e.grip, "Adapter") : "") + sel("lwf", WR_FITS, e.fit, "Fitting") +
+      '<label class="bio"><input type="checkbox" data-lwb="' + p.id + '"' + (e.bio ? " checked" : "") + "> Bionic</label></div>";
   }
   var libIO = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { libIO.unobserve(e.target); thumb(e.target.getAttribute("data-t"), e.target); } });
@@ -4091,7 +4161,15 @@ header h1 { font: 700 18px var(--font-head); letter-spacing: .02em; margin: 0 8p
     $("lgroups").addEventListener("click", function (e) { var g = e.target.closest("[data-sel]"); if (g && S.lib) { S.lib.sel = g.getAttribute("data-sel"); libRender(); $("lcards").scrollTop = 0; } });
     $("lq").addEventListener("input", libRender);
     $("lpend").addEventListener("change", libRender);
-    $("lcards").addEventListener("change", function (e) { var sel = e.target.closest("select[data-lre]"); if (sel) libRetype(S.lib.byId[sel.getAttribute("data-lre")], sel.value); });
+    $("lcards").addEventListener("change", function (e) {
+      var sel = e.target.closest("select[data-lre]"); if (sel) { libRetype(S.lib.byId[sel.getAttribute("data-lre")], sel.value); return; }
+      var b = e.target.closest("input[data-lwb]"); if (b) { libWristMany([S.lib.byId[b.getAttribute("data-lwb")]], "", "", b.checked ? "Bionic" : "-"); return; }
+      var w = e.target.closest("select[data-lwg], select[data-lwf]"); if (!w) return;
+      var g = w.hasAttribute("data-lwg"), p = S.lib.byId[w.getAttribute(g ? "data-lwg" : "data-lwf")];
+      libWristMany([p], g ? w.value : "", g ? "" : w.value, "");
+    });
+    $("lwguess").addEventListener("change", libRender);
+    $("lselwr").addEventListener("click", function () { var ps = libPicked(); if (ps.length) { libWristMany(ps, $("lselgrip").value, $("lselfit").value, $("lselbio").value); S.lib.picked = {}; libRender(); } });
     $("lcards").addEventListener("click", function (e) {
       var h = e.target.closest("[data-lhide]"); if (h) { toggleHide(S.lib.byId[h.getAttribute("data-lhide")]); libRender(); return; }
       var c = e.target.closest(".lchk"); if (!c) return;
