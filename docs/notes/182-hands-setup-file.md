@@ -78,3 +78,7 @@ What went wrong:
 - **Hands:** each goes on Arm 2A R's wrist by its Hand R fit. Chain Swords 1-3 use exact fits; the rest use their older fits; all are right hands. The Springles knife has no fit and no wrist face, so it stands 25 mm beside the wrist for him to place.
 
 `hand_setup_upright.py` is kept for its `upright()` helper and its torso-by-fit code; its `--hands` stand-up is superseded.
+
+## Put back to the original (Nov 29, 21:50)
+
+Josh: "can we start this again ... lets just go back to how it was originally as this is becoming harder then it should be". The file was rebuilt with `make_hand_setup.py` from his Wrist adapters file: hands and arms on the flat adapter, as first given. It was checked identical to his 21:10 save apart from his TN chainsword example. The stood-up and on-the-marine versions were set aside, and his 21:10 and 21:23 saves are kept beside it. Next steps are his call.
