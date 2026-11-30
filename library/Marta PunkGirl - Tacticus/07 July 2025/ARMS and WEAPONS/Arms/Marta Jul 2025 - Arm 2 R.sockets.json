@@ -30,28 +30,30 @@
   {
    "type": "Hand R",
    "name": "R_ARM_2_socket_Hand R",
+   "display_type": "ARROWS",
+   "display_size": 3.0,
    "matrix": [
-    0.699966,
-    -0.649323,
-    -0.297368,
-    -0.269098,
-    0.519809,
-    0.177673,
-    0.835602,
-    11.200452,
-    -0.489741,
-    -0.739468,
-    0.461888,
-    22.451704,
+    -0.40591148315534753,
+    -0.648569630892205,
+    0.6438892031806008,
+    -0.2732527019047506,
+    -0.9034158255942036,
+    0.1782781734036608,
+    -0.3899444868734813,
+    11.206523052075493,
+    0.13811475593793948,
+    -0.7399826257173381,
+    -0.6582932448482164,
+    22.44499159938238,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 3.0,
    "props": {
-    "tiow_from": "Marta wrist: TIOW wrist face (round_tol 0.12), roll = torso up+forward (as Springles; TIOW armour roll scatters on Marta arms)"
+    "tiow_from": "wrist adapter seat, Josh's setup file Hands on the wrist adapter - setup (2026-11-29).blend (kits/seat/write_adapter_seats.py, 2026-11-30)",
+    "kb_josh": "Hands on the wrist adapter - setup (2026-11-29).blend",
+    "kb_adapter": "flat wrist adapter frame"
    }
   },
   {
@@ -102,6 +104,33 @@
      }
     ],
     "kb_josh": "04 Stage 4 - Arm types, shell placed by shape (2026-11-28).blend"
+   }
+  },
+  {
+   "type": "Hand L",
+   "name": "R_ARM_2_socket_Hand L",
+   "matrix": [
+    -0.40591148315534753,
+    0.648569630892205,
+    -0.6438892031806008,
+    0.2732527019047506,
+    0.9034158255942036,
+    0.1782781734036608,
+    -0.3899444868734813,
+    11.206523052075493,
+    -0.13811475593793948,
+    -0.7399826257173381,
+    -0.6582932448482164,
+    22.44499159938238,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "wrist adapter seat, Josh's setup file Hands on the wrist adapter - setup (2026-11-29).blend (kits/seat/write_adapter_seats.py, 2026-11-30)",
+    "kb_josh": "Hands on the wrist adapter - setup (2026-11-29).blend",
+    "kb_adapter": "flat wrist adapter frame"
    }
   }
  ],

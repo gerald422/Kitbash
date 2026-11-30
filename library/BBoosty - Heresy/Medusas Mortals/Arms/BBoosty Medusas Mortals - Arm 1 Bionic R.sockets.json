@@ -6,28 +6,30 @@
   {
    "type": "Hand R",
    "name": "RArm1_Bionic_socket_Hand R",
+   "display_type": "ARROWS",
+   "display_size": 3.0,
    "matrix": [
-    0.973614,
-    0.105776,
-    0.202208,
-    -1.805889,
-    -0.040757,
-    0.952442,
-    -0.301982,
-    -4.277293,
-    -0.224534,
-    0.285772,
-    0.931622,
-    2.587464,
+    -0.53893388117159,
+    0.12020162499682929,
+    0.8337279235620241,
+    -1.923609921997068,
+    0.3357849187523929,
+    0.9383830456089451,
+    0.0817661091803122,
+    -4.7926212687799845,
+    -0.7725276871321087,
+    0.3240197464598651,
+    -0.5460882438275847,
+    2.442977768400949,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 3.0,
    "props": {
-    "tiow_from": "BBoosty wrist socket: ball seat, Y into the arm, Z = torso forward (a little up)"
+    "tiow_from": "wrist adapter seat, Josh's setup file Hands on the wrist adapter - setup (2026-11-29).blend (kits/seat/write_adapter_seats.py, 2026-11-30)",
+    "kb_josh": "Hands on the wrist adapter - setup (2026-11-29).blend",
+    "kb_adapter": "flat wrist adapter frame"
    }
   },
   {
@@ -81,6 +83,33 @@
      "type": "BBoosty - Heresy/Praetor with Paragon Blade/Arms/BBoosty Praetor - Arm 2 R",
      "lands": 0.711
     }
+   }
+  },
+  {
+   "type": "Hand L",
+   "name": "RArm1_Bionic_socket_Hand L",
+   "matrix": [
+    -0.53893388117159,
+    -0.12020162499682929,
+    -0.8337279235620241,
+    1.923609921997068,
+    -0.3357849187523929,
+    0.9383830456089451,
+    0.0817661091803122,
+    -4.7926212687799845,
+    0.7725276871321087,
+    0.3240197464598651,
+    -0.5460882438275847,
+    2.442977768400949,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "wrist adapter seat, Josh's setup file Hands on the wrist adapter - setup (2026-11-29).blend (kits/seat/write_adapter_seats.py, 2026-11-30)",
+    "kb_josh": "Hands on the wrist adapter - setup (2026-11-29).blend",
+    "kb_adapter": "flat wrist adapter frame"
    }
   }
  ],

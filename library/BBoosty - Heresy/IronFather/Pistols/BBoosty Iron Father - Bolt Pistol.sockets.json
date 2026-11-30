@@ -4,18 +4,18 @@
  "category": "Pistols",
  "fits": {
   "Hand R": [
-   -0.031988,
-   -0.866052,
-   -0.49893,
-   2.014418,
-   -0.115612,
-   -0.492628,
-   0.862526,
-   -6.210784,
-   -0.992779,
-   0.085272,
-   -0.084368,
-   -4.319333,
+   0.27821537168022675,
+   -0.7577412463865413,
+   -0.5902748601172922,
+   2.6189750268134078,
+   0.2939772166669943,
+   0.6522215516150087,
+   -0.6987019415979172,
+   1.2578394166133853,
+   0.9144251013149575,
+   0.0208622553124288,
+   0.40421665263836676,
+   3.1140265180445206,
    0.0,
    0.0,
    0.0,
@@ -42,7 +42,8 @@
  },
  "notes": {
   "Hand": "the hand in it matches BBoosty Bionic_Hand_Fist (q90 0.31 mm): its wrist ball in the wrist socket, the weapon's far end to the torso's up+forward",
-  "Scale": "x1.1 on 2026-11-25 (heresy scale, Josh): mesh scaled on import; every socket's, fit's, offHand's and pivot's move scaled with it, so each joint keeps its place on the mesh"
+  "Scale": "x1.1 on 2026-11-25 (heresy scale, Josh): mesh scaled on import; every socket's, fit's, offHand's and pivot's move scaled with it, so each joint keeps its place on the mesh",
+  "Hand R": "wrist adapter seat, Josh's setup file Hands on the wrist adapter - setup (2026-11-29).blend (kits/seat/write_adapter_seats.py, 2026-11-30)"
  },
  "sockets": [],
  "original": {
@@ -50,5 +51,8 @@
   "folder": "Pistols",
   "path": "BBoosty - Heresy\\IronFather\\Pistols\\BoltPistol.stl"
  },
- "scale": 1.1
+ "scale": 1.1,
+ "exact": [
+  "Hand R"
+ ]
 }

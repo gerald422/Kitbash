@@ -30,28 +30,30 @@
   {
    "type": "Hand R",
    "name": "R_ARM_6_bionic_socket_Hand R",
+   "display_type": "ARROWS",
+   "display_size": 3.0,
    "matrix": [
-    0.83439,
-    0.48795,
-    -0.256316,
-    -7.765571,
-    -0.371861,
-    0.841617,
-    0.391663,
-    -1.728514,
-    0.406832,
-    -0.231486,
-    0.883687,
-    3.27498,
+    0.7017263156086642,
+    0.48748413589925027,
+    -0.51955691011441,
+    -7.768098486096661,
+    -0.22052856811302532,
+    0.842065515733399,
+    0.49223261893824316,
+    -1.7244523218198033,
+    0.6774565317127471,
+    -0.23083541757600912,
+    0.6984036733224855,
+    3.281115688820997,
     0.0,
     0.0,
     0.0,
     1.0
    ],
-   "display_type": "ARROWS",
-   "display_size": 3.0,
    "props": {
-    "tiow_from": "Marta wrist: TIOW wrist face (round_tol 0.12), roll = torso up+forward (as Springles; TIOW armour roll scatters on Marta arms)"
+    "tiow_from": "wrist adapter seat, Josh's setup file Hands on the wrist adapter - setup (2026-11-29).blend (kits/seat/write_adapter_seats.py, 2026-11-30)",
+    "kb_josh": "Hands on the wrist adapter - setup (2026-11-29).blend",
+    "kb_adapter": "flat wrist adapter frame"
    }
   },
   {
@@ -105,6 +107,33 @@
      "type": "Marta PunkGirl - Tacticus/Apothecary/Arms/Marta Apothecary - Apoth Arm With Gun Aim On Angle R",
      "lands": 0.693
     }
+   }
+  },
+  {
+   "type": "Hand L",
+   "name": "R_ARM_6_bionic_socket_Hand L",
+   "matrix": [
+    0.7017263156086642,
+    -0.48748413589925027,
+    0.51955691011441,
+    7.768098486096661,
+    0.22052856811302532,
+    0.842065515733399,
+    0.49223261893824316,
+    -1.7244523218198033,
+    -0.6774565317127471,
+    -0.23083541757600912,
+    0.6984036733224855,
+    3.281115688820997,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "props": {
+    "tiow_from": "wrist adapter seat, Josh's setup file Hands on the wrist adapter - setup (2026-11-29).blend (kits/seat/write_adapter_seats.py, 2026-11-30)",
+    "kb_josh": "Hands on the wrist adapter - setup (2026-11-29).blend",
+    "kb_adapter": "flat wrist adapter frame"
    }
   }
  ],
