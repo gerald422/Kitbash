@@ -114,3 +114,10 @@ from the batch's 89%. fit_light only started 3 turns 120 deg apart and a round w
   memory as the tie-break when the shape can't choose). 350 arms now take their turn from it (25 with a near-straight
   forearm, bend under 0.2, where it says little); results `kits/seat/batches/wrist_arms-2026-11-30-pose.json`. Arm d
   files 01d-14d built from them.
+- Josh: "There seems to be some power fists and power claws included in the arms that need to be moved/retagged";
+  asked, he chose "weapon, not an arm" for them and the same for the arms with no wrist socket (the hand built onto
+  the gun or handle). 123 added to `kits/seat/not_arms.txt` for the weapons stage: 38 power fists / lightning claws
+  (Mar Fil Assault and Veteran, Turtle Ninja Mk10, Mk7-8, Mk4) and 85 gun / handle arms (Mar Fil Intercessor bolters,
+  plasma, pyreblasters, Desolator, Outrider handles, Veteran guns, Bladeguard handled swords, Springles slung arms,
+  Turtle Ninja Mk4 / Mk6 bolter arms). They stay in the d files (not rebuilt) but `write_wrist_batches.py` skips
+  anything on that list.

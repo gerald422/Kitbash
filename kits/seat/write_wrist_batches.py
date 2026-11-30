@@ -28,12 +28,14 @@ def main(A):
     def get(rel):
         if rel not in olds: olds[rel] = SC.load(B.lp(os.path.join(LIB, rel + SC.SUFFIX))); new[rel] = {}
         return olds[rel][0], new[rel]
+    na = {l.split(" | ")[0].strip() for l in open(os.path.join(HERE, "not_arms.txt"), encoding="utf-8") if " | " in l and not l.startswith("#")}
     for f in files:
         bpy.ops.wm.open_mainfile(filepath=f, load_ui=False); bpy.context.view_layer.update()
         tag = "wrist adapter seat, carried by shape and checked by Josh in %s (kits/seat/write_wrist_batches.py, %s)" % (os.path.basename(f), time.strftime("%Y-%m-%d"))
         for o in bpy.data.objects:
             if "kb_part" not in o or o.type != 'MESH': continue
             rel, side, kind = o["kb_part"], o["kb_side"], o["kb_kind"]
+            if rel in na: W_.append("%-50s on not_arms.txt (a weapon, not an arm): NOT written" % os.path.basename(rel)[:50]); continue
             off = np.eye(4); off[:3, 3] = list(o.get("kb_cell", (0, 0, 0))); mw = np.array(o.matrix_world)
             if abs(np.linalg.det(mw[:3, :3]) - 1) > 1e-3: W_.append("%-50s scaled or mirrored in the file: NOT written" % o.name); continue
             mv = G.off(mw, G.M4(o["kb_seated"]))
