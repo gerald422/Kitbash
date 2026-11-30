@@ -33,6 +33,12 @@ of the arms whose wrists are the same sculpt: Arm 2 Sh R scored 55% where 150° 
 25 → 42 of 50 arms fit 75% or more, and same-sculpt wrists fit 94-100%. Code: `kits/seat/wrist_carry.py`
 (`turn_sweep`, `place`). What still scores low after the sweep really is a different sculpt: Josh places one of that
 family and it carries to the rest.
+4. **A plain round joint (the shape can't choose): the arm-pose rule.** When another turn more than 60° away fits
+   within 3 points of the best, the shape can't set the turn (Marta, Springles and Turtle Ninja wrists: plain round
+   holes). Of the turns that fit as well, keep the one at the example's angle to the elbow bend: the line from the
+   joint to the shoulder, seen down the joint axis (`wrist_carry.elbow_angle`, `--pose`). Josh checked 30 by eye on
+   Nov 30: "They do look right". It says little on a near-straight forearm (bend under about 0.2), so label those.
+   Never use it where the shape does choose.
 
 ## What works
 

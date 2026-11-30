@@ -110,3 +110,7 @@ from the batch's 89%. fit_light only started 3 turns 120 deg apart and a round w
   from Arm 6 Bionic 174 deg (a poor fit, 26%). Only 2 examples per maker, so weak either way. 30 tied arms (10 Marta,
   10 Springles, 10 Turtle Ninja) run with it: `Wrist arms 01 pose test` for Josh to judge by eye
   (`kits/seat/batches/wrist_arms-2026-11-30-pose-test.json`).
+- Josh, on the pose test: "They do look right". So the rule is used on every round wrist (logged in the skill and
+  memory as the tie-break when the shape can't choose). 350 arms now take their turn from it (25 with a near-straight
+  forearm, bend under 0.2, where it says little); results `kits/seat/batches/wrist_arms-2026-11-30-pose.json`. Arm d
+  files 01d-14d built from them.
