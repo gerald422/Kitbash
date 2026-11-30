@@ -1,0 +1,226 @@
+"""Hand R by the wrist adapter, carried by shape (Nov 30 night, Josh: "start the batches ... do all of the batches and
+then show renders as you go but dont wait for confirmation before continuing. Im assuming you can also set up the
+mirrors at the same time?"). Notes 185.
+
+    BL kits/seat/wrist_carry.py -- OUT_DIR --val
+    BL kits/seat/wrist_carry.py -- OUT_DIR --run arms|hands [--part K/N]
+  BL = blender --background --factory-startup --python
+
+The examples are Josh's 19 written seats (notes 184): 7 arms whose Hand R socket is the flat adapter in the wrist, and
+12 hands whose Hand R fit is the hand on the adapter. The adapter frame A: the socket is A turned by C (write_adapter_
+seats.py), so in a part's own coordinates the adapter is S . C^-1 (arm) or (C . F)^-1 (hand).
+Shape only (CLAUDE.md, skill kitbash-seat-by-shape): each example gives two cuts of its own surface, resampled evenly
+by area (never its vertices), taken in the adapter frame:
+- arm: TURN cut = the wrist end and the cuff (4 mm down into the arm, 5 mm out); SHAPE cut = the end face and the
+  top of the cuff (1.5 mm, 3.2 mm out);
+- hand: TURN cut = the wrist stub and the bottom of the fist (4 mm up, 5 mm out); SHAPE cut = the stub (1.5 mm, 3 mm).
+A part: the turn cut fitted one way (cut to part) from 48 turns at the part's wrist (its old Hand socket / fit says
+where the wrist is; a hand with neither: its round wrist flat), then the shape cut settled from there; judged by the
+share of the shape cut within 0.10 mm. Examples of the part's own wrist fitting first (`_wrist.txt`), every example
+if none lands 75%. The seat is the example's carried through that fit.
+Left-only parts (left sculpts: Shoulder L / Hand L only) are placed as their mirror image (x -> -x), as stage 3 showed
+left arms; the write mirrors the seat back (Hand L).
+--val: each example predicted from the others, against Josh's seat.
+--run: every arm with a hand (not noHand, not_arms.txt) or every hand part (Melee, Pistols, Hands; shields wait for
+an example), into OUT_DIR/wrist_<kind>[_partK].json."""
+import os, sys, json, glob
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+for p in (REPO, HERE, os.path.join(REPO, "kits", "connectors")): sys.path.insert(0, p)
+import bpy
+import geom as G, batch as B
+from shell_to_group import tri_bvh, dense
+from cut_shape_place import fit
+
+LIB = "D:/Kitbash Library"; TOL, LAND = 0.10, 0.75
+C = np.array([[-1.0, 0, 0, 0], [0, 0, -1, 0], [0, -1, 0, 0], [0, 0, 0, 1]])    # the adapter frame -> Hand R axes
+MX = np.diag([-1.0, 1, 1, 1])
+HAND_CATS = ("Melee", "Pistols", "Hands")
+CUTS = {"arm": dict(turn=(-4.0, 0.1, 5.0), shape=(-1.5, 0.1, 3.2)), "hand": dict(turn=(-0.1, 4.0, 5.0), shape=(-0.1, 1.5, 3.0))}
+
+
+def all_sidecars():
+    for p in sorted(glob.glob(os.path.join(LIB, "*", "**", "*.sockets.json"), recursive=True)):
+        rel = os.path.relpath(p, LIB).replace("\\", "/")[:-13]
+        if not rel.startswith("_"): yield rel, json.load(open(p, encoding="utf-8-sig"))
+
+
+def wrist_tags():
+    out = {}
+    for l in open(os.path.join(LIB, "_wrist.txt"), encoding="utf-8"):
+        if l.startswith("#") or " | " not in l: continue
+        f = [x.strip() for x in l.split(" | ")]; out[f[0].replace("\\", "/")[:-4]] = dict(adapter=f[1], fitting=f[2], bionic=f[3], by=f[4])
+    return out
+
+
+def sock(d, t): return next((G.M4(s["matrix"]) for s in d.get("sockets") or [] if s["type"] == t), None)
+
+
+def mirror_tris(T): return T[:, ::-1] * np.array([-1.0, 1, 1])
+
+
+def own_to_adapter(kind, d):
+    """own -> adapter frame of an example (written by write_adapter_seats.py)"""
+    if kind == "arm": return np.linalg.inv(sock(d, "Hand R") @ np.linalg.inv(C))
+    return C @ G.M4(d["fits"]["Hand R"])
+
+
+def examples(rng):
+    tags = wrist_tags(); ex = []
+    for rel, d in all_sidecars():
+        kind = "arm" if d.get("category") == "Arms" else "hand"
+        if kind == "arm":
+            s = next((s for s in d.get("sockets") or [] if s["type"] == "Hand R"), None)
+            if not s or not (s.get("props") or {}).get("kb_adapter"): continue
+        else:
+            if "wrist adapter seat" not in str((d.get("notes") or {}).get("Hand R", "")): continue
+        T = B.stl_tris(LIB, rel, B.sidecar(LIB, rel)); Mo = own_to_adapter(kind, d)
+        Ta = T @ Mo[:3, :3].T + Mo[:3, 3]; cen = Ta.mean(1); r = np.linalg.norm(cen[:, :2], axis=1)
+        e = dict(rel=rel, kind=kind, Mo=Mo, fitting=(tags.get(rel) or {}).get("fitting", "?"), T=T)
+        for cut, (z0, z1, rr) in CUTS[kind].items():
+            sel = (cen[:, 2] >= z0) & (cen[:, 2] <= z1) & (r <= rr)
+            P = dense(Ta[sel], 3000 if cut == "turn" else 2000, rng)              # in the adapter frame
+            Mi = np.linalg.inv(Mo); e[cut] = P @ Mi[:3, :3].T + Mi[:3, 3]            # back in its own coordinates
+        e["wrist"] = np.linalg.inv(Mo)[:3, 3]                                     # the adapter centre in its own coords
+        ex.append(e); print("example %-5s %-60s cuts %d / %d tris" % (kind, rel[-60:], len(e["turn"]), len(e["shape"])), flush=True)
+    return ex
+
+
+STARTS = None
+
+
+def fit_light(P, bvh, M0):
+    """cut_shape_place.fit made lighter (Nov 30: 3.5 min a hand): 48 turns at the wrist, the best 3 refined on 1500
+    points (25 steps); -> (share within TOL, M, best share of a solution turned over 20 deg from it)"""
+    global STARTS
+    if STARTS is None: STARTS = [G.rot_to(np.array([0, 0, 1.0]), d) @ G.rot((0, 0, 1), a) for d in G.fib(16) for a in (0, 120, 240)]
+    c = P.mean(0); c1 = M0[:3, :3] @ c + M0[:3, 3]; Pc = P[::max(1, len(P) // 150)]; Pm = P[::2]
+    co = []
+    for R0 in STARTS:
+        R = R0 @ M0[:3, :3]; co.append(G.icp(bvh, Pc, R, c1 - R @ c, iters=10, keep=0.9, lim=8.0))
+    sols = []
+    for R, t, _r in sorted(co, key=lambda f: f[2])[:3]:
+        R, t, rms = G.icp(bvh, Pm, R, t, iters=25, keep=0.9, lim=2.0)
+        d = np.array([G.near_d(bvh, q, 1.0, 1.0) for q in Pm[::2] @ R.T + t])
+        M = np.eye(4); M[:3, :3], M[:3, 3] = R, t; sols.append((float((d < TOL).mean()), M))
+    sols.sort(key=lambda x: -x[0]); best_ = sols[0]
+    other = max([x[0] for x in sols[1:] if G.ang(x[1], best_[1]) > 20] or [0.0])
+    return best_[0], best_[1], other
+
+
+def place(e, bvh, wrist_t):
+    """the example's cuts onto a part (its bvh): -> (shape share, turn share, other turn's share, M: example own -> part own)"""
+    M0 = np.eye(4); M0[:3, 3] = wrist_t - e["wrist"]
+    st, Mm, oth = fit_light(e["turn"], bvh, M0)
+    R, t, _ = G.icp(bvh, e["shape"][::2], Mm[:3, :3], Mm[:3, 3], iters=25, keep=0.9, lim=1.5)
+    M = np.eye(4); M[:3, :3], M[:3, 3] = R, t
+    share = float(np.mean([G.near_d(bvh, q, 1.0, 1.0) < TOL for q in e["shape"][::2] @ R.T + t]))
+    return share, st, oth, M
+
+
+def seat_of(e, M):
+    """the carried seat in the part's own coordinates: arm -> its Hand R socket; hand -> its Hand R fit"""
+    if e["kind"] == "arm": return M @ np.linalg.inv(e["Mo"]) @ C          # socket = own <- adapter, turned by C
+    return np.linalg.inv(C) @ e["Mo"] @ np.linalg.inv(M)                  # fit = C^-1 . (own -> adapter)
+
+
+def maker(rel): return rel.split("/")[0].split(" - ")[0].split(" ")[0]
+
+
+def best(pool, fitting, bvh, wrist_t, skip=None, rel=None):
+    """hands: examples of the same wrist fitting first; arms (Nov 30 --val: a round wrist only says the turn within a
+    maker's own sculpts, Mar Fil from Marta came out 125 deg off): the same maker's examples first, then the fitting's"""
+    fit_ = [e for e in pool if e is not skip and e["fitting"] == fitting]
+    mk = [e for e in pool if e is not skip and rel and maker(e["rel"]) == maker(rel)]
+    # arms: the maker's own examples only (another maker's came out 85-173 deg off); none: the fitting's, then all
+    if pool and pool[0]["kind"] == "arm": tiers = [mk] if mk else [fit_, [e for e in pool if e is not skip]]
+    else: tiers = [[e for e in fit_ if e in mk], fit_, [e for e in pool if e is not skip]]   # hands: maker+fitting, fitting, all
+    got, tried, first = [], set(), None
+    for tier in tiers:                                  # stop at the first tier where one lands
+        for e in tier:
+            if e["rel"] in tried: continue
+            tried.add(e["rel"]); got.append((place(e, bvh, wrist_t), e))
+        if got and first is None: first = max(got, key=lambda g: g[0][0])
+        if got and max(g[0][0] for g in got) >= LAND: break
+    if not got: return None
+    got.sort(key=lambda g: -g[0][0])
+    if first is not None and got[0][0][0] < first[0][0] + 0.10: got.remove(first); got.insert(0, first)   # nearer kin wins unless clearly worse
+    (share, st, oth, M), e = got[0]
+    second = got[1][0][0] if len(got) > 1 else 0.0
+    return dict(type=e["rel"], share=share, turn=st, turn_other=oth, second=second, seat=seat_of(e, M))
+
+
+def targets(kind):
+    na = {l.split(" | ")[0].strip() for l in open(os.path.join(HERE, "not_arms.txt"), encoding="utf-8") if l.strip() and not l.startswith("#")}
+    out = []
+    for rel, d in all_sidecars():
+        cat = d.get("category"); ex = d.get("exact") or []; fits = d.get("fits") or {}
+        if kind == "arms" and cat == "Arms" and not d.get("noHand") and rel not in na:
+            if "Shoulder R" in ex: out.append((rel, "R"))
+            elif "Shoulder L" in ex: out.append((rel, "L"))
+        elif kind == "hands" and cat in HAND_CATS:
+            out.append((rel, "L" if ("Hand L" in fits and "Hand R" not in fits) else "R"))
+    return out
+
+
+def wrist_point(kind, d, T, side):
+    """where the part's wrist is, in its own coordinates (mirrored for a left part): its old Hand socket / fit"""
+    t = "Hand " + side
+    if kind == "arms":
+        S = sock(d, t)
+        if S is None:                                   # no wrist socket: the round flat furthest from the shoulder
+            import make_hand_setup as H                 # (make_hand_setup.arm_wrist), on the part as fitted (mirror for L)
+            F = (d.get("fits") or {}).get("Shoulder " + side)
+            if F is None: return None, "no wrist socket, no shoulder fit"
+            sh = np.linalg.inv(G.M4(F))[:3, 3]; sh = sh * np.array([-1.0, 1, 1]) if side == "L" else sh
+            c, _n, found = H.arm_wrist(T if side == "R" else mirror_tris(T), sh)
+            return c, "wrist found by shape" if found else "wrist guessed (far end)"
+        p = S[:3, 3]
+    else:
+        F = (d.get("fits") or {}).get(t)
+        if F is None:                                    # no old fit: its round wrist flat (already the mirror for L)
+            import wrist_flat_test as W
+            Tp = T if side == "R" else mirror_tris(T); w = W.wrist(Tp)
+            if w is None: return None, "no fit, no wrist flat"
+            return np.linalg.inv(np.asarray(W.frame(Tp, w), float))[:3, 3], "wrist flat"   # frame: own -> wrist frame
+        p = np.linalg.inv(G.M4(F))[:3, 3]
+    return (p * np.array([-1.0, 1, 1]) if side == "L" else p), "old " + t
+
+
+def main(A):
+    outdir = A[0]; os.makedirs(outdir, exist_ok=True); rng = np.random.default_rng(11)
+    pool = examples(rng); tags = wrist_tags()
+    if "--val" in A:
+        for e in pool:
+            bvh = tri_bvh(e["T"]); r = best([x for x in pool if x["kind"] == e["kind"]], e["fitting"], bvh, e["wrist"], skip=e, rel=e["rel"])
+            truth = seat_of(e, np.eye(4)); o = G.off(r["seat"], truth)
+            print("VAL %-4s %-48s from %-44s shape %3.0f%% turn %3.0f%% (other %3.0f%%)  off %5.2f mm %5.1f deg"
+                  % (e["kind"], os.path.basename(e["rel"])[:48], os.path.basename(r["type"])[:44], 100 * r["share"], 100 * r["turn"], 100 * r["turn_other"], *o), flush=True)
+    if "--run" in A:
+        kind = A[A.index("--run") + 1]; part = [int(x) for x in B.opt(A, "--part", "0/1").split("/")]
+        ek = "arm" if kind == "arms" else "hand"; ex_rels = {e["rel"] for e in pool}
+        todo = [t for t in targets(kind) if t[0] not in ex_rels]
+        if B.opt(A, "--rels"): keep = set(json.load(open(B.opt(A, "--rels"), encoding="utf-8"))); todo = [t for t in todo if t[0] in keep]
+        todo = todo[part[0]::part[1]]; res = []
+        f = os.path.join(outdir, "wrist_%s%s%s.json" % (kind, B.opt(A, "--tag", ""), "" if part[1] == 1 else "_part%d" % part[0]))
+        for n, (rel, side) in enumerate(todo):
+            try:
+                d = B.sidecar(LIB, rel); T = B.stl_tris(LIB, rel, d); Tp = T if side == "R" else mirror_tris(T)
+                w, how = wrist_point(kind, d, T, side)
+                if w is None: res.append(dict(rel=rel, side=side, skip=how)); continue
+                r = best([e for e in pool if e["kind"] == ek], (tags.get(rel) or {}).get("fitting", "?"), tri_bvh(Tp), w, rel=rel)
+                res.append(dict(rel=rel, side=side, start=how, type=r["type"], share=round(r["share"], 3), turn=round(r["turn"], 3),
+                                turn_other=round(r["turn_other"], 3), second=round(r["second"], 3), seat=G.flat16(r["seat"])))
+            except Exception as ex:
+                res.append(dict(rel=rel, side=side, skip="error: %s" % ex))
+            if n % 5 == 0: print("  %d of %d" % (n, len(todo)), flush=True); json.dump(res, open(f, "w", encoding="utf-8"), indent=1)
+        json.dump(res, open(f, "w", encoding="utf-8"), indent=1); print("DONE %s %d" % (f, len(res)), flush=True)
+
+
+if __name__ == "__main__":
+    A = sys.argv[sys.argv.index("--") + 1:]
+    sys.stdout.reconfigure(encoding="utf-8")
+    try: main(A)
+    except SystemExit as e: print("STOPPED:", e, flush=True)
+    except BaseException: import traceback; traceback.print_exc(); sys.stdout.flush(); os._exit(1)
+    finally: sys.stdout.flush(); os._exit(0)

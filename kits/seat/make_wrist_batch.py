@@ -1,0 +1,122 @@
+"""Batch files of the wrist carry for Josh to check and move (Nov 30 night; notes 185).
+
+    BL kits/seat/make_wrist_batch.py -- RESULTS.json OUT_DIR --kind arms|hands [--size 50] [--start 1]
+  BL = blender --background --factory-startup --python
+
+RESULTS.json: wrist_carry.py's results (parts joined). Parts are sorted by maker and kit and cut into files of --size.
+Each part sits in its own cell of a grid (10 across), each cell with its own flat wrist adapter (blue, locked):
+- hands: on the adapter by the carried Hand R fit, on a locked Arm 2B R (grey) by its written socket;
+- arms: the adapter in the wrist by the carried Hand R socket.
+Left-only parts are shown as their mirror image (a right part), named "(L, shown mirrored)"; the write mirrors back.
+Every part keeps kb_part, kb_side, kb_cell (the cell's offset), kb_seated (where it was put, so his moves read back),
+kb_share / kb_type (the match). A collection per part: "NN name  73%" and "CHECK" when under 75% or when another turn
+fits nearly as well. Renders one sheet per file (two views per part: front-right and side) beside it as PNG.
+Never overwrites a file (a rebuilt batch is a new name)."""
+import os, sys, json
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+for p in (REPO, HERE, os.path.join(REPO, "kits", "connectors")): sys.path.insert(0, p)
+import bpy
+from mathutils import Vector, Matrix
+import geom as G, batch as B, render as R
+from wrist_carry import C, LIB, sock, mirror_tris
+
+SETUP = os.path.expanduser("~/Desktop/mar fil connectors/Hands on the wrist adapter - setup (2026-11-29).blend")
+ARM2B = "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R"
+CS1 = "Mar Fil - Tacticus/AssaultMarines-V2/Melee/MarFil Assault - Chain Sword 1 R"
+YEL, GREY, BLUE, PURPLE = (0.95, 0.82, 0.15, 1), (0.62, 0.62, 0.64, 1), (0.35, 0.6, 1, 1), (0.55, 0.3, 0.8, 1)   # Josh: red-green colourblind
+COLS = 10
+
+
+def label(r):
+    s = r.get("share", 0.0); amb = r.get("turn_other", 0) > r.get("turn", 1) - 0.08
+    guess = "guessed" in r.get("start", "") or "by shape" in r.get("start", "")    # no wrist socket: found by shape
+    return "%3.0f%%%s%s" % (100 * s, "  CHECK" if (s < 0.75 or amb or guess) else "", "  (no wrist socket)" if guess else "")
+
+
+def build(rows, out, kind, title):
+    bpy.ops.wm.read_factory_settings(use_empty=True); scn = bpy.context.scene
+    with bpy.data.libraries.load(SETUP, link=False) as (fr, to): to.objects = ["Wrist adapter - flat"]
+    ad_src = to.objects[0]; Mad = np.array(ad_src.matrix_world); ad_me = ad_src.data
+    top = bpy.data.collections.new(title); scn.collection.children.link(top)
+    fixed = bpy.data.collections.new("Locked: adapters%s" % (" and Arm 2B R" if kind == "hands" else "")); scn.collection.children.link(fixed)
+    if kind == "hands":
+        d2 = B.sidecar(LIB, ARM2B); arm_me = B.make_mesh("Arm 2B R", B.stl_tris(LIB, ARM2B, d2), np.eye(4)).data
+        W2b = C @ np.linalg.inv(sock(d2, "Hand R"))
+    else:
+        dc = B.sidecar(LIB, CS1); cs_me = B.make_mesh("Chain Sword 1 R", B.stl_tris(LIB, CS1, dc), np.eye(4)).data
+        Fcs = G.M4(dc["fits"]["Hand R"])
+    dx, dy = (60.0, -80.0) if kind == "hands" else (55.0, -60.0)
+    cells = []
+    for i, r in enumerate(rows):
+        off = np.eye(4); off[:3, 3] = [(i % COLS) * dx, (i // COLS) * dy, 0]
+        sc = B.sidecar(LIB, r["rel"]); T = B.stl_tris(LIB, r["rel"], sc)
+        if r["side"] == "L": T = mirror_tris(T)
+        S = G.M4(r["seat"]); M = off @ C @ (S if kind == "hands" else np.linalg.inv(S))
+        nm = os.path.basename(r["rel"]) + (" (L, shown mirrored)" if r["side"] == "L" else "")
+        c = bpy.data.collections.new("%02d %s  %s" % (i + 1, nm[:44], label(r))); top.children.link(c)
+        o = B.make_mesh(nm, T, np.eye(4))
+        for cc in o.users_collection: cc.objects.unlink(o)
+        c.objects.link(o); o.matrix_world = Matrix(M.tolist()); o.color = YEL
+        o["kb_part"] = r["rel"]; o["kb_side"] = r["side"]; o["kb_cell"] = list(off[:3, 3]); o["kb_seated"] = G.flat16(M)
+        o["kb_share"] = r.get("share", 0.0); o["kb_type"] = r.get("type", ""); o["kb_kind"] = kind
+        a = bpy.data.objects.new("adapter %02d" % (i + 1), ad_me); fixed.objects.link(a); a.matrix_world = Matrix((off @ Mad).tolist())
+        a.color = BLUE; a.hide_select = True; show = [o, a]
+        if kind == "hands":
+            h = bpy.data.objects.new("Arm 2B R %02d" % (i + 1), arm_me); fixed.objects.link(h); h.matrix_world = Matrix((off @ W2b).tolist())
+            h.color = GREY; h.hide_select = True; show.append(h)
+        else:                                 # a reference hand on the adapter (purple), so the arm's turn shows
+            h = bpy.data.objects.new("Chain Sword 1 R %02d" % (i + 1), cs_me); fixed.objects.link(h); h.matrix_world = Matrix((off @ C @ Fcs).tolist())
+            h.color = PURPLE; h.hide_select = True; show.append(h)
+        cells.append((show, off))
+    for s in bpy.data.screens:
+        for ar in s.areas:
+            for sp in ar.spaces:
+                if sp.type == 'VIEW_3D': sp.shading.color_type = 'OBJECT'
+    bpy.ops.wm.save_as_mainfile(filepath=out); print("SAVED", out, flush=True)
+    # the sheet: per part, front-right and side, close on the wrist
+    cam = R.setup(300); sc_ = bpy.context.scene; tiles = []
+    for o in sc_.objects:
+        if o.type == 'MESH': o.hide_render = True
+    for show, off in cells:
+        for o in show: o.hide_render = False
+        bpy.context.view_layer.update()
+        part = show[0]; V = np.array([part.matrix_world @ v.co for v in part.data.vertices])
+        V = np.vstack([V, off[:3, 3] + (0, 0, -14.0 if kind == "hands" else 14.0)])    # some of the host beyond the wrist
+        cen = Vector(((V.max(0) + V.min(0)) / 2).tolist()); w = min(max(float(np.ptp(V, 0).max()) * 1.1, 26), 75)
+        for d in ((1, -1, 0.35), (1, 0.1, 0.1)):
+            d = Vector(d); d.normalize(); cam.data.ortho_scale = w; cam.location = cen + d * 400
+            cam.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler()
+            f = out[:-6] + "_t%03d.png" % len(tiles); sc_.render.filepath = f; bpy.ops.render.render(write_still=True); tiles.append(f)
+        for o in show: o.hide_render = True
+    px = [np.array(bpy.data.images.load(f).pixels[:]).reshape(300, 300, 4) for f in tiles]
+    while len(px) % COLS: px.append(np.full((300, 300, 4), 0.8))
+    img = np.concatenate([np.concatenate(px[i:i + COLS], 1) for i in range(0, len(px), COLS)][::-1], 0)
+    im = bpy.data.images.new("sheet", img.shape[1], img.shape[0]); im.pixels = img.ravel()
+    im.filepath_raw = out[:-6] + ".png"; im.file_format = "PNG"; im.save()
+    for f in tiles: os.remove(f)
+    print("SHEET", out[:-6] + ".png", flush=True)
+
+
+def main(A):
+    res, outdir, kind = A[0], A[1], B.opt(A, "--kind"); size = int(B.opt(A, "--size", "50")); start = int(B.opt(A, "--start", "1"))
+    only = B.opt(A, "--only")                         # build just this batch number (parallel builds)
+    rows = [r for r in json.load(open(res, encoding="utf-8")) if "seat" in r]
+    rows.sort(key=lambda r: (r["rel"].split("/")[0], os.path.dirname(r["rel"]), r["side"], os.path.basename(r["rel"])))
+    os.makedirs(outdir, exist_ok=True)
+    for k in range(0, len(rows), size):
+        n = start + k // size
+        if only and int(only) != n: continue
+        chunk = rows[k:k + size]; makers = sorted({r["rel"].split("/")[0].split(" - ")[0] for r in chunk})
+        title = "%s %02d - %s (%d)" % ("Hands" if kind == "hands" else "Arms", n, ", ".join(makers), len(chunk))
+        out = os.path.join(outdir, "Wrist %s %02d - %s (2026-11-30).blend" % (kind, n, " ".join(makers)[:40]))
+        if os.path.exists(out): print("EXISTS, not rebuilt:", out); continue
+        build(chunk, out, kind, title)
+
+
+if __name__ == "__main__":
+    A = sys.argv[sys.argv.index("--") + 1:]
+    sys.stdout.reconfigure(encoding="utf-8")
+    try: main(A)
+    except BaseException: import traceback; traceback.print_exc(); sys.stdout.flush(); os._exit(1)
+    finally: sys.stdout.flush(); os._exit(0)

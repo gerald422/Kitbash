@@ -1,0 +1,69 @@
+# 185 Hand R by the wrist adapter: carried by shape into batch files (Nov 30, overnight)
+
+**Josh** (going to bed): "start the batches ... please do all of the batches and then show renders as you go but dont
+wait for confirmation before continuing. Im assuming you can also set up the mirrors at the same time?"; "please turn
+off the pc once you have gotten through everything ... you can use the resources on the pc as needed".
+
+Under the plan (docs/PLAN.md) only his fixed placements are written, so the night makes **batch files for him to
+check and move**, not library writes. `write_wrist_batches.py` writes them once he has been through them.
+
+## Scripts (`kits/seat/`)
+- `wrist_carry.py`: the carry. The examples are his 19 written seats (notes 184). Each example gives two cuts of its
+  own surface in the adapter frame, resampled evenly by area: arms, the wrist end and cuff (turn cut 4 mm deep, 5 mm
+  out; shape cut 1.5 mm, 3.2 mm); hands, the wrist stub and the bottom of the fist (turn 4 mm up, 5 mm out; shape
+  1.5 mm, 3 mm). A part: the turn cut from 48 turns at its wrist (the old Hand socket / fit says where the wrist is;
+  no fit: its round wrist flat), then the shape cut settled; scored by the share of the shape cut within 0.10 mm.
+  Left-only parts are fitted as their mirror image.
+- `make_wrist_batch.py`: the batch files and a render sheet each. One cell per part (10 across), each with its own
+  flat adapter (blue, locked). Hands sit on a locked Arm 2B R (grey); arms carry a locked Chain Sword 1 R (purple) on
+  the adapter so the arm's turn shows. Parts yellow (Josh is red-green colourblind). Collections "NN name  73%",
+  with CHECK when under 75% or when another turn fits nearly as well.
+- `write_wrist_batches.py`: reads every part where it now sits in its cell and writes Hand R (and Hand L: the
+  mirror, in the mirror variant or at top level for arms; a left-only part's own Hand L). `--check` first.
+  Round trip checked on his 19 seats: 0.000 mm.
+
+## What the check on his examples showed (each predicted from the others)
+- **Hands carry well by shape** where the fist is the same sculpt: Chain Sword 1 R from the Bolt Pistol R 2.8 deg,
+  the Bolt Pistol from Chain Sword 1 0.9 deg, Marta Pistol 1 from Chain Sword 1 7.9 deg, the Springles knife and axe
+  from each other 2.6-4.7 deg. Different sculpts don't: Chain Sword 2 / 3 R from each other 30-36 deg (their wrist
+  angle differs, so each needs its own example), the BBoosty pistol 94 deg, Marta Jan 2026 Chain Sword 1 14-173 deg.
+- **Arms don't, across makers.** The wrist is round, so the shape says the turn only within a maker's own sculpts:
+  BBoosty Arm 1 R and Arm 1 Bionic R from each other 7-16 deg; Mar Fil from Marta 85-131 deg, Springles from Marta
+  173 deg. Neither "the arm's body points the same way" (the setup file's rule) nor "the same hand frame on the
+  marine" reproduces his accepted arm turns (the example arms are posed up to 115 deg apart). So arms use only their
+  own maker's examples; a maker with none (Turtle Ninja, CyberBrush, ...) gets the flat-wrist examples and is a
+  CHECK.
+- First run was too slow (3.5 min a hand; the 48-turn fit refined 6 solutions on 3000 points). The light fit refines
+  3 on 1500 (6x faster) and tries the maker's own examples first; a nearer example wins unless another scores 10
+  points more.
+
+## Left out
+- Shields (no example on the adapter yet; Shield R's Nov 25 fit is on 2A's old socket, so it is off until then).
+- Arms with the hand sculpted on (`noHand`), `not_arms.txt`, arms with no shoulder fit.
+- Parts with no old fit and no round wrist flat: listed in the results as skipped.
+
+## Results
+Files: `~\Desktop\mar fil connectors\wrist batches\` (31 .blend, 5.7 GB, a .png sheet beside each); results kept
+in `kits/seat/batches/wrist_arms-2026-11-30.json` and `wrist_hands-2026-11-30.json`.
+- **Arms: 671 in 14 files** (357 right, 314 left-only shown mirrored). 357 at 75% or more. 122 had no wrist socket:
+  the wrist found by shape (92) or guessed at the far end (30), named "(no wrist socket)": mostly power fists, claws
+  and gun arms, for Josh to delete if they are not plain arms. By maker the shape cut landed (median): Turtle Ninja
+  84-85%, Springles 82%, Marta 80%, Mar Fil 72%, BBoosty 53%.
+- **Hands: 819 in 17 files** (633 right, 186 left-only shown mirrored). 132 at 75% or more; most Marta (median 41%),
+  BBoosty (43%) and the Springles held equipment are CHECK. 23 had no old fit and no round wrist flat (held helmets,
+  grenades, mags, accessories): not in the files. The Marta Gravis and Terminator parts (75) were left out (scope,
+  Nov 15). The 28 started from their wrist flat were first fitted at the wrong spot (the frame's inverse); fixed
+  and rerun.
+- CHECK (in the collection name) is set for most parts, since "another turn fits nearly as well" is common on round
+  wrists: arms 521, hands 702. The renders are the real check.
+
+## Left side ("set up the mirrors")
+Left-only parts are in the files as their mirror image; `write_wrist_batches.py` writes their Hand L as the mirror
+of what he leaves. Right parts get Hand L as the mirror of their Hand R (arms: in the mirror variant, else top
+level; hands: in the mirror variant). Open for Josh: 367 right hand parts (mostly Marta) also have their own
+top-level Hand L fit from the old hand rule (not a mirror: 9-43 mm and 8-166 deg from one). `--drop-old-left` removes
+them so TIOW mirrors the part; off until he says.
+
+## Next (with Josh)
+He goes through the files (deleting what isn't a plain arm or hand, moving what's wrong), then
+`write_wrist_batches.py -- <files> --check`, then without --check. Repeated fixes across a maker get carried first.
