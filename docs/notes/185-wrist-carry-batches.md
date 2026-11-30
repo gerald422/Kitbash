@@ -121,3 +121,9 @@ from the batch's 89%. fit_light only started 3 turns 120 deg apart and a round w
   plasma, pyreblasters, Desolator, Outrider handles, Veteran guns, Bladeguard handled swords, Springles slung arms,
   Turtle Ninja Mk4 / Mk6 bolter arms). They stay in the d files (not rebuilt) but `write_wrist_batches.py` skips
   anything on that list.
+- Full hand rerun with the sweep (`kits/seat/batches/wrist_hands-2026-11-30-sweep.json`, the 819 of the first run;
+  the 75 Gravis / Terminator parts it also picked up left out again, scope Nov 15): 148 at 75% or more (was 132);
+  median BBoosty 43 -> 48%, Mar Fil 69 -> 71%, Marta 37 -> 46%, Springles 50 -> 54%, Turtle Ninja 52 -> 56%. Hands
+  gain little: most fists are a different sculpt from his 12 examples (not missed turns), so a family needs an example.
+  Plain round stubs (another turn within 3 points): 103, labelled; no pose rule for hands. Hand c files 01c-17c built;
+  the first hand files recycled (untouched).
