@@ -34,12 +34,15 @@ def main(A):
         for o in bpy.data.objects:
             if "kb_part" not in o or o.type != 'MESH': continue
             rel, side, kind = o["kb_part"], o["kb_side"], o["kb_kind"]
-            off = np.eye(4); off[:3, 3] = list(o["kb_cell"]); mw = np.array(o.matrix_world)
+            off = np.eye(4); off[:3, 3] = list(o.get("kb_cell", (0, 0, 0))); mw = np.array(o.matrix_world)
             if abs(np.linalg.det(mw[:3, :3]) - 1) > 1e-3: W_.append("%-50s scaled or mirrored in the file: NOT written" % o.name); continue
             mv = G.off(mw, G.M4(o["kb_seated"]))
             if mv[0] > 0.005 or mv[1] > 0.05: moved.append("%-50s moved %.2f mm %.1f deg" % (o.name[:50], *mv))
-            L = np.linalg.inv(off) @ mw
-            X = np.linalg.inv(C) @ L if kind == "hands" else np.linalg.inv(L) @ C        # fit (hand) / socket (arm)
+            if kind == "arm_adapter":                 # b files: the arm is locked, he moves the adapter on its wrist
+                A_ = mw @ np.linalg.inv(G.M4(o["kb_mad"])); X = np.linalg.inv(G.M4(o["kb_arm_world"])) @ A_ @ C; kind = "arms"
+            else:
+                L = np.linalg.inv(off) @ mw
+                X = np.linalg.inv(C) @ L if kind == "hands" else np.linalg.inv(L) @ C        # fit (hand) / socket (arm)
             d, nw = get(rel); stem = d.get("part") or os.path.basename(rel)
             props = {"tiow_from": tag, "kb_josh": os.path.basename(f), "kb_adapter": "flat wrist adapter frame"}
             if kind == "hands":

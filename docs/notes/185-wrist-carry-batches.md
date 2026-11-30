@@ -67,3 +67,13 @@ them so TIOW mirrors the part; off until he says.
 ## Next (with Josh)
 He goes through the files (deleting what isn't a plain arm or hand, moving what's wrong), then
 `write_wrist_batches.py -- <files> --check`, then without --check. Repeated fixes across a maker get carried first.
+
+## Arm b files (Nov 30 morning)
+Josh, on the BBoosty arms: "It appears as though your trying to adjust the arm to match the wrist ... This should be a
+shape match from the one wrist that i placed. It should then match onto each arm and rotate as needed to be in the
+same place each time." The carry already did that (his wrist's cut fitted onto each arm, the adapter carried
+through), but the files showed it the other way round: the adapter fixed in each cell and the arm turned to it.
+`Wrist arms NNb` files: each arm locked as it sits on Torso 2 by its shoulder fit (left-only arms mirrored), the
+adapter (blue, "adapter NN (move me)") on its wrist by the carried socket, Chain Sword 1 R (purple) riding on the
+adapter. He moves the adapter; `write_wrist_batches.py` reads it against the locked arm (kb_kind arm_adapter,
+kb_arm_world, kb_mad). Round trip on his 7 example arms: 0.000 mm. The first arm files stay as they were.

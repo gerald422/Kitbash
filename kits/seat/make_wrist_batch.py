@@ -4,9 +4,11 @@
   BL = blender --background --factory-startup --python
 
 RESULTS.json: wrist_carry.py's results (parts joined). Parts are sorted by maker and kit and cut into files of --size.
-Each part sits in its own cell of a grid (10 across), each cell with its own flat wrist adapter (blue, locked):
-- hands: on the adapter by the carried Hand R fit, on a locked Arm 2B R (grey) by its written socket;
-- arms: the adapter in the wrist by the carried Hand R socket.
+Each part sits in its own cell of a grid (10 across):
+- hands: on the adapter (blue, locked) by the carried Hand R fit, on a locked Arm 2B R (grey) by its written socket;
+- arms (Nov 30 b files, Josh: the adapter is matched onto each arm, so the arm stays put): the arm locked as it sits
+  on Torso 2 (grey), the adapter (blue) in its wrist by the carried Hand R socket with Chain Sword 1 R (purple) riding
+  on it; Josh moves the adapter.
 Left-only parts are shown as their mirror image (a right part), named "(L, shown mirrored)"; the write mirrors back.
 Every part keeps kb_part, kb_side, kb_cell (the cell's offset), kb_seated (where it was put, so his moves read back),
 kb_share / kb_type (the match). A collection per part: "NN name  73%" and "CHECK" when under 75% or when another turn
@@ -19,7 +21,7 @@ for p in (REPO, HERE, os.path.join(REPO, "kits", "connectors")): sys.path.insert
 import bpy
 from mathutils import Vector, Matrix
 import geom as G, batch as B, render as R
-from wrist_carry import C, LIB, sock, mirror_tris
+from wrist_carry import C, LIB, MX, sock, mirror_tris
 
 SETUP = os.path.expanduser("~/Desktop/mar fil connectors/Hands on the wrist adapter - setup (2026-11-29).blend")
 ARM2B = "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R"
@@ -34,12 +36,20 @@ def label(r):
     return "%3.0f%%%s%s" % (100 * s, "  CHECK" if (s < 0.75 or amb or guess) else "", "  (no wrist socket)" if guess else "")
 
 
+def arm_on_marine(sc, side):
+    """the arm's own -> world on Torso 2 by its shoulder fit, the right shoulder at the origin; a left arm as its mirror image"""
+    import make_torso_batch as MT
+    S = MT.sockets(MT.T2); sh = np.eye(4); sh[:3, 3] = -S["Shoulder R"][:3, 3]
+    if side == "R": return sh @ S["Shoulder R"] @ G.M4(sc["fits"]["Shoulder R"])
+    return sh @ MX @ S["Shoulder L"] @ G.M4(sc["fits"]["Shoulder L"]) @ MX
+
+
 def build(rows, out, kind, title):
     bpy.ops.wm.read_factory_settings(use_empty=True); scn = bpy.context.scene
     with bpy.data.libraries.load(SETUP, link=False) as (fr, to): to.objects = ["Wrist adapter - flat"]
     ad_src = to.objects[0]; Mad = np.array(ad_src.matrix_world); ad_me = ad_src.data
     top = bpy.data.collections.new(title); scn.collection.children.link(top)
-    fixed = bpy.data.collections.new("Locked: adapters%s" % (" and Arm 2B R" if kind == "hands" else "")); scn.collection.children.link(fixed)
+    if kind == "hands": fixed = bpy.data.collections.new("Locked: adapters and Arm 2B R"); scn.collection.children.link(fixed)
     if kind == "hands":
         d2 = B.sidecar(LIB, ARM2B); arm_me = B.make_mesh("Arm 2B R", B.stl_tris(LIB, ARM2B, d2), np.eye(4)).data
         W2b = C @ np.linalg.inv(sock(d2, "Hand R"))
@@ -57,6 +67,18 @@ def build(rows, out, kind, title):
         c = bpy.data.collections.new("%02d %s  %s" % (i + 1, nm[:44], label(r))); top.children.link(c)
         o = B.make_mesh(nm, T, np.eye(4))
         for cc in o.users_collection: cc.objects.unlink(o)
+        if kind == "arms":                    # b files (Nov 30, Josh: the adapter is matched onto each arm, so the arm
+            Aw = off @ arm_on_marine(sc, r["side"])          # stays put, as on the marine, and the adapter moves)
+            c.objects.link(o); o.matrix_world = Matrix(Aw.tolist()); o.color = GREY; o.hide_select = True
+            Af = Aw @ S @ np.linalg.inv(C)                    # the adapter frame on the arm
+            a = bpy.data.objects.new("adapter %02d (move me)" % (i + 1), ad_me); c.objects.link(a)
+            a.matrix_world = Matrix((Af @ Mad).tolist()); a.color = BLUE
+            a["kb_part"] = r["rel"]; a["kb_side"] = r["side"]; a["kb_kind"] = "arm_adapter"; a["kb_arm_world"] = G.flat16(Aw)
+            a["kb_mad"] = G.flat16(Mad); a["kb_seated"] = G.flat16(Af @ Mad); a["kb_share"] = r.get("share", 0.0); a["kb_type"] = r.get("type", "")
+            h = bpy.data.objects.new("Chain Sword 1 R %02d" % (i + 1), cs_me); c.objects.link(h)
+            h.matrix_world = Matrix((Af @ C @ Fcs).tolist()); h.parent = a; h.matrix_parent_inverse = a.matrix_world.inverted()
+            h.color = PURPLE; h.hide_select = True
+            cells.append(([a, o, h], Af)); continue
         c.objects.link(o); o.matrix_world = Matrix(M.tolist()); o.color = YEL
         o["kb_part"] = r["rel"]; o["kb_side"] = r["side"]; o["kb_cell"] = list(off[:3, 3]); o["kb_seated"] = G.flat16(M)
         o["kb_share"] = r.get("share", 0.0); o["kb_type"] = r.get("type", ""); o["kb_kind"] = kind
@@ -82,7 +104,9 @@ def build(rows, out, kind, title):
         for o in show: o.hide_render = False
         bpy.context.view_layer.update()
         part = show[0]; V = np.array([part.matrix_world @ v.co for v in part.data.vertices])
-        V = np.vstack([V, off[:3, 3] + (0, 0, -14.0 if kind == "hands" else 14.0)])    # some of the host beyond the wrist
+        if kind == "arms":                    # arms: the wrist with 14 mm of forearm and the sword
+            z = off[:3, 2]; V = np.vstack([V, off[:3, 3] - 18 * z, off[:3, 3] + 22 * z])
+        else: V = np.vstack([V, off[:3, 3] + (0, 0, -14.0)])    # some of the host beyond the wrist
         cen = Vector(((V.max(0) + V.min(0)) / 2).tolist()); w = min(max(float(np.ptp(V, 0).max()) * 1.1, 26), 75)
         for d in ((1, -1, 0.35), (1, 0.1, 0.1)):
             d = Vector(d); d.normalize(); cam.data.ortho_scale = w; cam.location = cen + d * 400
@@ -109,7 +133,7 @@ def main(A):
         if only and int(only) != n: continue
         chunk = rows[k:k + size]; makers = sorted({r["rel"].split("/")[0].split(" - ")[0] for r in chunk})
         title = "%s %02d - %s (%d)" % ("Hands" if kind == "hands" else "Arms", n, ", ".join(makers), len(chunk))
-        out = os.path.join(outdir, "Wrist %s %02d - %s (2026-11-30).blend" % (kind, n, " ".join(makers)[:40]))
+        out = os.path.join(outdir, "Wrist %s %02d%s - %s (2026-11-30).blend" % (kind, n, B.opt(A, "--suffix", ""), " ".join(makers)[:40]))
         if os.path.exists(out): print("EXISTS, not rebuilt:", out); continue
         build(chunk, out, kind, title)
 
