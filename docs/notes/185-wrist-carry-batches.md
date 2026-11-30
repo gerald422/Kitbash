@@ -94,3 +94,11 @@ from the batch's 89%. fit_light only started 3 turns 120 deg apart and a round w
 - Josh: "make sure this gets logged as the way to do it so that in future this is the first approach taken". Logged
   first in the kitbash-seat-by-shape skill ("The first approach for any carry") and in memory.
 - Full rerun of all arms and hands with the sweep started; c files follow.
+- Full arm rerun (`kits/seat/batches/wrist_arms-2026-11-30-sweep.json`): 420 of 671 at 75% or more (was 357);
+  median BBoosty 52 -> 88%, Mar Fil 59 -> 71%, Marta 80 -> 86%, Springles 82 -> 85%, Turtle Ninja 81%. Arm c files
+  01c-14c built; the a and b files recycled (none touched by Josh).
+- **Round wrists.** Of the arms at 75% or more, BBoosty 0 and Mar Fil 2 have another turn over 60 deg away within 3
+  points, but Marta 38 of 79, Springles 77 of 113 and Turtle Ninja all 106: their wrist hole and end are plain round,
+  so the mating shape can't set the turn. A wider cut (7 mm out) added nothing; 8 mm and 6 mm deep reaches the cuff
+  sculpt and the fit drops to about 50% (different sculpts). Labelled "(round wrist: turn not set by shape)"; these
+  need Josh's turn once per family, or a rule he agrees.

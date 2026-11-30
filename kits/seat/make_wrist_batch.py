@@ -32,9 +32,13 @@ COLS = 10
 
 def label(r):
     s = r.get("share", 0.0)     # sweep results (Nov 30): turn_other is the best other turn's shape share
-    if r.get("sweep") == 1: amb = False          # first sweep run: other turn only 20 deg away, not a measure of doubt
-    else: amb = r.get("turn_other", 0) > (s if r.get("sweep") else r.get("turn", 1)) - 0.08
     guess = "guessed" in r.get("start", "") or "by shape" in r.get("start", "")    # no wrist socket: found by shape
+    if r.get("sweep") == 60:                     # the turn sweep: a turn over 60 deg away fits as well = a plain round wrist
+        rnd = r.get("turn_other", 0) > s - 0.03
+        return "%3.0f%%%s%s%s" % (100 * s, "  CHECK" if (s < 0.75 or rnd or guess) else "", "  (round wrist: turn not set by shape)" if rnd else "",
+                                  "  (no wrist socket)" if guess else "")
+    if r.get("sweep") == 1: amb = False          # first sweep run: other turn only 20 deg away, not a measure of doubt
+    else: amb = r.get("turn_other", 0) > r.get("turn", 1) - 0.08
     return "%3.0f%%%s%s" % (100 * s, "  CHECK" if (s < 0.75 or amb or guess) else "", "  (no wrist socket)" if guess else "")
 
 
