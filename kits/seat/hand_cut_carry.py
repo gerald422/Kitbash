@@ -40,6 +40,13 @@ def main(A):
     pool = [e for e in W.examples(rng) if e["kind"] == "hand"]
     anchors = [e for e in pool if W.maker(e["rel"]) == mk]
     best = None
+    mw = np.array(o.matrix_world); off = np.eye(4); off[:3, 3] = list(o.get("kb_cell", (0, 0, 0)))
+    own = next((e for e in pool if e["rel"] == rel), None)
+    if own is not None:                                 # cut from one of his placed hands: that seat is the anchor
+        anchors = []; best = (1.0, np.eye(4), own)
+    elif "kb_seated" in o and (lambda m: m[0] > 0.05 or m[1] > 0.5)(G.off(mw, G.M4(o["kb_seated"]))):
+        # he moved the hand in its batch cell before cutting: where he left it on the adapter is the anchor
+        anchors = []; best = (1.0, np.eye(4), dict(rel=rel + " (as Josh placed it)", Mo=np.linalg.inv(off) @ mw))
     for e in anchors:                                   # the cut onto his own placed hands: where the stub sits
         bvh = tri_bvh(e["T"])
         cen = P.mean(0); M0g = np.eye(4); M0g[:3, 3] = e["wrist"] - cen   # start: the cut's centre on his wrist point
