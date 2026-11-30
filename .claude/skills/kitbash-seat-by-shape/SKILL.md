@@ -1,6 +1,6 @@
 ---
 name: kitbash-seat-by-shape
-description: Use when seating a Kitbash part onto its host in Blender by shape (pads on arms, legs on waist adapter 3, arms on torsos), when carrying one of Josh's placements across parts of the same shape, when turning legs by the belt buckle, or when taking cuts automatically from seats. The method from Nov 23 2026, with what worked and what failed.
+description: Use when seating a Kitbash part onto its host in Blender by shape (pads on arms, legs on waist adapter 3, arms on torsos, hands and arms on the wrist adapter), when carrying one of Josh's placements across parts of the same shape (always: find the joint, then sweep the turn every 10 deg), when turning legs by the belt buckle, or when taking cuts automatically from seats. The method from Nov 23 2026, with what worked and what failed.
 ---
 
 # Seat a part on its host by shape
@@ -16,6 +16,23 @@ by hand, then checks it by eye. It is the "Claude seats as well as possible" ste
 3. Check by eye, and turn it if it doesn't look right.
 
 Pads don't sit flush. The inside top **rests** on the shoulder (0-0.6 mm), and the rim **stands clear** by about 1-2 mm.
+
+## The first approach for any carry (Josh, Nov 30: "make sure this gets logged as the way to do it")
+
+**Find the joint, then sweep the turn.** Whenever one of Josh's placements is carried onto other parts by a cut:
+1. Fit the cut by ICP from many starts to find **where** the joint is and **which way its axis points**.
+2. Then **turn the cut about the joint axis** (through the joint centre, in Josh's frame: for the wrist, the adapter's
+   own z) **every 10°, all the way round**. Settle each turn with a short ICP (turn cut, then shape cut, 1 mm reach)
+   and score it by the share of the shape cut within 0.10 mm.
+3. Keep the best. Measure doubt against the best turn **more than 60° away**: a sharp peak still scores about 80%
+   20-30° off.
+
+Never trust ICP to find the turn from a few starts. A round joint (wrist, waist, socket) barely pulls the fit round,
+so a start 120° from the answer stays there. On the wrist adapter (notes 185), the 3-start fit missed the turn on half
+of the arms whose wrists are the same sculpt: Arm 2 Sh R scored 55% where 150° round it fits 100%. With the sweep,
+25 → 42 of 50 arms fit 75% or more, and same-sculpt wrists fit 94-100%. Code: `kits/seat/wrist_carry.py`
+(`turn_sweep`, `place`). What still scores low after the sweep really is a different sculpt: Josh places one of that
+family and it carries to the rest.
 
 ## What works
 
@@ -63,6 +80,8 @@ Pads don't sit flush. The inside top **rests** on the shoulder (0-0.6 mm), and t
 - A shape-only coarse search: it picks the bicep.
 - The "biggest joint flat" as a turn landmark: it isn't stable across arms of the same shoulder (69-97°).
 - "Sticks out most" as the front of the legs: it picked the back on 7 of 21.
+- ICP from a few start turns (3, 120° apart) on a round joint: it keeps whichever start it began from, so the turn
+  is luck (wrist adapter, Nov 30). Sweep the turn instead (above).
 
 ## Checks (always, before reporting)
 

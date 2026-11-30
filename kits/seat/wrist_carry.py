@@ -108,13 +108,40 @@ def fit_light(P, bvh, M0):
     return best_[0], best_[1], other
 
 
+def _share(bvh, P, M): return float(np.mean([G.near_d(bvh, q, 1.0, 1.0) < TOL for q in P @ M[:3, :3].T + M[:3, 3]]))
+
+
+def turn_sweep(e, bvh, M, step=10):
+    """Nov 30 (Josh: the wrists look the same, so why are some off?): a round wrist never pulls the fit round to its
+    turn, and fit_light only starts 3 turns 120 deg apart, so the turn was often missed (Arm 2 Sh R: 55% where 150 deg
+    round it fits 100%). So turn the example about its own adapter axis, through the adapter centre, every `step` deg,
+    settle each turn (turn cut, then shape cut) and keep the best by the shape share.
+    -> [(shape share, turn share, M)] best first"""
+    out = []
+    for a in range(0, 360, step):
+        Rz = np.eye(4); Rz[:3, :3] = G.rot((0, 0, 1), a)
+        Ma = M @ np.linalg.inv(e["Mo"]) @ Rz @ e["Mo"]
+        R, t, _ = G.icp(bvh, e["turn"][::3], Ma[:3, :3], Ma[:3, 3], iters=20, keep=0.9, lim=1.0)
+        R, t, _ = G.icp(bvh, e["shape"][::2], R, t, iters=15, keep=0.9, lim=1.0)
+        Mf = np.eye(4); Mf[:3, :3], Mf[:3, 3] = R, t
+        out.append((_share(bvh, e["shape"][::2], Mf), _share(bvh, e["turn"][::3], Mf), Mf))
+    return sorted(out, key=lambda x: -x[0])
+
+
 def place(e, bvh, wrist_t):
-    """the example's cuts onto a part (its bvh): -> (shape share, turn share, other turn's share, M: example own -> part own)"""
+    """the example's cuts onto a part (its bvh): -> (shape share, turn share, other turn's share, M: example own -> part own)
+    fit_light finds the wrist (where and which way the hole points); turn_sweep then finds the turn"""
     M0 = np.eye(4); M0[:3, 3] = wrist_t - e["wrist"]
-    st, Mm, oth = fit_light(e["turn"], bvh, M0)
-    R, t, _ = G.icp(bvh, e["shape"][::2], Mm[:3, :3], Mm[:3, 3], iters=25, keep=0.9, lim=1.5)
+    _st, Mm, _oth = fit_light(e["turn"], bvh, M0)
+    sw = turn_sweep(e, bvh, Mm)
+    share, st, Mb = sw[0]
+    R, t, _ = G.icp(bvh, e["shape"][::2], Mb[:3, :3], Mb[:3, 3], iters=25, keep=0.9, lim=1.0)
     M = np.eye(4); M[:3, :3], M[:3, 3] = R, t
-    share = float(np.mean([G.near_d(bvh, q, 1.0, 1.0) < TOL for q in e["shape"][::2] @ R.T + t]))
+    s2 = _share(bvh, e["shape"][::2], M)
+    if s2 >= share: share = s2
+    else: M = Mb
+    oth = max([x[0] for x in sw[1:] if G.ang(x[2], M) > 60] or [0.0])     # the best other turn, well away (shape share;
+    # 20 deg was too near: a sharp peak still scores 80% 20-30 deg off)
     return share, st, oth, M
 
 
@@ -210,7 +237,7 @@ def main(A):
                 if w is None: res.append(dict(rel=rel, side=side, skip=how)); continue
                 r = best([e for e in pool if e["kind"] == ek], (tags.get(rel) or {}).get("fitting", "?"), tri_bvh(Tp), w, rel=rel)
                 res.append(dict(rel=rel, side=side, start=how, type=r["type"], share=round(r["share"], 3), turn=round(r["turn"], 3),
-                                turn_other=round(r["turn_other"], 3), second=round(r["second"], 3), seat=G.flat16(r["seat"])))
+                                turn_other=round(r["turn_other"], 3), second=round(r["second"], 3), seat=G.flat16(r["seat"]), sweep=60))
             except Exception as ex:
                 res.append(dict(rel=rel, side=side, skip="error: %s" % ex))
             if n % 5 == 0: print("  %d of %d" % (n, len(todo)), flush=True); json.dump(res, open(f, "w", encoding="utf-8"), indent=1)

@@ -77,3 +77,20 @@ through), but the files showed it the other way round: the adapter fixed in each
 adapter (blue, "adapter NN (move me)") on its wrist by the carried socket, Chain Sword 1 R (purple) riding on the
 adapter. He moves the adapter; `write_wrist_batches.py` reads it against the locked arm (kb_kind arm_adapter,
 kb_arm_world, kb_mad). Round trip on his 7 example arms: 0.000 mm. The first arm files stay as they were.
+
+## The turn sweep (Nov 30 midday): now the way every carry is done
+Josh, on the b files: "Some of these are perfect and some have issues ... both the wrists and the adaptor are the same
+across them all"; "They are similar enough that you can't see a difference by eye"; "it does kill off the automation if
+I do need to do it". He was right: it was the search, not the sculpt. Sweeping the turn of his Arm 1 R cut round five
+BBoosty arms showed one clean peak: Arm 2 Sh R 100% at 150 deg from the batch's turn (55%), Arm 4 R 100% a few deg
+from the batch's 89%. fit_light only started 3 turns 120 deg apart and a round wrist never pulls ICP round.
+- `wrist_carry.turn_sweep`: after fit_light finds the wrist and its axis, the example is turned about its adapter axis
+  every 10 deg, each turn settled (turn cut, then shape cut) and scored by the shape share; the best kept. Doubt
+  (`turn_other`) is the best turn more than 60 deg away (results marked `sweep: 60`; the first 01 test run used 20 deg,
+  `sweep: 1`, and the batch label ignores it).
+- Batch 01 (50 arms) rerun: 25 -> 42 at 75% or more. Mar Fil all 94-100%; BBoosty plain and Sh arms 100%; Arm 3
+  Bionic R 41 -> 90%. Still low: the six BBoosty "Bionic 2" arms (all ~53%: a different wrist, one fix of his carries
+  to the rest) and Chaplain Arm R / Consul Arm Empty R (~30%). Built as `Wrist arms 01c` (01b untouched).
+- Josh: "make sure this gets logged as the way to do it so that in future this is the first approach taken". Logged
+  first in the kitbash-seat-by-shape skill ("The first approach for any carry") and in memory.
+- Full rerun of all arms and hands with the sweep started; c files follow.
