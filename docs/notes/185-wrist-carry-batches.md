@@ -143,3 +143,13 @@ the wrist stub of BBoosty Chain Sword Bionic Hand Angle Grip, a Boolean piece). 
   (`kits/seat/batches/wrist_hands-2026-11-30-bboosty-cut.json`).
 - The start fault hit every hand in the overnight and c runs, so the hand c files are not to be trusted where they
   are low.
+
+## Hands by hand (Nov 30, late)
+Josh: "As this is now getting on my nerves I'm just going to do this by hand. Put one adaptor and every right hand that
+needs a fit into one blend file please ... pointed with the longest part up and all pointing in one direction ... If
+one blend file is too big chunk it into a few". `kits/seat/make_hands_by_hand.py` writes
+`~\Desktop\mar fil connectors\hands to fit\` (25 files, 3.6 GB, cut at 8M triangles): one flat adapter at the world
+origin (locked) and the hands stood up (`hand_setup_upright.upright`, heads up for axes / hammers / maces), bottoms on
+the origin, a collection each, only the first shown. Right parts by maker; the left-only parts in their own
+"left-only" files, shown as their mirror image. The 819 of the carry (not his 12 examples, not Gravis / Terminator,
+not the 23 held items with no wrist). `write_wrist_batches.py` reads his moves from them (kb_cell = origin).
