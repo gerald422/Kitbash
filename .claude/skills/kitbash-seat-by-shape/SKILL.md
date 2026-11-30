@@ -39,6 +39,13 @@ family and it carries to the rest.
    joint to the shoulder, seen down the joint axis (`wrist_carry.elbow_angle`, `--pose`). Josh checked 30 by eye on
    Nov 30: "They do look right". It says little on a near-straight forearm (bend under about 0.2), so label those.
    Never use it where the shape does choose.
+5. **Josh's own cut, and where to start it** (Nov 30, hands: he was right that the BBoosty wrists are the same).
+   A cut he makes with a Boolean is a closed piece: keep only its points that lie on the part's own surface (the caps
+   are on no part and capped every score near 75%). Don't trust an old fit's point as the only start (a hand's was
+   8 mm off its stub): start the cut's centre all over the part's surface within 12 mm (`wrist_carry.start_grid`,
+   `fit_light(..., centres)`). Anchor his cut on one of his placed parts first (`kits/seat/hand_cut_carry.py`).
+   BBoosty hands: median 48% -> 95%. Before blaming the sculpt, test the cut on the part it was cut from: it must
+   land near 100%.
 
 ## What works
 
