@@ -92,17 +92,19 @@ def examples(rng):
 STARTS = None
 
 
-def fit_light(P, bvh, M0):
+def fit_light(P, bvh, M0, centres=None):
     """cut_shape_place.fit made lighter (Nov 30: 3.5 min a hand): 48 turns at the wrist, the best 3 refined on 1500
     points (25 steps); -> (share within TOL, M, best share of a solution turned over 20 deg from it)"""
     global STARTS
     if STARTS is None: STARTS = [G.rot_to(np.array([0, 0, 1.0]), d) @ G.rot((0, 0, 1), a) for d in G.fib(16) for a in (0, 120, 240)]
-    c = P.mean(0); c1 = M0[:3, :3] @ c + M0[:3, 3]; Pc = P[::max(1, len(P) // 150)]; Pm = P[::2]
+    c = P.mean(0); Pc = P[::max(1, len(P) // 150)]; Pm = P[::2]
+    cs = [M0[:3, :3] @ c + M0[:3, 3]] + [np.asarray(x, float) for x in (centres or [])]
     co = []
-    for R0 in STARTS:
-        R = R0 @ M0[:3, :3]; co.append(G.icp(bvh, Pc, R, c1 - R @ c, iters=10, keep=0.9, lim=8.0))
+    for c1 in cs:                                       # centres: more places to start the cut's centre (Nov 30: a
+        for R0 in STARTS:                               # hand's old wrist point was 8 mm off its stub)
+            R = R0 @ M0[:3, :3]; co.append(G.icp(bvh, Pc, R, c1 - R @ c, iters=10, keep=0.9, lim=8.0))
     sols = []
-    for R, t, _r in sorted(co, key=lambda f: f[2])[:3]:
+    for R, t, _r in sorted(co, key=lambda f: f[2])[:3 if len(cs) == 1 else 8]:
         R, t, rms = G.icp(bvh, Pm, R, t, iters=25, keep=0.9, lim=2.0)
         d = np.array([G.near_d(bvh, q, 1.0, 1.0) for q in Pm[::2] @ R.T + t])
         M = np.eye(4); M[:3, :3], M[:3, 3] = R, t; sols.append((float((d < TOL).mean()), M))
@@ -148,11 +150,18 @@ def _wrap(a): return (a + 180.0) % 360.0 - 180.0
 POSE_TIE = 0.03          # turns within 3 points of the best fit as well: the shape can't choose, the arm's pose does
 
 
-def place(e, bvh, wrist_t, sh=None):
+def start_grid(T, around, r=12.0, step=3.0):
+    """start points for the cut's centre: the part's surface within r mm of `around`, one per step-mm cell (Nov 30)"""
+    cen = T.mean(1); cen = cen[np.linalg.norm(cen - around, axis=1) < r]
+    if not len(cen): return []
+    k = np.floor(cen / step).astype(int); _, i = np.unique(k, axis=0, return_index=True); return list(cen[i])
+
+
+def place(e, bvh, wrist_t, sh=None, starts=None):
     """the example's cuts onto a part (its bvh): -> (shape share, turn share, other turn's share, M: example own -> part own)
     fit_light finds the wrist (where and which way the hole points); turn_sweep then finds the turn"""
     M0 = np.eye(4); M0[:3, 3] = wrist_t - e["wrist"]
-    _st, Mm, _oth = fit_light(e["turn"], bvh, M0)
+    _st, Mm, _oth = fit_light(e["turn"], bvh, M0, starts)
     sw = turn_sweep(e, bvh, Mm)
     share, st, Mb = sw[0]
     R, t, _ = G.icp(bvh, e["shape"][::2], Mb[:3, :3], Mb[:3, 3], iters=25, keep=0.9, lim=1.0)

@@ -127,3 +127,19 @@ from the batch's 89%. fit_light only started 3 turns 120 deg apart and a round w
   gain little: most fists are a different sculpt from his 12 examples (not missed turns), so a family needs an example.
   Plain round stubs (another turn within 3 points): 103, labelled; no pose rule for hands. Hand c files 01c-17c built;
   the first hand files recycled (untouched).
+
+## Hands by Josh's wrist cut (Nov 30 evening)
+Josh, on my "the fists are different sculpts": "i do not believe you are correct. I have put in a bboosty wrist cut.
+Can you try to match that against the hands please" (`~\Desktop\mar fil connectors\wrist batches\bboosty wrist.blend`:
+the wrist stub of BBoosty Chain Sword Bionic Hand Angle Grip, a Boolean piece). He was right; two faults of mine:
+- **The cut's caps.** A Boolean cut is a closed piece: its cut faces are on no part, so they never match (only 76% of
+  his cut lay on its own hand). `hand_cut_carry.py` keeps only the cut's points on the part's surface.
+- **The start.** A hand's old wrist point (from the old hand rule) was 8 mm from its stub, past the fit's reach, so
+  even his cut on its own hand landed 27-35%. `wrist_carry.start_grid` adds starts all over the part's surface within
+  12 mm (one per 3 mm cell); `fit_light(..., centres)` tries them all and refines the best 8.
+- With both: his cut lands 100% on his placed Chain Sword Bionic Hand (the anchor: where the stub sits on the adapter)
+  and on its own hand; the 51 BBoosty hands go from median 48% to 95% (41 at 75% or more, was 4; the rest are power
+  fists, axes, hammers, the Consul and Iron Father parts). `Wrist hands 01d - BBoosty` built from it
+  (`kits/seat/batches/wrist_hands-2026-11-30-bboosty-cut.json`).
+- The start fault hit every hand in the overnight and c runs, so the hand c files are not to be trusted where they
+  are low.
