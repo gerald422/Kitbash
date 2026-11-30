@@ -102,3 +102,11 @@ from the batch's 89%. fit_light only started 3 turns 120 deg apart and a round w
   so the mating shape can't set the turn. A wider cut (7 mm out) added nothing; 8 mm and 6 mm deep reaches the cuff
   sculpt and the fit drops to about 50% (different sculpts). Labelled "(round wrist: turn not set by shape)"; these
   need Josh's turn once per family, or a rule he agrees.
+- **Arm-pose rule (Josh: "Arm pose rule on a subset please").** `wrist_carry.elbow_angle`: on a round wrist (another
+  turn over 60 deg away within 3 points), of the turns that fit as well, the one with the adapter at the example's
+  angle to the elbow bend (the line to the shoulder seen down the wrist axis); `--pose` (ties only), `--pose-all`
+  (the rule alone, a test). Check on his examples: it doesn't reproduce his turns where it decides: Mar Fil 2A from
+  2B 142 deg off, Marta Arm 6 Bionic from Arm 2 124 deg (both near-straight forearms, bend 0.05-0.15); Marta Arm 2
+  from Arm 6 Bionic 174 deg (a poor fit, 26%). Only 2 examples per maker, so weak either way. 30 tied arms (10 Marta,
+  10 Springles, 10 Turtle Ninja) run with it: `Wrist arms 01 pose test` for Josh to judge by eye
+  (`kits/seat/batches/wrist_arms-2026-11-30-pose-test.json`).

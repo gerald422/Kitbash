@@ -82,6 +82,9 @@ def examples(rng):
             P = dense(Ta[sel], 3000 if cut == "turn" else 2000, rng)              # in the adapter frame
             Mi = np.linalg.inv(Mo); e[cut] = P @ Mi[:3, :3].T + Mi[:3, 3]            # back in its own coordinates
         e["wrist"] = np.linalg.inv(Mo)[:3, 3]                                     # the adapter centre in its own coords
+        F = (d.get("fits") or {}).get("Shoulder R")
+        if kind == "arm" and F is not None:                                        # the arm-pose rule (round wrists)
+            e["sh"] = np.linalg.inv(G.M4(F))[:3, 3]; e["elbow"] = elbow_angle(np.linalg.inv(Mo), e["sh"])
         ex.append(e); print("example %-5s %-60s cuts %d / %d tris" % (kind, rel[-60:], len(e["turn"]), len(e["shape"])), flush=True)
     return ex
 
@@ -128,7 +131,24 @@ def turn_sweep(e, bvh, M, step=10):
     return sorted(out, key=lambda x: -x[0])
 
 
-def place(e, bvh, wrist_t):
+def elbow_angle(A, sh):
+    """the arm-pose rule (Nov 30, Josh chose it for plain round wrists): the turn of the adapter (A, in the arm's own
+    coordinates) about its own axis, measured from the line to the shoulder (sh) seen down that axis, i.e. from the
+    elbow bend. -> (deg, bend: sin of the angle between the wrist axis and the line to the shoulder; small = a straight
+    arm, where the rule says little)"""
+    z = A[:3, 2] / np.linalg.norm(A[:3, 2]); v = np.asarray(sh, float) - A[:3, 3]; u = v - (v @ z) * z; n = np.linalg.norm(u)
+    if n < 1e-6: return None, 0.0
+    u = u / n; x = A[:3, 0]
+    return float(np.degrees(np.arctan2(np.cross(u, x) @ z, x @ u))), float(n / np.linalg.norm(v))
+
+
+def _wrap(a): return (a + 180.0) % 360.0 - 180.0
+
+
+POSE_TIE = 0.03          # turns within 3 points of the best fit as well: the shape can't choose, the arm's pose does
+
+
+def place(e, bvh, wrist_t, sh=None):
     """the example's cuts onto a part (its bvh): -> (shape share, turn share, other turn's share, M: example own -> part own)
     fit_light finds the wrist (where and which way the hole points); turn_sweep then finds the turn"""
     M0 = np.eye(4); M0[:3, 3] = wrist_t - e["wrist"]
@@ -142,7 +162,23 @@ def place(e, bvh, wrist_t):
     else: M = Mb
     oth = max([x[0] for x in sw[1:] if G.ang(x[2], M) > 60] or [0.0])     # the best other turn, well away (shape share;
     # 20 deg was too near: a sharp peak still scores 80% 20-30 deg off)
-    return share, st, oth, M
+    info = {}
+    if sh is not None and e.get("elbow") and e["elbow"][0] is not None and oth > share - POSE_TIE:
+        # a plain round wrist: of the turns that fit as well, the one at the example's angle to the elbow bend
+        Mi = np.linalg.inv(e["Mo"]); cand = [x for x in sw if x[0] > share - POSE_TIE] + [(share, st, M)]
+        def diff(Mx): a, _b = elbow_angle(Mx @ Mi, sh); return None if a is None else _wrap(a - e["elbow"][0])
+        cand = [(abs(diff(x[2])), x) for x in cand if diff(x[2]) is not None]
+        if cand:
+            _d, (s_, st_, Mc) = min(cand, key=lambda c: c[0])
+            dd = diff(Mc); Rz = np.eye(4); Rz[:3, :3] = G.rot((0, 0, 1), -dd)            # turn exactly onto it
+            Ma = Mc @ Mi @ Rz @ e["Mo"]
+            R, t, _ = G.icp(bvh, e["shape"][::2], Ma[:3, :3], Ma[:3, 3], iters=10, keep=0.9, lim=0.5)
+            Mx = np.eye(4); Mx[:3, :3], Mx[:3, 3] = R, t; sx = _share(bvh, e["shape"][::2], Mx)
+            if sx < share - POSE_TIE: Mx, sx = Mc, s_
+            info = dict(pose_from=round(float(G.ang(Mx, M)), 1), pose_off=round(abs(diff(Mx)), 1),
+                        bend=round(elbow_angle(Mx @ Mi, sh)[1], 2), shape_best=round(share, 3))
+            M, share, st = Mx, sx, _share(bvh, e["turn"][::3], Mx)
+    return share, st, oth, M, info
 
 
 def seat_of(e, M):
@@ -154,7 +190,7 @@ def seat_of(e, M):
 def maker(rel): return rel.split("/")[0].split(" - ")[0].split(" ")[0]
 
 
-def best(pool, fitting, bvh, wrist_t, skip=None, rel=None):
+def best(pool, fitting, bvh, wrist_t, skip=None, rel=None, sh=None):
     """hands: examples of the same wrist fitting first; arms (Nov 30 --val: a round wrist only says the turn within a
     maker's own sculpts, Mar Fil from Marta came out 125 deg off): the same maker's examples first, then the fitting's"""
     fit_ = [e for e in pool if e is not skip and e["fitting"] == fitting]
@@ -166,15 +202,15 @@ def best(pool, fitting, bvh, wrist_t, skip=None, rel=None):
     for tier in tiers:                                  # stop at the first tier where one lands
         for e in tier:
             if e["rel"] in tried: continue
-            tried.add(e["rel"]); got.append((place(e, bvh, wrist_t), e))
+            tried.add(e["rel"]); got.append((place(e, bvh, wrist_t, sh), e))
         if got and first is None: first = max(got, key=lambda g: g[0][0])
         if got and max(g[0][0] for g in got) >= LAND: break
     if not got: return None
     got.sort(key=lambda g: -g[0][0])
     if first is not None and got[0][0][0] < first[0][0] + 0.10: got.remove(first); got.insert(0, first)   # nearer kin wins unless clearly worse
-    (share, st, oth, M), e = got[0]
+    (share, st, oth, M, info), e = got[0]
     second = got[1][0][0] if len(got) > 1 else 0.0
-    return dict(type=e["rel"], share=share, turn=st, turn_other=oth, second=second, seat=seat_of(e, M))
+    return dict(type=e["rel"], share=share, turn=st, turn_other=oth, second=second, seat=seat_of(e, M), **info)
 
 
 def targets(kind):
@@ -217,12 +253,17 @@ def wrist_point(kind, d, T, side):
 def main(A):
     outdir = A[0]; os.makedirs(outdir, exist_ok=True); rng = np.random.default_rng(11)
     pool = examples(rng); tags = wrist_tags()
-    if "--val" in A:
-        for e in pool:
-            bvh = tri_bvh(e["T"]); r = best([x for x in pool if x["kind"] == e["kind"]], e["fitting"], bvh, e["wrist"], skip=e, rel=e["rel"])
+    global POSE_TIE
+    pose = "--pose" in A or "--pose-all" in A          # the arm-pose rule on round wrists (Josh, Nov 30)
+    if "--pose-all" in A: POSE_TIE = 1.01               # test the rule alone: every turn counts as a tie
+    if "--val" in A or "--val-arms" in A:
+        for e in [x for x in pool if not ("--val-arms" in A and x["kind"] != "arm")]:
+            bvh = tri_bvh(e["T"]); r = best([x for x in pool if x["kind"] == e["kind"]], e["fitting"], bvh, e["wrist"], skip=e, rel=e["rel"],
+                                            sh=e.get("sh") if pose else None)
             truth = seat_of(e, np.eye(4)); o = G.off(r["seat"], truth)
             print("VAL %-4s %-48s from %-44s shape %3.0f%% turn %3.0f%% (other %3.0f%%)  off %5.2f mm %5.1f deg"
-                  % (e["kind"], os.path.basename(e["rel"])[:48], os.path.basename(r["type"])[:44], 100 * r["share"], 100 * r["turn"], 100 * r["turn_other"], *o), flush=True)
+                  % (e["kind"], os.path.basename(e["rel"])[:48], os.path.basename(r["type"])[:44], 100 * r["share"], 100 * r["turn"], 100 * r["turn_other"], *o)
+                  + ("  pose: turned %s deg from the best shape, bend %s" % (r["pose_from"], r["bend"]) if "pose_from" in r else ""), flush=True)
     if "--run" in A:
         kind = A[A.index("--run") + 1]; part = [int(x) for x in B.opt(A, "--part", "0/1").split("/")]
         ek = "arm" if kind == "arms" else "hand"; ex_rels = {e["rel"] for e in pool}
@@ -235,9 +276,14 @@ def main(A):
                 d = B.sidecar(LIB, rel); T = B.stl_tris(LIB, rel, d); Tp = T if side == "R" else mirror_tris(T)
                 w, how = wrist_point(kind, d, T, side)
                 if w is None: res.append(dict(rel=rel, side=side, skip=how)); continue
-                r = best([e for e in pool if e["kind"] == ek], (tags.get(rel) or {}).get("fitting", "?"), tri_bvh(Tp), w, rel=rel)
+                sh = None
+                if pose and kind == "arms":
+                    F = (d.get("fits") or {}).get("Shoulder " + side)
+                    if F is not None: sh = np.linalg.inv(G.M4(F))[:3, 3] * (np.array([-1.0, 1, 1]) if side == "L" else 1)
+                r = best([e for e in pool if e["kind"] == ek], (tags.get(rel) or {}).get("fitting", "?"), tri_bvh(Tp), w, rel=rel, sh=sh)
                 res.append(dict(rel=rel, side=side, start=how, type=r["type"], share=round(r["share"], 3), turn=round(r["turn"], 3),
-                                turn_other=round(r["turn_other"], 3), second=round(r["second"], 3), seat=G.flat16(r["seat"]), sweep=60))
+                                turn_other=round(r["turn_other"], 3), second=round(r["second"], 3), seat=G.flat16(r["seat"]), sweep=60,
+                                **{k: r[k] for k in ("pose_from", "pose_off", "bend", "shape_best") if k in r}))
             except Exception as ex:
                 res.append(dict(rel=rel, side=side, skip="error: %s" % ex))
             if n % 5 == 0: print("  %d of %d" % (n, len(todo)), flush=True); json.dump(res, open(f, "w", encoding="utf-8"), indent=1)

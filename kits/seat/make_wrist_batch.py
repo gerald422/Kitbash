@@ -35,7 +35,8 @@ def label(r):
     guess = "guessed" in r.get("start", "") or "by shape" in r.get("start", "")    # no wrist socket: found by shape
     if r.get("sweep") == 60:                     # the turn sweep: a turn over 60 deg away fits as well = a plain round wrist
         rnd = r.get("turn_other", 0) > s - 0.03
-        return "%3.0f%%%s%s%s" % (100 * s, "  CHECK" if (s < 0.75 or rnd or guess) else "", "  (round wrist: turn not set by shape)" if rnd else "",
+        how = ("  (round wrist: turn by arm pose, bend %.2f)" % r["bend"]) if "pose_from" in r else "  (round wrist: turn not set by shape)"
+        return "%3.0f%%%s%s%s" % (100 * s, "  CHECK" if (s < 0.75 or rnd or guess) else "", how if rnd or "pose_from" in r else "",
                                   "  (no wrist socket)" if guess else "")
     if r.get("sweep") == 1: amb = False          # first sweep run: other turn only 20 deg away, not a measure of doubt
     else: amb = r.get("turn_other", 0) > r.get("turn", 1) - 0.08
