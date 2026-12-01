@@ -27,3 +27,11 @@ arms after Josh spotted them). `wrist_carry.py` targets and `write_wrist_batches
 Intercessors 107/117, Veterans 17/25, Bladeguard 48/98, Outriders 2/10, Techmarine 1/4). Files `Wrist hands 01-06
 carried - Mar Fil` with sheets. Marta, Turtle Ninja, Bits, Springles: no same-sculpt examples (TN and Bits none):
 they wait for his hands-to-fit placements, then carry by family.
+
+## Correction (Dec 1, Josh: "Are you sure that martas are all different scuplts on the wrist joint?")
+Wrong: Marta's 7 placed hands are not 7 different wrists. Close renders of the stub only (z -4..1 in the adapter frame,
+where he put them): 5 have a flat oval wrist end on the adapter top, like Mar Fil's (Jan 2026 Chain Sword 1 / 2, Jul
+2025 Flail With Palm, Jun 2026 Pistol 1, Techmarine V2 Hand With Chains); 2 have a round studded bionic collar (Jul
+2026 Bionic Hand Sword, Techmarine Hammer). The misses were the search: it landed on the wrong end (Chain Sword 2:
+109 mm off, on a pommel / blade end), flipped the oval 180 deg (Pistol 1: 163 deg) or turned the collar a stud step
+(Bionic Hand Sword: 53 deg). 215 Marta hands are left after not_hands.txt.
