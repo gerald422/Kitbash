@@ -1,6 +1,6 @@
 ---
 name: kitbash-seat-by-shape
-description: Use when seating a Kitbash part onto its host in Blender by shape (pads on arms, legs on waist adapter 3, arms on torsos, hands and arms on the wrist adapter), when carrying one of Josh's placements across parts of the same shape (always: find the joint, then sweep the turn every 10 deg), when turning legs by the belt buckle, or when taking cuts automatically from seats. The method from Nov 23 2026, with what worked and what failed.
+description: Use when seating a Kitbash part onto its host or connector in Blender (pads on arms, legs on waist adapter 3, arms on the shoulder spacer, hands and arms on the wrist adapter, shin pads, forearm armour), when carrying one of Josh's placements across parts of the same shape, when moving a part's origin onto its connector, or when settling a part flat / flush on a connector. Holds the stage 4 pattern (Boolean slice, find by shape, origin on the connector, settle, check at the joint), the shape-only rule (never geometry, bounding box or delta), the turn sweep, the buckle turn and cuts from seats, with what worked and what failed.
 ---
 
 # Seat a part on its host by shape
@@ -47,6 +47,49 @@ family and it carries to the rest.
    BBoosty hands: median 48% -> 95%. Before blaming the sculpt, test the cut on the part it was cut from: it must
    land near 100%.
 
+## The stage 4 pattern: slice, find by shape, origin on the connector, settle (Josh, Nov 28 - Dec 1)
+
+This is how every hung part is placed now: pauldrons (notes 174), hands on the wrist adapter (notes 189), Power Arms
+on the shoulder spacer (notes 193). Shin pads, forearm armour, torsos and other hung parts follow it. Do the steps
+in this order.
+
+1. **Slice the mating surface with a Boolean.** Blender Boolean INTERSECT (Exact) of the part with a small cutter
+   shaped like the connector: the adapter's own outline as a prism for wrists (z -0.95..0.75), a cylinder about the
+   spacer axis for shoulders (r 6.5, x -0.6..3.0), the inner surface for pauldrons (faces looking at the dome's
+   centre and seeing it). Keep only the part's own faces (drop the cutter's caps). A **small** slice: it only has
+   to find the mating face and the turn. Never pick whole triangles by where their centre sits (ragged: it catches
+   hafts, pommels and sculpt). Josh: "do it as a boolean please so that its a clean shape".
+2. **Find it by shape** against Josh's placed examples: the same-sculpt pool first (every written part of that maker
+   is an example; slices cached), then the sweep below (find the joint, turn every 10°, the arm-pose rule only where
+   the shape can't choose). Near-round insides can't give their own spin: take the spin from Josh's seats.
+3. **Origin on the connector, before any turn.** Once the joint is found, put the part's origin on the connector
+   frame (wrist: on the found wrist, Z up its axis; pauldron: the shell's crown = Arm 2B R's Pad R frame), so a turn
+   is one Z rotation and every part of a kind shares one point and roll. Josh: "if you have found the wrist change
+   the origin before changing the rotation". Store the mesh as K · own (`kb_K`) so the writer reads it back
+   exactly; in the library, move the STL origin with `kb.origin` (`scaled=True` for parts with a `scale`).
+4. **Settle on the connector, keeping the turn.** Josh's ask: "I want them to be settled flat".
+   - Wrist: the end face (downward faces near the axis, the flat patch only, within 12°) tilted flat about its own
+     centre, repeated until it holds (`settle_flat`).
+   - Shoulder: the shoulder flat made flush with the spacer's arm seat (tilt about its centre) and slid to the
+     maker's depth (median of his written arms: Marta 0.32-0.37 mm, TN 0.29-0.38, BBoosty / CyberBrush ~0.2,
+     Mar Fil 0.0-0.2, Springles ~0.52).
+   - The settle only tilts and slides. It **never chooses the turn**: as a cost for finding the turn, "flush" was
+     13-50° off (What failed, below).
+   - When writing Josh's fixes, keep his turn and settle on write (`write_wrist_batches.py --settle-flat`).
+5. **Check at the joint,** not at the part's origin: centre (mm), tilt (°) and turn (°) separately (`wrist_err`).
+   Say the pass / fail numbers before the run and get Josh's OK (shoulders: centre <= 0.5 mm, axis <= 5°).
+   Final phase: everything may drop 1 mm together; don't chase it per part.
+
+## Shape only, never geometry (has slipped back several times)
+
+Parts of the same kind differ in their geometry (sculpt, chains, trim, triangle counts, file origin and turn), so
+**only the mating surface's shape is matched**. Never:
+- triangle counts, whole-mesh comparison, "what touches", sculpt detail;
+- the bounding box or its centre (it moves with chains and trim);
+- a delta: Josh's move added on top of another part's start pose (each maker's STL has its own origin and turn,
+  so the same move lands differently on every file; Nov 26);
+- the file's own turn for a round joint (Marta and Turtle Ninja arms were all turned wrong this way).
+
 ## What works
 
 1. **Same-shape transfer (best, use first).**
@@ -89,7 +132,9 @@ family and it carries to the rest.
 - A world-axis roll rule: it matches the shoulder's bounding box, not the pad.
 - A sphere fit of the shoulder plate: it locks on the bicep.
 - Pad-inside ICP with a no-penetration lift: Mar Fil pads sink into the arm by design.
-- "Flush" and even-gap costs: 13-50° off.
+- "Flush" and even-gap costs used to find the turn: 13-50° off. (Settling flush after the turn is found is right:
+  the stage 4 pattern, step 4.)
+- Whole-triangle picks as a cut (ragged; use a Boolean slice) and the bounding box / delta carry (Nov 26).
 - A shape-only coarse search: it picks the bicep.
 - The "biggest joint flat" as a turn landmark: it isn't stable across arms of the same shoulder (69-97°).
 - "Sticks out most" as the front of the legs: it picked the back on 7 of 21.
