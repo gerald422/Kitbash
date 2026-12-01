@@ -65,15 +65,19 @@ def own_to_adapter(kind, d):
     return C @ G.M4(d["fits"]["Hand R"])
 
 
-def examples(rng):
+def examples(rng, extra=None):
+    """Josh's written adapter seats; extra: {rel: Hand R fit} more placed hands (Dec 2: his old file's 50, notes 187)"""
     tags = wrist_tags(); ex = []
+    extra = extra or {}
     for rel, d in all_sidecars():
         kind = "arm" if d.get("category") == "Arms" else "hand"
         if kind == "arm":
             s = next((s for s in d.get("sockets") or [] if s["type"] == "Hand R"), None)
             if not s or not (s.get("props") or {}).get("kb_adapter"): continue
-        else:
-            if "wrist adapter seat" not in str((d.get("notes") or {}).get("Hand R", "")): continue
+        elif "wrist adapter seat" in str((d.get("notes") or {}).get("Hand R", "")): pass      # his written seat first
+        elif rel in extra:
+            d = dict(d, fits=dict(d.get("fits") or {}, **{"Hand R": extra[rel]}))
+        else: continue
         T = B.stl_tris(LIB, rel, B.sidecar(LIB, rel)); Mo = own_to_adapter(kind, d)
         Ta = T @ Mo[:3, :3].T + Mo[:3, 3]; cen = Ta.mean(1); r = np.linalg.norm(cen[:, :2], axis=1)
         e = dict(rel=rel, kind=kind, Mo=Mo, fitting=(tags.get(rel) or {}).get("fitting", "?"), T=T)
@@ -190,6 +194,51 @@ def place(e, bvh, wrist_t, sh=None, starts=None):
     return share, st, oth, M, info
 
 
+def place_from(e, bvh, Mi):
+    """as place, from a start where the target's adapter is already known (Mi: example own -> target own): the turn
+    sweep and the settle only"""
+    sw = turn_sweep(e, bvh, Mi); share, st, Mb = sw[0]
+    R, t, _ = G.icp(bvh, e["shape"][::2], Mb[:3, :3], Mb[:3, 3], iters=25, keep=0.9, lim=1.0)
+    M = np.eye(4); M[:3, :3], M[:3, 3] = R, t; s2 = _share(bvh, e["shape"][::2], M)
+    if s2 >= share: share = s2
+    else: M = Mb
+    oth = max([x[0] for x in sw[1:] if G.ang(x[2], M) > 60] or [0.0])
+    return share, st, oth, M, {}
+
+
+def quick_score(e, bvh, Mi, step=30):
+    """a cheap look: 12 turns about the adapter axis, short settle, best shape share"""
+    best_ = 0.0; P = e["shape"][::4]
+    for a in range(0, 360, step):
+        Rz = np.eye(4); Rz[:3, :3] = G.rot((0, 0, 1), a); Ma = Mi @ np.linalg.inv(e["Mo"]) @ Rz @ e["Mo"]
+        R, t, _ = G.icp(bvh, P, Ma[:3, :3], Ma[:3, 3], iters=10, keep=0.9, lim=1.0)
+        Mx = np.eye(4); Mx[:3, :3], Mx[:3, 3] = R, t; best_ = max(best_, _share(bvh, P, Mx))
+    return best_
+
+
+def best_hand(pool, bvh, wrist_t, starts, rel, skip=None, top=3):
+    """hands with many examples (Dec 2): find the stub once (full place, over the start grid, with the maker's first
+    example and with Chain Sword 1 R), then every example gets a cheap look from there; the best `top` (and the best two
+    of the maker) get the full turn sweep. A nearer example (same maker) wins unless another is 0.10 better."""
+    pool = [e for e in pool if e is not skip]
+    mk = [e for e in pool if maker(e["rel"]) == maker(rel)]
+    seeds = ([mk[0]] if mk else []) + [e for e in pool if e["rel"].endswith("Chain Sword 1 R")][:1]
+    got = []
+    for e in seeds:
+        r = place(e, bvh, wrist_t, None, starts); got.append((r, e))
+    (r0, e0) = max(got, key=lambda g: g[0][0]); At = r0[3] @ np.linalg.inv(e0["Mo"])     # the target's adapter (own)
+    q = sorted(((quick_score(e, bvh, At @ e["Mo"]), e) for e in pool if e not in [g[1] for g in got]), key=lambda x: -x[0])
+    pick = [e for _s, e in q[:top]] + [e for _s, e in q if maker(e["rel"]) == maker(rel)][:2]
+    for e in pick:
+        if e in [g[1] for g in got]: continue
+        got.append((place_from(e, bvh, At @ e["Mo"]), e))
+    got.sort(key=lambda g: -g[0][0])
+    kin = [g for g in got if maker(g[1]["rel"]) == maker(rel)]
+    if kin and kin[0] is not got[0] and got[0][0][0] < kin[0][0][0] + 0.10: got.remove(kin[0]); got.insert(0, kin[0])
+    (share, st, oth, M, info), e = got[0]
+    return dict(type=e["rel"], share=share, turn=st, turn_other=oth, second=got[1][0][0] if len(got) > 1 else 0.0, seat=seat_of(e, M))
+
+
 def seat_of(e, M):
     """the carried seat in the part's own coordinates: arm -> its Hand R socket; hand -> its Hand R fit"""
     if e["kind"] == "arm": return M @ np.linalg.inv(e["Mo"]) @ C          # socket = own <- adapter, turned by C
@@ -199,7 +248,7 @@ def seat_of(e, M):
 def maker(rel): return rel.split("/")[0].split(" - ")[0].split(" ")[0]
 
 
-def best(pool, fitting, bvh, wrist_t, skip=None, rel=None, sh=None):
+def best(pool, fitting, bvh, wrist_t, skip=None, rel=None, sh=None, starts=None):
     """hands: examples of the same wrist fitting first; arms (Nov 30 --val: a round wrist only says the turn within a
     maker's own sculpts, Mar Fil from Marta came out 125 deg off): the same maker's examples first, then the fitting's"""
     fit_ = [e for e in pool if e is not skip and e["fitting"] == fitting]
@@ -211,7 +260,7 @@ def best(pool, fitting, bvh, wrist_t, skip=None, rel=None, sh=None):
     for tier in tiers:                                  # stop at the first tier where one lands
         for e in tier:
             if e["rel"] in tried: continue
-            tried.add(e["rel"]); got.append((place(e, bvh, wrist_t, sh), e))
+            tried.add(e["rel"]); got.append((place(e, bvh, wrist_t, sh, starts), e))
         if got and first is None: first = max(got, key=lambda g: g[0][0])
         if got and max(g[0][0] for g in got) >= LAND: break
     if not got: return None
@@ -224,13 +273,14 @@ def best(pool, fitting, bvh, wrist_t, skip=None, rel=None, sh=None):
 
 def targets(kind):
     na = {l.split(" | ")[0].strip() for l in open(os.path.join(HERE, "not_arms.txt"), encoding="utf-8") if l.strip() and not l.startswith("#")}
+    nh = {l.split(" | ")[0].strip() for l in open(os.path.join(HERE, "not_hands.txt"), encoding="utf-8") if l.strip() and not l.startswith("#")}
     out = []
     for rel, d in all_sidecars():
         cat = d.get("category"); ex = d.get("exact") or []; fits = d.get("fits") or {}
         if kind == "arms" and cat == "Arms" and not d.get("noHand") and rel not in na:
             if "Shoulder R" in ex: out.append((rel, "R"))
             elif "Shoulder L" in ex: out.append((rel, "L"))
-        elif kind == "hands" and cat in HAND_CATS:
+        elif kind == "hands" and cat in HAND_CATS and rel not in nh:
             out.append((rel, "L" if ("Hand L" in fits and "Hand R" not in fits) else "R"))
     return out
 
@@ -261,7 +311,24 @@ def wrist_point(kind, d, T, side):
 
 def main(A):
     outdir = A[0]; os.makedirs(outdir, exist_ok=True); rng = np.random.default_rng(11)
-    pool = examples(rng); tags = wrist_tags()
+    if "--slab" in A:     # Josh (Nov 30): "move that up by 2 mm and do an intersect bool to get the cut": the hand's
+        # surface in the 2 mm over the adapter's footprint (its top face is z 0, radius 1.72 mm); no cap faces
+        CUTS["hand"] = dict(turn=(-0.1, 2.0, 1.8), shape=(-0.1, 2.0, 1.8))
+    extra = {}
+    if B.opt(A, "--extra"):
+        extra = {r["rel"]: r["seat"] for r in json.load(open(B.opt(A, "--extra"), encoding="utf-8")) if r.get("side", "R") == "R"}
+    pool = examples(rng, extra); tags = wrist_tags()
+    if "--val-hands" in A:          # each hand example predicted from the others, as a real run finds it (old wrist
+        part = [int(x) for x in B.opt(A, "--part", "0/1").split("/")]    # point + start grid)
+        hp = [e for e in pool if e["kind"] == "hand"]
+        for e in hp[part[0]::part[1]]:
+            d = B.sidecar(LIB, e["rel"]); w, how = wrist_point("hands", d, e["T"], "R")
+            if w is None: w = e["wrist"]
+            r = best_hand(hp, tri_bvh(e["T"]), w, start_grid(e["T"], w), e["rel"], skip=e)
+            o = G.off(r["seat"], seat_of(e, np.eye(4)))
+            print("VALH %-50s from %-46s shape %3.0f%% (other turn %3.0f%%)  off %5.2f mm %5.1f deg"
+                  % (os.path.basename(e["rel"])[:50], os.path.basename(r["type"])[:46], 100 * r["share"], 100 * r["turn_other"], *o), flush=True)
+        print("DONE val", flush=True)
     global POSE_TIE
     pose = "--pose" in A or "--pose-all" in A          # the arm-pose rule on round wrists (Josh, Nov 30)
     if "--pose-all" in A: POSE_TIE = 1.01               # test the rule alone: every turn counts as a tie
@@ -289,7 +356,11 @@ def main(A):
                 if pose and kind == "arms":
                     F = (d.get("fits") or {}).get("Shoulder " + side)
                     if F is not None: sh = np.linalg.inv(G.M4(F))[:3, 3] * (np.array([-1.0, 1, 1]) if side == "L" else 1)
-                r = best([e for e in pool if e["kind"] == ek], (tags.get(rel) or {}).get("fitting", "?"), tri_bvh(Tp), w, rel=rel, sh=sh)
+                st_ = start_grid(Tp, w) if kind == "hands" else None   # a hand's old wrist point can be 8 mm off its stub
+                if kind == "hands" and extra:
+                    r = best_hand([e for e in pool if e["kind"] == ek], tri_bvh(Tp), w, st_, rel)
+                else:
+                    r = best([e for e in pool if e["kind"] == ek], (tags.get(rel) or {}).get("fitting", "?"), tri_bvh(Tp), w, rel=rel, sh=sh, starts=st_)
                 res.append(dict(rel=rel, side=side, start=how, type=r["type"], share=round(r["share"], 3), turn=round(r["turn"], 3),
                                 turn_other=round(r["turn_other"], 3), second=round(r["second"], 3), seat=G.flat16(r["seat"]), sweep=60,
                                 **{k: r[k] for k in ("pose_from", "pose_off", "bend", "shape_best") if k in r}))
