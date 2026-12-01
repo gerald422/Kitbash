@@ -37,6 +37,7 @@ C = np.array([[-1.0, 0, 0, 0], [0, 0, -1, 0], [0, -1, 0, 0], [0, 0, 0, 1]])    #
 MX = np.diag([-1.0, 1, 1, 1])
 HAND_CATS = ("Melee", "Pistols", "Hands")
 CUTS = {"arm": dict(turn=(-4.0, 0.1, 5.0), shape=(-1.5, 0.1, 3.2)), "hand": dict(turn=(-0.1, 4.0, 5.0), shape=(-0.1, 1.5, 3.0))}
+LOCATE_CUTS = None     # Dec 2: hands are found with the larger cut (wrist stub + fist bottom) and turned with the 2 mm one
 
 
 def all_sidecars():
@@ -81,9 +82,11 @@ def examples(rng, extra=None):
         T = B.stl_tris(LIB, rel, B.sidecar(LIB, rel)); Mo = own_to_adapter(kind, d)
         Ta = T @ Mo[:3, :3].T + Mo[:3, 3]; cen = Ta.mean(1); r = np.linalg.norm(cen[:, :2], axis=1)
         e = dict(rel=rel, kind=kind, Mo=Mo, fitting=(tags.get(rel) or {}).get("fitting", "?"), T=T)
-        for cut, (z0, z1, rr) in CUTS[kind].items():
+        cuts = dict(CUTS[kind])
+        if kind == "hand" and LOCATE_CUTS: cuts.update({k + "L": v for k, v in LOCATE_CUTS.items()})
+        for cut, (z0, z1, rr) in cuts.items():
             sel = (cen[:, 2] >= z0) & (cen[:, 2] <= z1) & (r <= rr)
-            P = dense(Ta[sel], 3000 if cut == "turn" else 2000, rng)              # in the adapter frame
+            P = dense(Ta[sel], 3000 if cut.startswith("turn") else 2000, rng)     # in the adapter frame
             Mi = np.linalg.inv(Mo); e[cut] = P @ Mi[:3, :3].T + Mi[:3, 3]            # back in its own coordinates
         e["wrist"] = np.linalg.inv(Mo)[:3, 3]                                     # the adapter centre in its own coords
         F = (d.get("fits") or {}).get("Shoulder R")
@@ -152,6 +155,20 @@ def _wrap(a): return (a + 180.0) % 360.0 - 180.0
 
 
 POSE_TIE = 0.03          # turns within 3 points of the best fit as well: the shape can't choose, the arm's pose does
+
+
+def hand_starts(T, w):
+    """start points for a hand: around its old wrist point and around its round wrist flat (Dec 2: some old points
+    were at the wrong end of the weapon)"""
+    pts = start_grid(T, w)
+    try:
+        import wrist_flat_test as W
+        f = W.wrist(T)
+        if f is not None:
+            p = np.linalg.inv(np.asarray(W.frame(T, f), float))[:3, 3]
+            if np.linalg.norm(p - w) > 6: pts += start_grid(T, p, r=8.0)
+    except Exception: pass
+    return pts
 
 
 def start_grid(T, around, r=12.0, step=3.0):
@@ -225,8 +242,13 @@ def best_hand(pool, bvh, wrist_t, starts, rel, skip=None, top=3):
     seeds = ([mk[0]] if mk else []) + [e for e in pool if e["rel"].endswith("Chain Sword 1 R")][:1]
     got = []
     for e in seeds:
-        r = place(e, bvh, wrist_t, None, starts); got.append((r, e))
+        got.append((place(e, bvh, wrist_t, None, starts), e))                          # the small cut alone
+        if "turnL" in e:                                                                # or found with the larger cut
+            el = dict(e, turn=e["turnL"], shape=e["shapeL"])                            # (wrist stub + fist bottom), then
+            got.append((place_from(e, bvh, place(el, bvh, wrist_t, None, starts)[3]), e))   # turned with the small one
+    # Dec 2 cross-check: each way gets some right that the other misses; the better fit (shape share) is the right one
     (r0, e0) = max(got, key=lambda g: g[0][0]); At = r0[3] @ np.linalg.inv(e0["Mo"])     # the target's adapter (own)
+    got = [max((g for g in got if g[1] is e), key=lambda g: g[0][0]) for e in seeds]
     q = sorted(((quick_score(e, bvh, At @ e["Mo"]), e) for e in pool if e not in [g[1] for g in got]), key=lambda x: -x[0])
     pick = [e for _s, e in q[:top]] + [e for _s, e in q if maker(e["rel"]) == maker(rel)][:2]
     for e in pick:
@@ -313,6 +335,8 @@ def main(A):
     outdir = A[0]; os.makedirs(outdir, exist_ok=True); rng = np.random.default_rng(11)
     if "--slab" in A:     # Josh (Nov 30): "move that up by 2 mm and do an intersect bool to get the cut": the hand's
         # surface in the 2 mm over the adapter's footprint (its top face is z 0, radius 1.72 mm); no cap faces
+        global LOCATE_CUTS
+        LOCATE_CUTS = dict(CUTS["hand"])            # the larger cuts stay to find the wrist (Dec 2)
         CUTS["hand"] = dict(turn=(-0.1, 2.0, 1.8), shape=(-0.1, 2.0, 1.8))
     extra = {}
     if B.opt(A, "--extra"):
@@ -324,7 +348,7 @@ def main(A):
         for e in hp[part[0]::part[1]]:
             d = B.sidecar(LIB, e["rel"]); w, how = wrist_point("hands", d, e["T"], "R")
             if w is None: w = e["wrist"]
-            r = best_hand(hp, tri_bvh(e["T"]), w, start_grid(e["T"], w), e["rel"], skip=e)
+            r = best_hand(hp, tri_bvh(e["T"]), w, hand_starts(e["T"], w), e["rel"], skip=e)
             o = G.off(r["seat"], seat_of(e, np.eye(4)))
             print("VALH %-50s from %-46s shape %3.0f%% (other turn %3.0f%%)  off %5.2f mm %5.1f deg"
                   % (os.path.basename(e["rel"])[:50], os.path.basename(r["type"])[:46], 100 * r["share"], 100 * r["turn_other"], *o), flush=True)
@@ -356,7 +380,7 @@ def main(A):
                 if pose and kind == "arms":
                     F = (d.get("fits") or {}).get("Shoulder " + side)
                     if F is not None: sh = np.linalg.inv(G.M4(F))[:3, 3] * (np.array([-1.0, 1, 1]) if side == "L" else 1)
-                st_ = start_grid(Tp, w) if kind == "hands" else None   # a hand's old wrist point can be 8 mm off its stub
+                st_ = hand_starts(Tp, w) if kind == "hands" else None   # a hand's old wrist point can be 8 mm off its stub
                 if kind == "hands" and extra:
                     r = best_hand([e for e in pool if e["kind"] == ek], tri_bvh(Tp), w, st_, rel)
                 else:
