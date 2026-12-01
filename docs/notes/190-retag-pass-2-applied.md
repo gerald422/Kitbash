@@ -29,3 +29,10 @@ second pass for now as it's only retagging". Prompted by two-handed weapons and 
 Left / right: one clear mismatch (Marta Aug 2025 Crow Mummy Claws R has only a Hand L fit) and lists of parts whose
 sidecar carries both sides. Whole arms with weapons, lightning claws, power fists: no type decided (Josh). Not sure:
 creatures in hands, chest add-on plates, effects, Unsorted armour.
+
+## The held lines (Dec 1, evening)
+Josh went through the 23 in the Library section (Chrome; Opera GX, the Windows default, errors on the folder pick):
+dropped the Hellblaster pack and both orc-head palms (they stay as they are), set the power pack arms to
+Mechadendrites, kept the rest. 20 applied (backup `_backupsetype-2026-12-01 1837efore`): power fists -> Arms,
+Heavy Gurl figures -> Legs, the 2H Handles -> Hands, Aug 2025 power packs -> Wings. No fit he checked was dropped.
+`_retype.txt` is empty.

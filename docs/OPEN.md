@@ -19,11 +19,9 @@ is the record).
   Prepare refreshes the list (`_builder\cut_only.json`; `"on": false` + Prepare shows everything again).
 - **Shoulder Shields** (notes 181): Josh, Nov 29: "they will need their own position but it will be an offset from the
   pauldrons and torso". The type is on the pad joint for now; give it its own spot (an offset) when he comes back to it.
-- **Retags** (notes 179, 181, 190): 339 applied Dec 1 (both passes, Josh: "fine to accept suggestions in the first
-  and second pass"). 23 held in `_retype.txt` where the second pass disagrees (power fists, orc-head palms, 2H Handles,
-  Wings, Heavy Gurl figures, Hellblaster, power pack arms): his call. Report `_retype_pass2_report.md` also lists left /
-  right hands, whole arms / fists / claws (no type decided) and not-sure parts. Retyped parts need seating in their new
-  type's stage.
+- **Retags** (notes 179, 181, 190): all applied Dec 1 (359; `_retype.txt` empty). Still open from
+  `_retype_pass2_report.md`: left / right hand mismatches, whole arms / fists / claws (no type decided), not-sure parts.
+  Retyped parts need seating in their new type's stage.
 - **Springles arms** (notes 114): 14 arms in `arms.blend` have the shoulder flat 0.2-0.4 mm off the origin (use the
   measured flat? Josh not sure yet). The rest of Springles - Heresy (heads, backpacks, toppers, accessories, plate
   accessories, grenades) is still at 1.1: Josh will check each against Mar Fil before the 3% (by the median size,
