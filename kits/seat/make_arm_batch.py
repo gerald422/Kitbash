@@ -11,6 +11,9 @@
   shoulder on the spacer. No live mirror of the part (it would sit on the weapon's own left arm; the left spacer shows
   where that shoulder should land), and the head is faint. The write is the same: its Shoulder R fit; TIOW mirrors it
   for the left-handed version.
+  --seats SEATS.json: arms with no old fit (Dec 1, the Power Arms), each starting where kits/seat/shoulder_carry.py --run
+  seated it: its row's F (own -> the spacer's arm seat, as a right arm; side "L" = a left sculpt shown as its mirror
+  image, written as Shoulder L). The ARM_REL list is then ignored and not_arms.txt doesn't apply.
   BL = blender --background --factory-startup --python
 
 Each column is Torso 2 (locked, as written), the spacer on its Shoulder R socket (locked; the left side its mirror),
@@ -43,7 +46,11 @@ def main(A):
     T = np.eye(4)
     if "--shift" in A:
         k = A.index("--shift"); T[:3, 3] = [float(x) for x in A[k + 1].split(",")]; A = A[:k] + A[k + 2:]
+    seats = None
+    if "--seats" in A:
+        k = A.index("--seats"); seats = {r["rel"]: r for r in json.load(open(A[k + 1], encoding="utf-8")) if r.get("F")}; A = A[:k] + A[k + 2:]
     spec_out, blend_out, name, arms = A[0], A[1], A[2], A[3:]
+    if seats is not None: arms = list(seats)
     S_old_L = old(MT.T2, "socket", "Shoulder L")
     S2 = MT.sockets(MT.T2); S_old = old(MT.T2, "socket", "Shoulder R")
     now_2b = S2["Shoulder R"] @ G.M4(B.sidecar(MT.LIB, MT.ARM)["fits"]["Shoulder R"])
@@ -56,21 +63,27 @@ def main(A):
     objs += checks("ref", "REF ")
     skip = {l.split(" | ")[0].strip() for l in open(os.path.join(HERE, "not_arms.txt"), encoding="utf-8")
             if l.strip() and not l.startswith("#")}       # Josh: not arms, for the weapons stage (notes 151)
-    if two: skip = set()                            # two-armed: not_arms.txt holds exactly these (notes 167)
+    if two or seats is not None: skip = set()                            # two-armed: not_arms.txt holds exactly these (notes 167)
     for r in [r for r in arms if r in skip]: log.append("%-34s left out: not an arm (not_arms.txt), for the weapons stage" % os.path.basename(r))
     arms = [r for r in arms if r not in skip]
     for k, rel in enumerate(arms, 1):
         tid = "a%d" % k; short = os.path.basename(rel).replace("MarFil ", ""); sc = B.sidecar(MT.LIB, rel)
+        if seats is not None: left = seats[rel]["side"] == "L"
         at = np.eye(4); at[:3, 3] = [MT.GAP * (k % MT.PER_ROW), 0, -MT.ROW_GAP * (k // MT.PER_ROW)]
-        F_old = (sc.get("fits") or {}).get("Shoulder L" if left else "Shoulder R")
+        F_old = (sc.get("fits") or {}).get("Shoulder L" if left else "Shoulder R") if seats is None else seats[rel]["F"]
         wrong = left and F_old is None and "Shoulder R" in (sc.get("fits") or {})   # a left sculpt filed with a right fit
         if wrong: F_old = sc["fits"]["Shoulder R"]                                     # (Josh, Nov 25: TN Mk10 fists; notes 154)
         if F_old is None: log.append("%-34s left out: no old %s fit to start from" % (short, "Shoulder L" if left else "Shoulder R")); continue
-        if wrong: was = S_old @ G.M4(F_old)      # its mirror image at the seat its wrong right fit gave the sculpt
+        if seats is not None: was = None
+        elif wrong: was = S_old @ G.M4(F_old)      # its mirror image at the seat its wrong right fit gave the sculpt
         else: was = (B.MX @ S_old_L @ G.M4(F_old) @ B.MX) if left else S_old @ G.M4(F_old)   # left: the mirror of its old left seat
-        start = T @ delta @ was                    # T: Josh's repeated move (--shift), in Torso 2's own axes
-        log.append("%-34s starts %.2f mm %.1f deg from its old seat%s" % (short, *G.off(start, was),
-                   "; mirrored in %s" % B._mirror_variant(sc)["name"] if B._mirror_variant(sc) else ""))
+        if seats is not None:                      # found by shape and settled on the spacer (shoulder_carry.py)
+            start = T @ S2["Shoulder R"] @ G.M4(F_old); r_ = seats[rel]
+            log.append("%-34s by shape (%s), slice share %.2f, settled %.1f deg%s" % (short, os.path.basename(r_.get("example", "")), r_["share"], r_.get("settle_deg") or 0, ", as its mirror image" if left else ""))
+        else:
+            start = T @ delta @ was                    # T: Josh's repeated move (--shift), in Torso 2's own axes
+            log.append("%-34s starts %.2f mm %.1f deg from its old seat%s" % (short, *G.off(start, was),
+                       "; mirrored in %s" % B._mirror_variant(sc)["name"] if B._mirror_variant(sc) else ""))
         objs += [{"id": tid, "role": "host", "name": "Torso 2 for " + short, "rel": MT.T2, "pose": {"place": True}, "at": list(at[:3, 3])},
                  {"id": tid + "_spacer", "role": "check", "name": short + " Spacer", "connector": {"kind": "spacer", "from": "arms", "obj": "Springles Spacer"},
                   "parent": tid, "on": "Shoulder R", "mirror": True, "pose": {"at_pivot": True, "shift_from": [MT.T2, "Shoulder R"]}},
@@ -83,6 +96,9 @@ def main(A):
             if wrong: objs[-1]["write"]["drop"] = "Shoulder R"; log.append("%-34s a left sculpt with a right fit: starts at that seat, mirrored; the right fit is dropped on the write" % short)
             objs[-1]["note"] = "the left sculpt's mirror image, at the mirror of its old left seat; set its depth on the spacer and its turn (the sculpt itself shows on the left)"
         if left and wrong: objs[-1]["note"] = "a left sculpt that was filed with a right fit: its mirror image, at that old seat; set its depth and turn"
+        if seats is not None:
+            objs[-1]["note"] = ("found by the shape of its shoulder and settled flat on the spacer at the maker's depth; set its turn (and depth if needed)"
+                                + (" - a left sculpt shown as its mirror image (the sculpt shows on the left)" if left else ""))
         if T[:3, 3].any(): objs[-1]["note"] += "; your repeated move (%.2f, %.2f, %.2f mm) is already on it" % tuple(T[:3, 3])
         if two:
             objs[-1]["mirror"] = False
