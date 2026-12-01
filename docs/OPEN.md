@@ -6,6 +6,7 @@ Nov 16 is in `docs/archive/` (history, not to be followed). When an item is done
 is the record).
 
 ## Waiting on Josh
+- **Fit audit (Dec 1, notes 194):** `docs/audit/fit-audit.md`. Geometry check pass / fail to agree (Pad R by shape first); the 152 no-fit parts in finished types (Dec 1 retags, Power Arms batch files) to seat.
 - **Wrist batches (Nov 30, notes 185):** 14 arm + 17 hand files in `~\Desktop\mar fil connectors\wrist batches\` to check and move (delete what isn't a plain arm / hand); then `write_wrist_batches.py`. Decide: drop the old hand-rule Hand L fits on 367 right hand parts so TIOW mirrors them (`--drop-old-left`)? Shields need one example on the adapter. 23 held items (helmets, grenades, mags) have no wrist to start from.
 
 - **For the plan** (`docs/PLAN.md`, "What Josh provides"): the Springles spacer, one arm per pattern and the wrist
