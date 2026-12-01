@@ -80,7 +80,7 @@ KITS = {
     "Turtle Ninja - Tacticus\\Mk10 Leg (Update 1)": "Mk10 Legs",
 }
 # the part-type folder's word, for a file whose name doesn't say what it is
-TYPE_WORD = {"Arms": "Arm", "Legs": "Legs", "Heads": "Head", "Chests": "Torso", "Melee": "Melee", "Pistols": "Pistol",
+TYPE_WORD = {"Arms": "Arm", "Power Arms": "Arm", "Legs": "Legs", "Heads": "Head", "Chests": "Torso", "Melee": "Melee", "Pistols": "Pistol",
              "Shoulder Pads": "Shoulder Pad", "Shoulder Shields": "Shoulder Shield", "Weapon Heads": "Weapon Head","Knee Pads": "Shin Pad", "Two-Handed Guns": "Gun", "Two-Handed Melee": "Melee",
              "Two-Handed Held": "Gun", "Hand-less Weapons": "Weapon", "Accessories": "Accessory", "Loincloths": "Loincloth", "Backpacks": "Backpack",
              "Jump Packs": "Jump Pack", "Shields": "Shield", "Hands": "Hand", "Heavy Weapons": "Heavy Weapon",

@@ -73,7 +73,7 @@
 bl_info = {
     "name": "TIOW Inbox",
     "author": "Josh",
-    "version": (1, 17, 13),
+    "version": (1, 17, 14),
     "blender": (5, 1, 0),
     "location": "View3D > Sidebar > Sockets > TIOW Inbox",
     "description": "Imports STLs sent from TIOW-FTRP (Send to Blender) into "
@@ -589,6 +589,7 @@ BIKE = ["Bike Front", "Front Wing", "Front Wheel", "Rear Wheel", "Exhaust R", "E
         "Handle R", "Handle L", "Bike Guns"]
 DEFAULT_JOINTS = {
     "Arms": {"socket": "Shoulder", "sided": True, "mirror": True},
+    "Power Arms": {"socket": "Shoulder", "sided": True, "mirror": True},
     "Two-Handed Guns": {"socket": "Shoulder", "sided": True, "mirror": True, "spans": ["Shoulder L"]},
     "Two-Handed Melee": {"socket": "Shoulder", "sided": True, "mirror": True, "spans": ["Shoulder L"]},
     "Two-Handed Held": {"socket": "Hand R"},

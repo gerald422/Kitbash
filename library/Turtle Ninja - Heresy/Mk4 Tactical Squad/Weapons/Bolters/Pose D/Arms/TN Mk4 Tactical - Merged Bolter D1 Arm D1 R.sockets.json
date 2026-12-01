@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "part": "Mk4_Merged_Bolter_D_1_R_Arm_D_1",
- "category": "Arms",
+ "category": "Power Arms",
  "sockets": [
   {
    "type": "Pad R",
@@ -78,7 +78,9 @@
   ]
  },
  "notes": {
-  "Shoulder R": "Josh's fix in batch '03 Stage 3 - Turtle Ninja right arms 2 (2026-11-25)' (kits/seat/batch.py write, 2026-11-25)"
+  "Shoulder R": "Josh's fix in batch '03 Stage 3 - Turtle Ninja right arms 2 (2026-11-25)' (kits/seat/batch.py write, 2026-11-25)",
+  "Retyped": "Arms -> Power Arms on 2026-12-01 (Squad Builder Library section)",
+  "Hand": "Power Arms: weapon, fist or claw built in, no wrist (Josh, Dec 1)"
  },
  "original": {
   "name": "Mk4_Merged_Bolter_D_1_R_Arm_D_1",
@@ -87,5 +89,6 @@
  },
  "exact": [
   "Shoulder R"
- ]
+ ],
+ "noHand": true
 }

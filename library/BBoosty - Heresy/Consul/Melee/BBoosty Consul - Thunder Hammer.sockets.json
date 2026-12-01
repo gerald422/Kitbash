@@ -1,48 +1,12 @@
 {
  "schemaVersion": 1,
  "part": "ThunderHammer",
- "category": "Melee",
- "fits": {
-  "Hand R": [
-   -0.67576,
-   0.581375,
-   0.453157,
-   -19.124793,
-   -0.447074,
-   -0.812043,
-   0.375116,
-   -40.418739,
-   0.586066,
-   0.050893,
-   0.808664,
-   -3.606695,
-   0.0,
-   0.0,
-   0.0,
-   1.0
-  ],
-  "Hand L": [
-   -0.67576,
-   0.581375,
-   0.453157,
-   -19.124793,
-   -0.447074,
-   -0.812043,
-   0.375116,
-   -40.418739,
-   0.586066,
-   0.050893,
-   0.808664,
-   -3.606695,
-   0.0,
-   0.0,
-   0.0,
-   1.0
-  ]
- },
+ "category": "Power Arms",
+ "fits": {},
  "notes": {
-  "Hand": "the hand in it matches BBoosty Bionic_Hand_Fist (q90 0.48 mm): its wrist ball in the wrist socket, the weapon's far end to the torso's up+forward",
-  "Scale": "x1.1 on 2026-11-25 (heresy scale, Josh): mesh scaled on import; every socket's, fit's, offHand's and pivot's move scaled with it, so each joint keeps its place on the mesh"
+  "Hand": "Power Arms: weapon, fist or claw built in, no wrist (Josh, Dec 1)",
+  "Scale": "x1.1 on 2026-11-25 (heresy scale, Josh): mesh scaled on import; every socket's, fit's, offHand's and pivot's move scaled with it, so each joint keeps its place on the mesh",
+  "Retyped": "Melee -> Power Arms on 2026-12-01 (Squad Builder Library section); dropped Hand R, Hand L"
  },
  "sockets": [],
  "original": {
@@ -50,5 +14,6 @@
   "folder": "Melee",
   "path": "BBoosty - Heresy\\Consul\\Melee\\ThunderHammer.stl"
  },
- "scale": 1.1
+ "scale": 1.1,
+ "noHand": true
 }

@@ -23,6 +23,10 @@
       "arms",
       "arm"
     ],
+    "Power Arms": [
+      "power arms",
+      "power arm"
+    ],
     "Heads": [
       "heads",
       "head",
@@ -245,6 +249,11 @@
   ],
   "joints": {
     "Arms": {
+      "socket": "Shoulder",
+      "sided": true,
+      "mirror": true
+    },
+    "Power Arms": {
       "socket": "Shoulder",
       "sided": true,
       "mirror": true

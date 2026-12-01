@@ -2676,6 +2676,7 @@ header h1 { font: 700 18px var(--font-head); letter-spacing: .02em; margin: 0 8p
   var JOINTS = {
     // mirror: a part fitted for one side only goes on the other as its mirror image (Josh, Nov 15: right parts, mirrored)
     "Arms": {socket: "Shoulder", sided: true, mirror: true},
+    "Power Arms": {socket: "Shoulder", sided: true, mirror: true},   // arms with the weapon, fist or claw built in: no wrist (Dec 1)
     "Two-Handed Guns": {socket: "Shoulder", sided: true, mirror: true, spans: ["Shoulder L"]},
     "Two-Handed Melee": {socket: "Shoulder", sided: true, mirror: true, spans: ["Shoulder L"]},
     "Heavy Weapons": {socket: "Shoulder", sided: true, mirror: true, spans: ["Shoulder L"]},
@@ -2712,7 +2713,7 @@ header h1 { font: 700 18px var(--font-head); letter-spacing: .02em; margin: 0 8p
     {key: "base", label: "Base", types: ["Bases"], slots: [{k: "base", host: "legs", sock: "Base"}]},
     {key: "legs", label: "Legs", types: ["Legs"], slots: [{k: "legs"}]},
     {key: "torso", label: "Torso", types: ["Chests"], slots: [{k: "torso"}]},
-    {key: "arms", label: "Arms", types: ["Arms", "Two-Handed Guns", "Two-Handed Melee", "Heavy Weapons"],
+    {key: "arms", label: "Arms", types: ["Arms", "Power Arms", "Two-Handed Guns", "Two-Handed Melee", "Heavy Weapons"],
       slots: [{k: "armR", side: "R", host: "torso", sock: "Shoulder R"}, {k: "armL", side: "L", host: "torso", sock: "Shoulder L"},
               {k: "arm2", tab: "Two-handed", lab: "2H", host: "torso", sock: "Shoulder R"}]},
     {key: "head", label: "Head", types: ["Heads"], slots: [{k: "head", host: "torso", sock: "Neck"}]},

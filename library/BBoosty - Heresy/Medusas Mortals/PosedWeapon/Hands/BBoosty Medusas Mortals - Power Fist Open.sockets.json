@@ -1,13 +1,14 @@
 {
  "schemaVersion": 1,
  "part": "PowerFist_Open",
- "category": "Arms",
+ "category": "Power Arms",
  "sockets": [],
  "fits": {},
  "notes": {
   "category": "filed without a fit so it is not missed (Nov 6, Josh): type from the file name; no fit yet",
   "Scale": "x1.1 on 2026-11-25 (heresy scale, Josh): mesh scaled on import; every socket's, fit's, offHand's and pivot's move scaled with it, so each joint keeps its place on the mesh",
-  "Retyped": "Hands -> Arms on 2026-12-01 (Squad Builder Library section); dropped Hand R"
+  "Retyped": "Arms -> Power Arms on 2026-12-01 (Squad Builder Library section)",
+  "Hand": "Power Arms: weapon, fist or claw built in, no wrist (Josh, Dec 1)"
  },
  "original": {
   "name": "PowerFist_Open",
@@ -15,5 +16,6 @@
   "path": "BBoosty - Heresy\\Medusas Mortals\\PosedWeapon\\Hands\\PowerFist_Open.stl"
  },
  "ruled": {},
- "scale": 1.1
+ "scale": 1.1,
+ "noHand": true
 }

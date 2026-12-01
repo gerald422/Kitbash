@@ -40,7 +40,7 @@ import tiow_inbox as T        # noqa: E402
 prefs = T.get_prefs()
 prefs.listening = False       # don't pick up TIOW requests while this runs
 HANDS = {c for c, s in T.DEFAULT_JOINTS.items() if s.get("socket") == "Hand" and s.get("sided")}
-WANT = {"Arms", "Legs"} | HANDS
+WANT = {"Arms", "Power Arms", "Legs"} | HANDS
 
 done_path = os.path.join(LIB, "_builder", "anchors_done.txt")
 os.makedirs(os.path.dirname(done_path), exist_ok=True)

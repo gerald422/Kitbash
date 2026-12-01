@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "part": "patternS slung arm+hand",
- "category": "Arms",
+ "category": "Power Arms",
  "scale": 1.133,
  "noPad": false,
  "sockets": [
@@ -81,9 +81,10 @@
  },
  "notes": {
   "Shoulder": "heresy scale (Josh's working file); shoulder disc centre on Josh's HeresyArms_r point, file axes",
-  "Hand": "hand built in",
+  "Hand": "Power Arms: weapon, fist or claw built in, no wrist (Josh, Dec 1)",
   "Scale": "x1.03 on Nov 18 (Josh: about an outstretched Mar Fil Assault arm's length); sockets and fits moved with it",
-  "Shoulder R": "Josh's fix in batch '03 Stage 3 - Springles pattern S right arms (2026-11-25)' (kits/seat/batch.py write, 2026-11-25)"
+  "Shoulder R": "Josh's fix in batch '03 Stage 3 - Springles pattern S right arms (2026-11-25)' (kits/seat/batch.py write, 2026-11-25)",
+  "Retyped": "Arms -> Power Arms on 2026-12-01 (Squad Builder Library section)"
  },
  "original": {
   "name": "patternS slung arm+hand",
@@ -92,5 +93,6 @@
  },
  "exact": [
   "Shoulder R"
- ]
+ ],
+ "noHand": true
 }

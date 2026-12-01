@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "part": "7-Arm-L",
- "category": "Arms",
+ "category": "Power Arms",
  "sockets": [
   {
    "type": "Pad L",
@@ -79,7 +79,9 @@
  },
  "notes": {
   "category": "filed without a fit so it is not missed (Nov 6, Josh): type from the file name; no fit yet",
-  "Shoulder L": "Josh's fix in batch '03 Stage 3 - Mar Fil other left arms (2026-11-25)' (kits/seat/batch.py write, 2026-11-25); fixed as its mirror image on Shoulder R"
+  "Shoulder L": "Josh's fix in batch '03 Stage 3 - Mar Fil other left arms (2026-11-25)' (kits/seat/batch.py write, 2026-11-25); fixed as its mirror image on Shoulder R",
+  "Retyped": "Arms -> Power Arms on 2026-12-01 (Squad Builder Library section)",
+  "Hand": "Power Arms: weapon, fist or claw built in, no wrist (Josh, Dec 1)"
  },
  "original": {
   "name": "7-Arm-L",
@@ -110,5 +112,6 @@
  },
  "exact": [
   "Shoulder L"
- ]
+ ],
+ "noHand": true
 }

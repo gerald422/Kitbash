@@ -1,48 +1,12 @@
 {
  "schemaVersion": 1,
  "part": "PowerAxe",
- "category": "Melee",
- "fits": {
-  "Hand R": [
-   0.976471,
-   -0.11093,
-   0.184931,
-   -60.37035,
-   0.060697,
-   -0.681506,
-   -0.729291,
-   1.591121,
-   0.206932,
-   0.723356,
-   -0.658738,
-   30.062351,
-   0.0,
-   0.0,
-   0.0,
-   1.0
-  ],
-  "Hand L": [
-   0.976471,
-   -0.11093,
-   0.184931,
-   -60.37035,
-   0.060697,
-   -0.681506,
-   -0.729291,
-   1.591121,
-   0.206932,
-   0.723356,
-   -0.658738,
-   30.062351,
-   0.0,
-   0.0,
-   0.0,
-   1.0
-  ]
- },
+ "category": "Power Arms",
+ "fits": {},
  "notes": {
-  "Hand": "the hand in it matches BBoosty Hand_Fist (q90 0.50 mm): its wrist ball in the wrist socket, the weapon's far end to the torso's up+forward",
-  "Scale": "x1.1 on 2026-11-25 (heresy scale, Josh): mesh scaled on import; every socket's, fit's, offHand's and pivot's move scaled with it, so each joint keeps its place on the mesh"
+  "Hand": "Power Arms: weapon, fist or claw built in, no wrist (Josh, Dec 1)",
+  "Scale": "x1.1 on 2026-11-25 (heresy scale, Josh): mesh scaled on import; every socket's, fit's, offHand's and pivot's move scaled with it, so each joint keeps its place on the mesh",
+  "Retyped": "Melee -> Power Arms on 2026-12-01 (Squad Builder Library section); dropped Hand R, Hand L"
  },
  "sockets": [],
  "original": {
@@ -50,5 +14,6 @@
   "folder": "Melee",
   "path": "BBoosty - Heresy\\IronFather\\Melee\\PowerAxe.stl"
  },
- "scale": 1.1
+ "scale": 1.1,
+ "noHand": true
 }

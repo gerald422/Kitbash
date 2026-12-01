@@ -1,35 +1,8 @@
 {
  "schemaVersion": 1,
  "part": "Mk4_Lightning_Powerfist_A",
- "category": "Arms",
+ "category": "Power Arms",
  "sockets": [
-  {
-   "type": "Hand R",
-   "name": "Mk4_Lightning_Powerfist_A_socket_Hand R",
-   "matrix": [
-    -0.281053,
-    -0.069187,
-    0.957195,
-    7.564423,
-    0.773179,
-    0.574522,
-    0.268549,
-    11.006693,
-    -0.56851,
-    0.81556,
-    -0.107978,
-    12.545101,
-    0.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "display_type": "ARROWS",
-   "display_size": 3.0,
-   "props": {
-    "tiow_from": "where the lightning claws sit on this arm in Turtle Ninja's merged claw arm"
-   }
-  },
   {
    "type": "Pad R",
    "name": "Mk4_Lightning_Powerfist_A_socket_Pad R",
@@ -107,9 +80,12 @@
   "path": "Turtle Ninja - Heresy\\Mk4 Tactical Squad\\Weapons\\Single Arm\\Arms\\Mk4_Lightning_Powerfist_A.stl"
  },
  "notes": {
-  "Shoulder R": "Josh's fix in batch '03 Stage 3 - Turtle Ninja right arms 2 (2026-11-25)' (kits/seat/batch.py write, 2026-11-25)"
+  "Shoulder R": "Josh's fix in batch '03 Stage 3 - Turtle Ninja right arms 2 (2026-11-25)' (kits/seat/batch.py write, 2026-11-25)",
+  "Retyped": "Arms -> Power Arms on 2026-12-01 (Squad Builder Library section)",
+  "Hand": "Power Arms: weapon, fist or claw built in, no wrist (Josh, Dec 1)"
  },
  "exact": [
   "Shoulder R"
- ]
+ ],
+ "noHand": true
 }

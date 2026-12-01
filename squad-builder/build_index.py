@@ -127,7 +127,7 @@ def flat16(m):
 
 
 # the fit a part needs for its step in the builder (first word of the fit's name; any side)
-SLOT_FITS = {"Legs": ("Waist", "Flat Waist"), "Arms": ("Shoulder",), "Two-Handed Guns": ("Shoulder",),
+SLOT_FITS = {"Legs": ("Waist", "Flat Waist"), "Arms": ("Shoulder",), "Power Arms": ("Shoulder",), "Two-Handed Guns": ("Shoulder",),
              "Two-Handed Melee": ("Shoulder",), "Heavy Weapons": ("Shoulder",), "Heads": ("Neck",),
              "Backpacks": ("Back",), "Jump Packs": ("Back",), "Shoulder Pads": ("Pad",), "Knee Pads": ("Shin",),
              "Pistols": ("Hand",), "Melee": ("Hand",), "Shields": ("Hand",), "Hands": ("Hand",),

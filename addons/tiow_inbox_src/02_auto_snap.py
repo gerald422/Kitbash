@@ -48,6 +48,7 @@ BIKE = ["Bike Front", "Front Wing", "Front Wheel", "Rear Wheel", "Exhaust R", "E
         "Handle R", "Handle L", "Bike Guns"]
 DEFAULT_JOINTS = {
     "Arms": {"socket": "Shoulder", "sided": True, "mirror": True},
+    "Power Arms": {"socket": "Shoulder", "sided": True, "mirror": True},
     "Two-Handed Guns": {"socket": "Shoulder", "sided": True, "mirror": True, "spans": ["Shoulder L"]},
     "Two-Handed Melee": {"socket": "Shoulder", "sided": True, "mirror": True, "spans": ["Shoulder L"]},
     "Two-Handed Held": {"socket": "Hand R"},
