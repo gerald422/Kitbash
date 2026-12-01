@@ -36,3 +36,8 @@ the wrist change the origin before changing the rotation"; "put an outline of th
 origin` (01-05 Marta 204, 06 BBoosty / Bits, 07-09 Bits / Springles / Turtle Ninja, 10 Turtle Ninja, 11-12 the 15
 Springles whole-part). 7 Marta loose bits have no wrist (skulls, orc, stick, accessorize, alien). Mar Fil stays on
 its carried files (notes 188). Nothing written yet.
+
+## Folder (Dec 1, Josh: "a file tidy up ... so i can be clear on the bits im checking")
+`~\Desktop\mar fil connectors\wrist batches\`: `1 Hands to check` (wrist origin 01-12, carried Mar Fil 01-06, from
+your old file, plus `_what to check` notes), `2 Arms - later` (arm d files), `3 Old - not to check` (his BBoosty cut,
+01c he edited, 01d). The .blend1 backups of the builds went to the Recycle Bin.
