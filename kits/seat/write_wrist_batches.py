@@ -39,6 +39,8 @@ def main(A):
             if "kb_part" not in o or o.type != 'MESH': continue
             rel, side, kind = o["kb_part"], o["kb_side"], o["kb_kind"]
             if rel in na: W_.append("%-50s on not_arms / not_hands.txt (a weapon, not an arm or hand): NOT written" % os.path.basename(rel)[:50]); continue
+            cat = B.sidecar(LIB, rel).get("category")       # Dec 1: retagged since the file was built (two-handed etc.)
+            if kind == "hands" and cat not in ("Melee", "Pistols", "Hands"): W_.append("%-50s now %s, not a hand: NOT written" % (os.path.basename(rel)[:50], cat)); continue
             off = np.eye(4); off[:3, 3] = list(o.get("kb_cell", (0, 0, 0))); mw = np.array(o.matrix_world)
             if abs(np.linalg.det(mw[:3, :3]) - 1) > 1e-3: W_.append("%-50s scaled or mirrored in the file: NOT written" % o.name); continue
             mv = G.off(mw, G.M4(o["kb_seated"]))

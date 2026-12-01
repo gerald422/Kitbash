@@ -43,7 +43,7 @@ def keeps(fit, typ, jt):
     """does a fit belong to a part of this type (its socket, either side, or a span)"""
     j = jt.get(typ)
     if not j: return False
-    socks = [j.get("socket")] + list(j.get("spans") or [])
+    s0 = j.get("socket"); socks = (list(s0) if isinstance(s0, list) else [s0]) + list(j.get("spans") or [])   # Bike Parts, Legs, Accessories ... take several
     return any(s and (fit == s or fit.startswith(s + " ")) for s in socks)
 
 
