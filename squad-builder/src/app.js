@@ -174,6 +174,8 @@
       S.index = idx; S.parts = idx.parts; S.types = idx.types || {}; S.byId = {};
       if (idx.joints) Object.keys(idx.joints).forEach(function (k) { if (JOINTS[k] && idx.joints[k] && typeof idx.joints[k] === "object") Object.assign(JOINTS[k], idx.joints[k]); });
       S.parts.forEach(function (p) { S.byId[p.id] = p; norm(p); (p.variants || []).forEach(norm); p.pv = stampOf(p); });
+      S.conn = {};               // the printed connectors (spacer, pauldron guide): drawn where a socket's "conn" says, never picked
+      (idx.connectors || []).forEach(function (c) { S.byId[c.id] = c; S.conn[c.kind] = c; });
       return readBytes("_hidden.txt").then(function (b) { readHide(new TextDecoder().decode(b)); }, function () { readHide(""); });
     }).then(function () {
       return readBytes(BDIR() + CORR).then(function (b) { replayCorrections(new TextDecoder().decode(b)); }, function () {});
@@ -235,7 +237,11 @@
   function plainMirror(d) {
     var o = {fits: {}, sockets: [], upright: d.upright};
     Object.keys(d.fits || {}).forEach(function (k) { o.fits[swapSide(k)] = flat(conj(d.fits[k])); });
-    (d.sockets || []).forEach(function (s) { o.sockets.push({t: swapSide(s.t), m: flat(conj(s.m))}); });
+    (d.sockets || []).forEach(function (s) {
+      var q = {t: swapSide(s.t), m: flat(conj(s.m))};
+      if (s.conn) q.conn = s.conn.map(function (c) { return {k: c.k, m: flat(conj(c.m))}; });
+      o.sockets.push(q);
+    });
     return o;
   }
   /* {data, v, mirror, align, name} for this part in this slot, or null if it can't go there */
@@ -353,6 +359,22 @@
   }
   function seat(inst, sockW, tname, host) {   // where the part's fit hangs from (the socket with its gap): Adjust works in this frame
     inst.Sw = sockW.clone().multiply(T(0, 0, (S.types[tname] || {}).gap || 0)); inst.asock = tname; inst.host = host || null;
+  }
+  /* The printed connectors on a host's socket (Dec 1, Josh: "the arm adaptor doesnt seem to be being placed on the
+     arm"): the shoulder spacer on a torso's Shoulder R / L, the pauldron guide on an arm's Pad R / L. Each socket's
+     "conn" gives its own -> socket; a left socket's is the mirror image (the same rule TIOW Inbox uses). Shown with the
+     part that sits on it; TIOW Inbox brings them in Blender itself, so they aren't sent. */
+  function bringConnectors(out, host, sock, k, inst) {
+    if (!host || !host.W || !inst.W) return;
+    var e = (host.as.data.sockets || []).filter(function (q) { return q.t === sock; })[0];
+    ((e && e.conn) || []).forEach(function (c, j) {
+      var part = (S.conn || {})[c.k];
+      if (!part) return;
+      var left = / L$/.test(sock);
+      out.push({slot: "conn:" + k + ":" + sock + ":" + j, part: part, conn: true,
+        as: {data: part, v: null, mirror: left, align: left ? MX.clone() : null, name: part.name, pid: part.id},
+        W: host.W.clone().multiply(M4(e.m)).multiply(M4(c.m)), note: part.name.toLowerCase() + ", brought by the " + (STEPS[SLOT[k].step].label.toLowerCase())});
+    });
   }
   function natural(a, b) {
     var x = a.toLowerCase().split(/(\d+)/), y = b.toLowerCase().split(/(\d+)/);
@@ -504,6 +526,8 @@
         }
         inst.W = onto(hs, as, sock);
         if (!inst.W) dropOn(inst, hs, as, sock);
+        bringConnectors(out, host, sock, k, inst);
+        if (spec(p).spans) bringConnectors(out, host, swapSide(sock), k, inst);    // a two-armed piece sits on both spacers
         seat(inst, hs, sock, by["mount" + (sl.side || "")] && via ? by["mount" + (sl.side || "")] : host);
         if (!inst.nofit && k === "base" && (as.data.exact || []).indexOf("Base") < 0) {   // rise to meet the feet, as the inbox does (not once corrected by hand)
           var rise = baseRise(host, inst, hs);
@@ -554,6 +578,7 @@
     part: new THREE.MeshStandardMaterial({color: 0xb9bcb6, roughness: 0.75, metalness: 0.05, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1}),
     cur: new THREE.MeshStandardMaterial({color: 0xd6cdb8, roughness: 0.7, metalness: 0.05, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1}),
     edge: new THREE.LineBasicMaterial({color: 0x23262a, transparent: true, opacity: 0.55}),
+    conn: new THREE.MeshStandardMaterial({color: 0x9a6fd6, roughness: 0.6, metalness: 0.05, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1}),   // printed connectors: purple
     ghost: new THREE.MeshBasicMaterial({color: 0x5fb4ff, transparent: true, opacity: 0.18, depthWrite: false}),
     gedge: new THREE.LineBasicMaterial({color: 0x5fb4ff, transparent: true, opacity: 0.95, depthTest: false})
   };
@@ -585,7 +610,7 @@
     if (!g) { geometry(inst.part.id).then(function (gg) { if (gg) redraw(); }); return null; }   // no preview: draw nothing, don't loop
     var M = inst.W.clone(); if (inst.as.align) M.multiply(inst.as.align);
     var obj = new THREE.Group();
-    var m = new THREE.Mesh(g.g, ghost ? MAT.ghost : current ? MAT.cur : MAT.part);
+    var m = new THREE.Mesh(g.g, ghost ? MAT.ghost : inst.conn ? MAT.conn : current ? MAT.cur : MAT.part);
     var e = new THREE.LineSegments(g.e, ghost ? MAT.gedge : MAT.edge);
     if (ghost) { m.renderOrder = 2; e.renderOrder = 3; }
     [m, e].forEach(function (o) { o.matrixAutoUpdate = false; o.matrix.copy(M); obj.add(o); });

@@ -73,7 +73,7 @@
 bl_info = {
     "name": "TIOW Inbox",
     "author": "Josh",
-    "version": (1, 17, 14),
+    "version": (1, 17, 15),
     "blender": (5, 1, 0),
     "location": "View3D > Sidebar > Sockets > TIOW Inbox",
     "description": "Imports STLs sent from TIOW-FTRP (Send to Blender) into "
@@ -233,6 +233,11 @@ def rebuild_sockets(part, data, scale, coll):
         for k, v in (s.get("props") or {}).items():
             if isinstance(k, str) and k.startswith(("ws_", "tiow_")) and isinstance(v, (str, int, float)):
                 ob[k] = v
+        cs = [c for c in (s.get("props") or {}).get("kb_connectors") or []
+              if isinstance(c, dict) and c.get("kind") and isinstance(c.get("own_in_socket"), list) and len(c["own_in_socket"]) == 16]
+        if cs:
+            # the printed connectors on this socket (spacer, pauldron guide; 1.17.15): brought in by bring_connectors
+            ob["tiow_connectors"] = json.dumps([{"kind": str(c["kind"]), "m": c["own_in_socket"]} for c in cs])
         ob.parent = part
         ob.matrix_parent_inverse = part.matrix_world.inverted_safe()
         ob.matrix_world = frame @ L
@@ -1013,7 +1018,13 @@ def settle_onto(part, others, direction, sink=0.0, samples=4000, push_out=True,
 
 
 def _remove_part(ob):
-    """Delete a TIOW-imported part with its own socket empties."""
+    """Delete a TIOW-imported part with its own socket empties (and the connectors on them)."""
+    for c in list(ob.children):
+        if c.get("tiow_connector"):
+            me = c.data if c.type == 'MESH' else None
+            bpy.data.objects.remove(c)
+            if me is not None and me.users == 0:
+                bpy.data.meshes.remove(me)
     for c in list(ob.children):
         if c.type == 'EMPTY' and c.get("ws_type") is not None and not \
                 [g for g in c.children if g.type == 'MESH']:
@@ -1447,6 +1458,71 @@ def bring_adaptor(via_sock, prefs, unit, path=None):
     return ad, f", adaptor {nm} added (Next Adaptor swaps it)"
 
 
+CONNECTOR_FILES = {"spacer": ("Bits", "Connectors", "Shoulder Spacer.stl"), "guide": ("Bits", "Connectors", "Pauldron Guide.stl")}
+
+
+def bring_connectors(sock, part, unit=1.0):
+    """The printed connectors a socket carries (1.17.15; Dec 1, Josh: "the arm adaptor doesnt seem to be being placed
+    on the arm"): the shoulder spacer on a torso's Shoulder R / L, the pauldron guide on an arm's Pad R / L. Each is
+    the library Bits/Connectors STL, in its own frame, put at the socket . own_in_socket (the batch it was written
+    from), a left socket's as its mirror image; parented to the host, replacing the one already there. Returns a note."""
+    try:
+        cs = json.loads(sock.get("tiow_connectors") or "[]")
+    except (TypeError, ValueError):
+        cs = []
+    host = sock.parent
+    if not cs or host is None:
+        return ""
+    for c in list(host.children):
+        if c.get("tiow_connector") and c.get("tiow_connector_on") == sock.get("ws_type"):
+            me = c.data if c.type == 'MESH' else None
+            bpy.data.objects.remove(c)
+            if me is not None and me.users == 0:
+                bpy.data.meshes.remove(me)
+    root = _library_root(part.get("tiow_src") or host.get("tiow_src") or "")
+    left = str(sock.get("ws_type") or "").endswith(" L")
+    got = []
+    for c in cs:
+        rel = CONNECTOR_FILES.get(c.get("kind"))
+        p = os.path.join(root, *rel) if root and rel else None
+        if not p or not os.path.isfile(p):
+            continue
+        before = set(bpy.data.objects)
+        with bpy.context.temp_override(**_view3d_override()):
+            bpy.ops.wm.stl_import('EXEC_DEFAULT', filepath=p)
+        new = [o for o in bpy.data.objects if o not in before and o.type == 'MESH']
+        if not new:
+            continue
+        ob = new[0]
+        S = Matrix.Scale(unit, 4)
+        if left:
+            S = S @ Matrix.Scale(-1.0, 4, Vector((1.0, 0.0, 0.0)))
+        ob.data.transform(S)
+        if left:
+            ob.data.flip_normals()
+        ob.data.update()
+        M = _m16(c["m"]).copy()
+        M.translation = M.translation * unit
+        loc, rot, _ = sock.matrix_world.decompose()
+        W = Matrix.LocRotScale(loc, rot, Vector((1.0, 1.0, 1.0))) @ M
+        nm = os.path.splitext(rel[-1])[0]
+        ob.name = f"{nm} ({sock.get('ws_type')}, {host.name})"[:63]
+        ob["tiow_connector"] = str(c.get("kind"))
+        ob["tiow_connector_on"] = str(sock.get("ws_type"))
+        for k in ("tiow_model",):
+            if host.get(k) is not None:
+                ob[k] = host[k]
+        for cl in list(ob.users_collection):
+            cl.objects.unlink(ob)
+        for cl in (host.users_collection or [bpy.context.scene.collection]):
+            cl.objects.link(ob)
+        ob.parent = host
+        ob.matrix_parent_inverse = host.matrix_world.inverted_safe()
+        ob.matrix_world = W
+        got.append(nm.lower())
+    return (", " + " and ".join(got) + " on " + str(sock.get("ws_type"))) if got else ""
+
+
 def auto_snap(part, job, prefs, focus):
     """Snap a freshly imported part onto the selected model. Returns a
     short note for the status line ('' if nothing to do)."""
@@ -1611,6 +1687,11 @@ def auto_snap(part, job, prefs, focus):
     if err:
         return f" - not snapped: {err}"
     note = brought + f", snapped to {sock['ws_type']} on {sock.parent.name if sock.parent else sock.name}" + mirrored + extra
+    for s2 in [sock] + spanned:       # the spacer under an arm, the guide under a pad (1.17.15)
+        try:
+            note += bring_connectors(s2, part, unit)
+        except Exception as exc:      # never let a connector spoil a snap
+            print("[TIOW Inbox] connector failed:", repr(exc))
     if spanned:
         part["tiow_spans"] = json.dumps([s2.name for s2 in spanned])
         note += " (and " + ", ".join(s2["ws_type"] for s2 in spanned) + ")"
@@ -2626,6 +2707,9 @@ def mirrored_sidecar(data, extra_fits=None):
         if s.get("name"):
             s2["name"] = _mirror_name(s["name"])
         s2["matrix"] = _flat(MXM @ _m16(s["matrix"]) @ MXM)
+        for c in ((s2.get("props") or {}).get("kb_connectors") or []):   # the connectors on it (1.17.15) mirror with it
+            if isinstance(c, dict) and isinstance(c.get("own_in_socket"), list) and len(c["own_in_socket"]) == 16:
+                c["own_in_socket"] = _flat(MXM @ _m16(c["own_in_socket"]) @ MXM)
         if isinstance(s.get("points"), list):
             s2["points"] = [[-float(p[0]), float(p[1]), float(p[2])] for p in s["points"]
                             if isinstance(p, list) and len(p) == 3]

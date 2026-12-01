@@ -1,7 +1,7 @@
 {
  "_about": "What is installed on the PC. 'repo': the installed file must equal that repo file (no hash to keep up). 'md5': files that only live on the PC (first 8 of the md5; rewrite with `tools/kb.py record`). Check with `tools/kb.py verify`. Roots: tools/kb.py roots.",
  "versions": {
-  "TIOW Inbox": "1.17.14",
+  "TIOW Inbox": "1.17.15",
   "Kitbash Finalise": "0.3.4",
   "Part Sockets": "6.2.0 (Josh's own, not in the repo)"
  },
@@ -105,7 +105,7 @@
   {
    "root": "lib",
    "path": "_builder/index.json",
-   "md5": "13caf4bd",
+   "md5": "4002af21",
    "note": "6,564 parts; Prepare or an in-place update changes it"
   }
  ]

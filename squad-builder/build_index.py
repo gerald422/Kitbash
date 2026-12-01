@@ -134,6 +134,31 @@ SLOT_FITS = {"Legs": ("Waist", "Flat Waist"), "Arms": ("Shoulder",), "Power Arms
              "Two-Handed Held": ("Hand",), "Hand-less Weapons": ("Grip",), "Bases": ("Base",)}
 
 
+CONNECTORS = {"spacer": r"Bits\Connectors\Shoulder Spacer.stl", "guide": r"Bits\Connectors\Pauldron Guide.stl"}
+# the printed connectors (docs/PLAN.md, Physical connectors): a socket whose props.kb_connectors name one brings it (Dec 1,
+# Josh: "the arm adaptor doesnt seem to be being placed on the arm"). Not picked: listed in the index's "connectors".
+
+
+def connector_entries(lib, pdir, previews, preview_fn, target):
+    out = []
+    for kind, rel in CONNECTORS.items():
+        stl = os.path.join(lib, native(rel))
+        if not os.path.isfile(stl):
+            continue
+        pid = hashlib.sha1(rel.lower().encode("utf-8")).hexdigest()[:12]
+        pv = os.path.join(pdir, pid + ".bin")
+        if previews and (not os.path.isfile(pv) or os.path.getmtime(pv) < os.path.getmtime(stl)):
+            try:
+                V2, T2 = preview_fn(stl, 1.0, target)
+                write_preview(pv, V2, T2)
+            except Exception as exc:
+                print("no preview:", rel, repr(exc))
+        e = {"id": pid, "kind": kind, "path": rel, "name": os.path.splitext(os.path.basename(rel))[0], "type": "Connectors",
+             "fits": {}, "sockets": [], "prev": "previews/" + pid + ".bin" if os.path.isfile(pv) else None}
+        out.append(e)
+    return out
+
+
 CUT_ONLY = "cut_only.json"   # in _builder: {"on": true, "parts": {library path: {"fits": [..], "sockets": [..], "variants": {"name|side": {..}}}}}
 
 
@@ -203,6 +228,10 @@ def part_data(d):
             h = (s.get("props") or {}).get("tiow_holds")
             if h:
                 e["holds"] = str(h)
+            cs = [{"k": str(c["kind"]), "m": flat16(c.get("own_in_socket"))} for c in (s.get("props") or {}).get("kb_connectors") or []
+                  if isinstance(c, dict) and c.get("kind") in CONNECTORS and flat16(c.get("own_in_socket"))]
+            if cs:
+                e["conn"] = cs           # the printed connectors on this socket (Dec 1: spacer, pauldron guide), own -> socket
             out["sockets"].append(e)
     for k in ("noPad", "noHand"):
         if d.get(k):
@@ -334,7 +363,8 @@ def build(lib, budget=1e9, target=6000, previews=True, preview_fn=None):
             joints = json.load(open(lj, encoding="utf-8")).get("joints")
         except (OSError, ValueError):
             joints = None
-    idx = {"version": 1, "built": time.strftime("%Y-%m-%d %H:%M"), "parts": parts, "types": types}
+    idx = {"version": 1, "built": time.strftime("%Y-%m-%d %H:%M"), "parts": parts, "types": types,
+           "connectors": connector_entries(lib, pdir, previews, preview_fn, target)}
     if joints:
         idx["joints"] = joints
     tmp = os.path.join(outdir, "index.json.tmp")

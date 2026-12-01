@@ -83,6 +83,9 @@ def mirrored_sidecar(data, extra_fits=None):
         if s.get("name"):
             s2["name"] = _mirror_name(s["name"])
         s2["matrix"] = _flat(MXM @ _m16(s["matrix"]) @ MXM)
+        for c in ((s2.get("props") or {}).get("kb_connectors") or []):   # the connectors on it (1.17.15) mirror with it
+            if isinstance(c, dict) and isinstance(c.get("own_in_socket"), list) and len(c["own_in_socket"]) == 16:
+                c["own_in_socket"] = _flat(MXM @ _m16(c["own_in_socket"]) @ MXM)
         if isinstance(s.get("points"), list):
             s2["points"] = [[-float(p[0]), float(p[1]), float(p[2])] for p in s["points"]
                             if isinstance(p, list) and len(p) == 3]

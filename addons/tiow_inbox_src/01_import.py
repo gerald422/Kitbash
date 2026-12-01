@@ -106,6 +106,11 @@ def rebuild_sockets(part, data, scale, coll):
         for k, v in (s.get("props") or {}).items():
             if isinstance(k, str) and k.startswith(("ws_", "tiow_")) and isinstance(v, (str, int, float)):
                 ob[k] = v
+        cs = [c for c in (s.get("props") or {}).get("kb_connectors") or []
+              if isinstance(c, dict) and c.get("kind") and isinstance(c.get("own_in_socket"), list) and len(c["own_in_socket"]) == 16]
+        if cs:
+            # the printed connectors on this socket (spacer, pauldron guide; 1.17.15): brought in by bring_connectors
+            ob["tiow_connectors"] = json.dumps([{"kind": str(c["kind"]), "m": c["own_in_socket"]} for c in cs])
         ob.parent = part
         ob.matrix_parent_inverse = part.matrix_world.inverted_safe()
         ob.matrix_world = frame @ L
