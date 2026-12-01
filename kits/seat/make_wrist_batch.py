@@ -33,6 +33,8 @@ COLS = 10
 def label(r):
     s = r.get("share", 0.0)     # sweep results (Nov 30): turn_other is the best other turn's shape share
     guess = "guessed" in r.get("start", "") or "by shape" in r.get("start", "")    # no wrist socket: found by shape
+    if r.get("check_under"):                     # Dec 2 hands: right ones fit 94-100%, wrong ones 56-78% (cross-check)
+        return "%3.0f%%%s" % (100 * s, "  CHECK" if s < r["check_under"] else "")
     if r.get("sweep") == 60:                     # the turn sweep: a turn over 60 deg away fits as well = a plain round wrist
         rnd = r.get("turn_other", 0) > s - 0.03
         how = ("  (round wrist: turn by arm pose, bend %.2f)" % r["bend"]) if "pose_from" in r else "  (round wrist: turn not set by shape)"

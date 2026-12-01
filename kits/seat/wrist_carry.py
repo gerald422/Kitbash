@@ -337,7 +337,11 @@ def main(A):
         # surface in the 2 mm over the adapter's footprint (its top face is z 0, radius 1.72 mm); no cap faces
         global LOCATE_CUTS
         LOCATE_CUTS = dict(CUTS["hand"])            # the larger cuts stay to find the wrist (Dec 2)
+        # Dec 2: his own BBoosty cut, measured on the adapter, runs from 0.9 mm below its top face (the stub inside the
+        # adapter: the real mating surface) to 0.7 mm above, within 1.8 mm of its axis; the 2 mm slab above missed it
         CUTS["hand"] = dict(turn=(-0.1, 2.0, 1.8), shape=(-0.1, 2.0, 1.8))
+        if "--his-region" in A: CUTS["hand"] = dict(turn=(-0.95, 0.75, 1.8), shape=(-0.95, 0.75, 1.8))
+        # (cross-check, 58 placed hands: the slab 44 right, his region 40; Mar Fil 44 of 46 with the slab)
     extra = {}
     if B.opt(A, "--extra"):
         extra = {r["rel"]: r["seat"] for r in json.load(open(B.opt(A, "--extra"), encoding="utf-8")) if r.get("side", "R") == "R"}
