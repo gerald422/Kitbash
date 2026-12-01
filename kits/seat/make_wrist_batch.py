@@ -22,6 +22,7 @@ import bpy
 from mathutils import Vector, Matrix
 import geom as G, batch as B, render as R
 from wrist_carry import C, LIB, MX, sock, mirror_tris
+import wrist_carry as W
 
 SETUP = os.path.expanduser("~/Desktop/mar fil connectors/Hands on the wrist adapter - setup (2026-11-29).blend")
 ARM2B = "Mar Fil - Tacticus/AssaultMarines-V2/Arms/MarFil Assault - Arm 2B R"
@@ -53,15 +54,26 @@ def arm_on_marine(sc, side):
     return sh @ MX @ S["Shoulder L"] @ G.M4(sc["fits"]["Shoulder L"]) @ MX
 
 
+WRIST_ORIGIN = False
+SETTLE_FLAT = False
+
+
 def build(rows, out, kind, title):
     bpy.ops.wm.read_factory_settings(use_empty=True); scn = bpy.context.scene
     with bpy.data.libraries.load(SETUP, link=False) as (fr, to): to.objects = ["Wrist adapter - flat"]
     ad_src = to.objects[0]; Mad = np.array(ad_src.matrix_world); ad_me = ad_src.data
     top = bpy.data.collections.new(title); scn.collection.children.link(top)
-    if kind == "hands": fixed = bpy.data.collections.new("Locked: adapters and Arm 2B R"); scn.collection.children.link(fixed)
+    if kind == "hands": fixed = bpy.data.collections.new("Locked: adapters, Arm 2B R, Chain Sword 1 R outline"); scn.collection.children.link(fixed)
     if kind == "hands":
         d2 = B.sidecar(LIB, ARM2B); arm_me = B.make_mesh("Arm 2B R", B.stl_tris(LIB, ARM2B, d2), np.eye(4)).data
         W2b = C @ np.linalg.inv(sock(d2, "Hand R"))
+        # Dec 1, Josh: "put an outline of the marfil chainsaw on the adaptor so I can see the rotation from that": Chain
+        # Sword 1 R (his written seat) as a light wireframe, drawn in front, so each hand's turn can be set against it
+        dc = B.sidecar(LIB, CS1); Fcs = G.M4(dc["fits"]["Hand R"])
+        tmp = B.make_mesh("cs tmp", B.stl_tris(LIB, CS1, dc), np.eye(4)); scn.collection.objects.link(tmp)
+        dm = tmp.modifiers.new("d", "DECIMATE"); dm.ratio = 0.06
+        ev = tmp.evaluated_get(bpy.context.evaluated_depsgraph_get()); guide_me = bpy.data.meshes.new_from_object(ev)
+        guide_me.name = "Chain Sword 1 R outline"; bpy.data.objects.remove(tmp)
     else:
         dc = B.sidecar(LIB, CS1); cs_me = B.make_mesh("Chain Sword 1 R", B.stl_tris(LIB, CS1, dc), np.eye(4)).data
         Fcs = G.M4(dc["fits"]["Hand R"])
@@ -74,7 +86,12 @@ def build(rows, out, kind, title):
         S = G.M4(r["seat"]); M = off @ C @ (S if kind == "hands" else np.linalg.inv(S))
         nm = os.path.basename(r["rel"]) + (" (L, shown mirrored)" if r["side"] == "L" else "")
         c = bpy.data.collections.new("%02d %s  %s" % (i + 1, nm[:44], label(r))); top.children.link(c)
-        o = B.make_mesh(nm, T, np.eye(4))
+        K = np.eye(4)
+        if kind == "hands" and WRIST_ORIGIN:  # Dec 1, Josh: "if you have found the wrist change the origin before changing the
+            K = C @ S; M = off               # rotation": origin on the found wrist, Z up its axis, so a turn is one Z rotation
+            if SETTLE_FLAT:                  # and settled flat (Josh, Dec 1: "I want them to be settled flat")
+                K = W.settle_flat(T @ K[:3, :3].T + K[:3, 3]) @ K
+        o = B.make_mesh(nm, T, K)
         for cc in o.users_collection: cc.objects.unlink(o)
         if kind == "arms":                    # b files (Nov 30, Josh: the adapter is matched onto each arm, so the arm
             Aw = off @ arm_on_marine(sc, r["side"])          # stays put, as on the marine, and the adapter moves)
@@ -90,12 +107,15 @@ def build(rows, out, kind, title):
             cells.append(([a, o, h], Af)); continue
         c.objects.link(o); o.matrix_world = Matrix(M.tolist()); o.color = YEL
         o["kb_part"] = r["rel"]; o["kb_side"] = r["side"]; o["kb_cell"] = list(off[:3, 3]); o["kb_seated"] = G.flat16(M)
-        o["kb_share"] = r.get("share", 0.0); o["kb_type"] = r.get("type", ""); o["kb_kind"] = kind
+        o["kb_share"] = r.get("share", 0.0); o["kb_type"] = r.get("type", ""); o["kb_kind"] = kind; o["kb_K"] = G.flat16(K)
         a = bpy.data.objects.new("adapter %02d" % (i + 1), ad_me); fixed.objects.link(a); a.matrix_world = Matrix((off @ Mad).tolist())
         a.color = BLUE; a.hide_select = True; show = [o, a]
         if kind == "hands":
             h = bpy.data.objects.new("Arm 2B R %02d" % (i + 1), arm_me); fixed.objects.link(h); h.matrix_world = Matrix((off @ W2b).tolist())
             h.color = GREY; h.hide_select = True; show.append(h)
+            g = bpy.data.objects.new("Mar Fil Chain Sword 1 R outline %02d" % (i + 1), guide_me); fixed.objects.link(g)
+            g.matrix_world = Matrix((off @ C @ Fcs).tolist()); g.display_type = "WIRE"; g.show_in_front = True
+            g.color = PURPLE; g.hide_select = True; g.hide_render = False; show.append(g)
         else:                                 # a reference hand on the adapter (purple), so the arm's turn shows
             h = bpy.data.objects.new("Chain Sword 1 R %02d" % (i + 1), cs_me); fixed.objects.link(h); h.matrix_world = Matrix((off @ C @ Fcs).tolist())
             h.color = PURPLE; h.hide_select = True; show.append(h)
@@ -109,6 +129,7 @@ def build(rows, out, kind, title):
     cam = R.setup(300); sc_ = bpy.context.scene; tiles = []
     for o in sc_.objects:
         if o.type == 'MESH': o.hide_render = True
+        if o.display_type == 'WIRE': o.show_in_front = False   # the guide: in the file a wire in front; on the sheet behind
     for show, off in cells:
         for o in show: o.hide_render = False
         bpy.context.view_layer.update()
@@ -134,6 +155,7 @@ def build(rows, out, kind, title):
 def main(A):
     res, outdir, kind = A[0], A[1], B.opt(A, "--kind"); size = int(B.opt(A, "--size", "50")); start = int(B.opt(A, "--start", "1"))
     only = B.opt(A, "--only")                         # build just this batch number (parallel builds)
+    global WRIST_ORIGIN, SETTLE_FLAT; WRIST_ORIGIN = "--wrist-origin" in A; SETTLE_FLAT = "--settle-flat" in A
     rows = [r for r in json.load(open(res, encoding="utf-8")) if "seat" in r]
     rows.sort(key=lambda r: (r["rel"].split("/")[0], os.path.dirname(r["rel"]), r["side"], os.path.basename(r["rel"])))
     os.makedirs(outdir, exist_ok=True)

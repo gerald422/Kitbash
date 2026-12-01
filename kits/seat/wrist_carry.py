@@ -85,6 +85,11 @@ def examples(rng, extra=None):
         cuts = dict(CUTS[kind])
         if kind == "hand" and LOCATE_CUTS: cuts.update({k + "L": v for k, v in LOCATE_CUTS.items()})
         for cut, (z0, z1, rr) in cuts.items():
+            if kind == "hand" and BOOL_CUT and cut in ("turn", "shape"):
+                if "cut_tris" not in e: e["cut_closed"], e["cut_tris"] = bool_cut(Ta, *BOOL_CUT)
+                Tc = e["cut_tris"]
+                P = dense(Tc, 3000 if cut.startswith("turn") else 2000, rng)
+                Mi = np.linalg.inv(Mo); e[cut] = P @ Mi[:3, :3].T + Mi[:3, 3]; continue
             sel = (cen[:, 2] >= z0) & (cen[:, 2] <= z1) & (r <= rr)
             P = dense(Ta[sel], 3000 if cut.startswith("turn") else 2000, rng)     # in the adapter frame
             Mi = np.linalg.inv(Mo); e[cut] = P @ Mi[:3, :3].T + Mi[:3, 3]            # back in its own coordinates
@@ -94,6 +99,61 @@ def examples(rng, extra=None):
             e["sh"] = np.linalg.inv(G.M4(F))[:3, 3]; e["elbow"] = elbow_angle(np.linalg.inv(Mo), e["sh"])
         ex.append(e); print("example %-5s %-60s cuts %d / %d tris" % (kind, rel[-60:], len(e["turn"]), len(e["shape"])), flush=True)
     return ex
+
+
+BOOL_CUT = None         # (z0, z1): hand cuts as a Boolean intersect with the adapter's own outline (Dec 1)
+ADAPTER_SETUP = os.path.expanduser("~/Desktop/mar fil connectors/Hands on the wrist adapter - setup (2026-11-29).blend")
+_HULL = None
+
+
+def adapter_outline():
+    """the wrist adapter's outline seen down its axis (convex: a disc with one flat), in the adapter frame, as inward
+    half-planes (n, d): n . xy + d >= 0 inside"""
+    global _HULL
+    if _HULL is None:
+        with bpy.data.libraries.load(ADAPTER_SETUP, link=False) as (_fr, to): to.objects = ["Wrist adapter - flat"]
+        o = to.objects[0]; Mw = np.array(o.matrix_world)
+        V = np.array([v.co for v in o.data.vertices]) @ Mw[:3, :3].T + Mw[:3, 3]
+        P = sorted(map(tuple, np.round(V[:, :2], 5)))
+        def cr(a, b, c): return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+        lo, up = [], []
+        for p in P:
+            while len(lo) >= 2 and cr(lo[-2], lo[-1], p) <= 1e-9: lo.pop()
+            lo.append(p)
+        for p in reversed(P):
+            while len(up) >= 2 and cr(up[-2], up[-1], p) <= 1e-9: up.pop()
+            up.append(p)
+        H = np.array(lo[:-1] + up[:-1])                        # counter-clockwise
+        E = np.roll(H, -1, 0) - H; n = np.stack([-E[:, 1], E[:, 0]], 1); n /= np.linalg.norm(n, axis=1)[:, None]
+        _HULL = (n, -(n * H).sum(1), H)
+    return _HULL
+
+
+def bool_cut(Ta, z0, z1):
+    """Blender's Boolean INTERSECT (Exact) of the hand (triangles in the adapter frame) with the adapter's outline made
+    a prism from z0 to z1 (Josh, Dec 1: "do it as a boolean please so that its a clean shape"; his BBoosty cut ran
+    -0.95..0.75: a small slice, just the mating face and what sets the turn). -> (the closed cut, its faces that are
+    the hand's own surface: the cap faces are the cutter's, so they are left out of the match)"""
+    import bmesh
+    n, d, H = adapter_outline()
+    bm = bmesh.new(); lo = [bm.verts.new((x, y, z0)) for x, y in H]; hi = [bm.verts.new((x, y, z1)) for x, y in H]
+    bm.faces.new(lo[::-1]); bm.faces.new(hi)
+    for i in range(len(H)): j = (i + 1) % len(H); bm.faces.new((lo[i], lo[j], hi[j], hi[i]))
+    me = bpy.data.meshes.new("kb cutter"); bm.to_mesh(me); bm.free()
+    pr = bpy.data.objects.new("kb cutter", me); bpy.context.scene.collection.objects.link(pr)
+    rmax = np.linalg.norm(H, axis=1).max() + 1.0; lo_, hi_ = Ta.min(1), Ta.max(1)        # only the hand near the cutter
+    near = (hi_[:, 2] >= z0 - 1) & (lo_[:, 2] <= z1 + 1) & (np.abs(Ta.mean(1)[:, :2]).max(1) <= rmax + 2)
+    o = B.make_mesh("kb hand", Ta[near], np.eye(4)); bpy.context.scene.collection.objects.link(o)
+    m = o.modifiers.new("b", "BOOLEAN"); m.operation = "INTERSECT"; m.solver = "EXACT"; m.object = pr
+    m.use_hole_tolerant = True                                                               # the crop leaves it open
+    ev = o.evaluated_get(bpy.context.evaluated_depsgraph_get()); mm = ev.to_mesh(); mm.calc_loop_triangles()
+    V = np.array([v.co for v in mm.vertices]).reshape(-1, 3)
+    Tb = np.array([[V[i] for i in t.vertices] for t in mm.loop_triangles]).reshape(-1, 3, 3)
+    ev.to_mesh_clear(); hm, pm = o.data, pr.data
+    bpy.data.objects.remove(o); bpy.data.objects.remove(pr); bpy.data.meshes.remove(hm); bpy.data.meshes.remove(pm)
+    if not len(Tb): return Tb, Tb
+    hb = tri_bvh(Ta[near]); on = np.array([G.near_d(hb, c, 1.0, 1.0) < 0.005 for c in Tb.mean(1)])
+    return Tb, Tb[on]
 
 
 STARTS = None
@@ -233,7 +293,36 @@ def quick_score(e, bvh, Mi, step=30):
     return best_
 
 
-def best_hand(pool, bvh, wrist_t, starts, rel, skip=None, top=3):
+def _closed_pts(Tc, n=1500, seed=5):
+    return dense(Tc, n, np.random.default_rng(seed)) if len(Tc) else np.zeros((0, 3))
+
+
+def slice_match(e, T, Mt):
+    """the clean-shape check (Josh, Dec 1): the target cut with the same Boolean cutter where Mt (target own -> adapter)
+    puts it, against the example's closed slice; share of each within TOL of the other, the smaller. A wrong place or
+    turn gives a slice of another shape (a blade, a pommel), so it scores low both ways, not just one."""
+    if "cc_pts" not in e:
+        e["cc_pts"] = _closed_pts(e["cut_closed"]); e["cc_bvh"] = tri_bvh(e["cut_closed"])
+    Ta = T @ Mt[:3, :3].T + Mt[:3, 3]
+    Tc, _on = bool_cut(Ta, *BOOL_CUT)
+    if not len(Tc) or not len(e["cc_pts"]): return 0.0
+    a = np.mean([G.near_d(e["cc_bvh"], q, 1.0, 1.0) < TOL for q in _closed_pts(Tc, 800)])
+    if a < 0.3: return float(a)
+    b = np.mean([G.near_d(tri_bvh(Tc), q, 1.0, 1.0) < TOL for q in e["cc_pts"][::2]])
+    return float(min(a, b))
+
+
+def slice_sweep(e, T, Mt0):
+    """turn the target about the adapter axis every 10 deg, then 2 deg about the best: -> (best two-way share, Mt)"""
+    def rz(a): R = np.eye(4); R[:3, :3] = G.rot((0, 0, 1), a); return R
+    res = [(slice_match(e, T, rz(a) @ Mt0), a) for a in range(0, 360, 10)]
+    s0, a0 = max(res)
+    res = [(s0, a0)] + [(slice_match(e, T, rz(a0 + d) @ Mt0), a0 + d) for d in (-6, -4, -2, 2, 4, 6)]
+    s1, a1 = max(res)
+    return s1, rz(a1) @ Mt0
+
+
+def best_hand(pool, bvh, wrist_t, starts, rel, skip=None, top=3, T=None):
     """hands with many examples (Dec 2): find the stub once (full place, over the start grid, with the maker's first
     example and with Chain Sword 1 R), then every example gets a cheap look from there; the best `top` (and the best two
     of the maker) get the full turn sweep. A nearer example (same maker) wins unless another is 0.10 better."""
@@ -247,6 +336,7 @@ def best_hand(pool, bvh, wrist_t, starts, rel, skip=None, top=3):
             el = dict(e, turn=e["turnL"], shape=e["shapeL"])                            # (wrist stub + fist bottom), then
             got.append((place_from(e, bvh, place(el, bvh, wrist_t, None, starts)[3]), e))   # turned with the small one
     # Dec 2 cross-check: each way gets some right that the other misses; the better fit (shape share) is the right one
+    seeds_got = list(got)
     (r0, e0) = max(got, key=lambda g: g[0][0]); At = r0[3] @ np.linalg.inv(e0["Mo"])     # the target's adapter (own)
     got = [max((g for g in got if g[1] is e), key=lambda g: g[0][0]) for e in seeds]
     q = sorted(((quick_score(e, bvh, At @ e["Mo"]), e) for e in pool if e not in [g[1] for g in got]), key=lambda x: -x[0])
@@ -255,10 +345,70 @@ def best_hand(pool, bvh, wrist_t, starts, rel, skip=None, top=3):
         if e in [g[1] for g in got]: continue
         got.append((place_from(e, bvh, At @ e["Mo"]), e))
     got.sort(key=lambda g: -g[0][0])
+    if BOOL_CUT and T is not None:          # Dec 1: judge each candidate by the clean closed slices, both ways
+        # (--two-way: ~400 Booleans a hand; Josh: "I don't think it scales", so off by default)
+        cand = []
+        for (sh_, st_, oth_, M_, _i), e_ in got[:6] + seeds_got:
+            sc, Mt = slice_sweep(e_, T, e_["Mo"] @ np.linalg.inv(M_)); cand.append((sc, Mt, e_, sh_))
+        cand.sort(key=lambda c: -c[0]); sc, Mt, e_, sh_ = cand[0]
+        return dict(type=e_["rel"], share=sc, one_way=sh_, turn=sc, turn_other=0.0, second=cand[1][0] if len(cand) > 1 else 0.0,
+                    seat=np.linalg.inv(C) @ Mt)
     kin = [g for g in got if maker(g[1]["rel"]) == maker(rel)]
     if kin and kin[0] is not got[0] and got[0][0][0] < kin[0][0][0] + 0.10: got.remove(kin[0]); got.insert(0, kin[0])
     (share, st, oth, M, info), e = got[0]
     return dict(type=e["rel"], share=share, turn=st, turn_other=oth, second=got[1][0][0] if len(got) > 1 else 0.0, seat=seat_of(e, M))
+
+
+def end_face(Ta, zlo=-1.2, zhi=1.2, r=2.6):
+    """the wrist's flat end in the adapter frame: the downward faces near the axis, about the adapter top ->
+    (area-weighted normal, centre, area mm2) or None"""
+    c = Ta.mean(1); N = np.cross(Ta[:, 1] - Ta[:, 0], Ta[:, 2] - Ta[:, 0]); A = np.linalg.norm(N, axis=1) / 2
+    n = N / np.maximum(2 * A, 1e-12)[:, None]
+    sel = (c[:, 2] > zlo) & (c[:, 2] < zhi) & (np.linalg.norm(c[:, :2], axis=1) < r) & (n[:, 2] < -0.7)
+    if A[sel].sum() < 0.5: return None
+    w = A[sel]; nn = (n[sel] * w[:, None]).sum(0); nn /= np.linalg.norm(nn)
+    for _ in range(3):                             # the flat patch only: faces within 12 deg of the main direction (a
+        keep = sel & (n @ nn > np.cos(np.radians(12)))    # held helmet's curved underside no longer pulls it about)
+        if A[keep].sum() < 0.3: break
+        sel = keep; w = A[sel]; nn = (n[sel] * w[:, None]).sum(0); nn /= np.linalg.norm(nn)
+    return nn, (c[sel] * w[:, None]).sum(0) / w.sum(), float(w.sum())
+
+
+def settle_flat(Ta, rounds=5):
+    """settle_flat_once repeated: after a tilt a few other triangles count as the end face, so settle again until it
+    stops moving (under 0.05 deg)"""
+    M = np.eye(4); best = (9e9, M)
+    for _ in range(rounds + 3):                    # a few hands flip between two sets of end triangles: keep the pose
+        Tm = Ta @ M[:3, :3].T + M[:3, 3]; f = end_face(Tm)                   # whose own end face is flattest
+        if f is None: break
+        t = float(np.degrees(np.arccos(np.clip(-f[0][2], -1, 1))))
+        if t < best[0]: best = (t, M)
+        if t < 0.05: break
+        M = settle_flat_once(Tm) @ M
+    return best[1]
+
+
+def settle_flat_once(Ta):
+    """Josh (Dec 1): after the turn, the hand is settled flat onto the wrist: its end face flush with the adapter top.
+    The hand is tilted about the face's own centre (so it keeps its height, ~0.15 mm over the top as he had them) until
+    the face points straight down. A turn about the adapter's Z afterwards keeps it flat. -> 4x4 in the adapter frame
+    (identity if no end face is found)."""
+    f = end_face(Ta)
+    if f is None: return np.eye(4)
+    a, b = f[0], np.array([0, 0, -1.0]); v = np.cross(a, b); s_ = np.linalg.norm(v); c_ = a @ b
+    R = np.eye(3)
+    if s_ > 1e-9:
+        K = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]]); R = np.eye(3) + K + K @ K * ((1 - c_) / s_ ** 2)
+    M = np.eye(4); M[:3, :3] = R; M[:3, 3] = f[1] - R @ f[1]; return M
+
+
+def wrist_err(F, Ft):
+    """a hand fit against the true one, at the wrist (Dec 1: "off" at the part's origin made a right wrist turned on a
+    long sword read 100 mm out): -> (mm between the two adapter centres on the part, tilt of the axis, turn about it)"""
+    A1, A2 = np.linalg.inv(C @ F), np.linalg.inv(C @ Ft)
+    R = A2[:3, :3].T @ A1[:3, :3]
+    return (float(np.linalg.norm(A1[:3, 3] - A2[:3, 3])), float(np.degrees(np.arccos(np.clip(A1[:3, 2] @ A2[:3, 2], -1, 1)))),
+            float(np.degrees(np.arctan2(R[1, 0], R[0, 0]))))
 
 
 def seat_of(e, M):
@@ -342,6 +492,9 @@ def main(A):
         CUTS["hand"] = dict(turn=(-0.1, 2.0, 1.8), shape=(-0.1, 2.0, 1.8))
         if "--his-region" in A: CUTS["hand"] = dict(turn=(-0.95, 0.75, 1.8), shape=(-0.95, 0.75, 1.8))
         # (cross-check, 58 placed hands: the slab 44 right, his region 40; Mar Fil 44 of 46 with the slab)
+    if B.opt(A, "--bool-cut"):     # Dec 1: the cut as an intersect with the adapter's outline, z0,z1 (adapter frame)
+        global BOOL_CUT
+        BOOL_CUT = tuple(float(x) for x in B.opt(A, "--bool-cut").split(","))
     extra = {}
     if B.opt(A, "--extra"):
         extra = {r["rel"]: r["seat"] for r in json.load(open(B.opt(A, "--extra"), encoding="utf-8")) if r.get("side", "R") == "R"}
@@ -349,13 +502,17 @@ def main(A):
     if "--val-hands" in A:          # each hand example predicted from the others, as a real run finds it (old wrist
         part = [int(x) for x in B.opt(A, "--part", "0/1").split("/")]    # point + start grid)
         hp = [e for e in pool if e["kind"] == "hand"]
-        for e in hp[part[0]::part[1]]:
+        only = [x.strip().lower() for x in (B.opt(A, "--val-only") or "").split(",") if x.strip()]
+        todo = [e for e in hp if not only or any(o in e["rel"].lower() for o in only)]; saved = []
+        for e in todo[part[0]::part[1]]:
             d = B.sidecar(LIB, e["rel"]); w, how = wrist_point("hands", d, e["T"], "R")
             if w is None: w = e["wrist"]
-            r = best_hand(hp, tri_bvh(e["T"]), w, hand_starts(e["T"], w), e["rel"], skip=e)
-            o = G.off(r["seat"], seat_of(e, np.eye(4)))
-            print("VALH %-50s from %-46s shape %3.0f%% (other turn %3.0f%%)  off %5.2f mm %5.1f deg"
-                  % (os.path.basename(e["rel"])[:50], os.path.basename(r["type"])[:46], 100 * r["share"], 100 * r["turn_other"], *o), flush=True)
+            r = best_hand(hp, tri_bvh(e["T"]), w, hand_starts(e["T"], w), e["rel"], skip=e, T=e["T"] if "--two-way" in A else None)
+            saved.append(dict(rel=e["rel"], type=r["type"], share=r["share"], seat=G.flat16(r["seat"]), truth=G.flat16(seat_of(e, np.eye(4)))))
+            json.dump(saved, open(os.path.join(outdir, "valh_part%d.json" % part[0]), "w"), indent=1)
+            ww = wrist_err(r["seat"], seat_of(e, np.eye(4)))     # Dec 1: judged at the wrist, not at the part's origin
+            print("VALH %-50s from %-46s shape %3.0f%% (other %3.0f%%, one way %3.0f%%)  wrist %5.2f mm, tilt %4.1f, turn %6.1f deg"
+                  % (os.path.basename(e["rel"])[:50], os.path.basename(r["type"])[:46], 100 * r["share"], 100 * r.get("second", 0), 100 * r.get("one_way", r["share"]), *ww), flush=True)
         print("DONE val", flush=True)
     global POSE_TIE
     pose = "--pose" in A or "--pose-all" in A          # the arm-pose rule on round wrists (Josh, Nov 30)
@@ -379,14 +536,18 @@ def main(A):
             try:
                 d = B.sidecar(LIB, rel); T = B.stl_tris(LIB, rel, d); Tp = T if side == "R" else mirror_tris(T)
                 w, how = wrist_point(kind, d, T, side)
+                whole = None
+                if w is None and kind == "hands" and "--whole-part" in A:     # Dec 1: no old fit, no round wrist flat
+                    w = Tp.reshape(-1, 3).mean(0); how = "whole part (no fit, no wrist flat)"  # (held helmets): start the
+                    whole = start_grid(Tp, w, r=1e4, step=4.0)                  # slice everywhere on the part, 4 mm apart
                 if w is None: res.append(dict(rel=rel, side=side, skip=how)); continue
                 sh = None
                 if pose and kind == "arms":
                     F = (d.get("fits") or {}).get("Shoulder " + side)
                     if F is not None: sh = np.linalg.inv(G.M4(F))[:3, 3] * (np.array([-1.0, 1, 1]) if side == "L" else 1)
-                st_ = hand_starts(Tp, w) if kind == "hands" else None   # a hand's old wrist point can be 8 mm off its stub
+                st_ = (whole if whole is not None else hand_starts(Tp, w)) if kind == "hands" else None   # a hand's old wrist point can be 8 mm off its stub
                 if kind == "hands" and extra:
-                    r = best_hand([e for e in pool if e["kind"] == ek], tri_bvh(Tp), w, st_, rel)
+                    r = best_hand([e for e in pool if e["kind"] == ek], tri_bvh(Tp), w, st_, rel, T=Tp if "--two-way" in A else None)
                 else:
                     r = best([e for e in pool if e["kind"] == ek], (tags.get(rel) or {}).get("fitting", "?"), tri_bvh(Tp), w, rel=rel, sh=sh, starts=st_)
                 res.append(dict(rel=rel, side=side, start=how, type=r["type"], share=round(r["share"], 3), turn=round(r["turn"], 3),

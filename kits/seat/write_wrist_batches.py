@@ -11,7 +11,8 @@ was built; moved parts are listed):
 - --drop-old-left: a right hand's own top-level Hand L fit (the old hand rule, notes 185) is removed, so TIOW mirrors
   the part for the left hand (Josh to decide; off by default).
 Exact, notes, kb_josh (his file) like write_adapter_seats.py. Backs up first; the repo mirror kept in step.
---check: nothing written; prints the moves and the old -> new differences."""
+--check: nothing written; prints the moves and the old -> new differences.
+--settle-flat (Dec 1): each hand's wrist end face made flush with the adapter top after his turn (listed)."""
 import os, sys, json, time
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -19,11 +20,12 @@ for p in (REPO, HERE, os.path.join(REPO, "kits", "connectors")): sys.path.insert
 import bpy
 import geom as G, batch as B
 from kb import sidecar as SC
-from wrist_carry import C, LIB, MX
+from wrist_carry import C, LIB, MX, settle_flat, mirror_tris
 
 
 def main(A):
     files = [a for a in A if a.endswith(".blend")]; check = "--check" in A; drop_left = "--drop-old-left" in A
+    settle = "--settle-flat" in A; settled = []
     olds, new, W_, moved = {}, {}, [], []
     def get(rel):
         if rel not in olds: olds[rel] = SC.load(B.lp(os.path.join(LIB, rel + SC.SUFFIX))); new[rel] = {}
@@ -44,7 +46,12 @@ def main(A):
             if kind == "arm_adapter":                 # b files: the arm is locked, he moves the adapter on its wrist
                 A_ = mw @ np.linalg.inv(G.M4(o["kb_mad"])); X = np.linalg.inv(G.M4(o["kb_arm_world"])) @ A_ @ C; kind = "arms"
             else:
-                L = np.linalg.inv(off) @ mw
+                L = np.linalg.inv(off) @ mw @ (G.M4(o["kb_K"]) if "kb_K" in o else np.eye(4))   # mesh stored as K . own (wrist origin)
+                if kind == "hands" and settle:         # Dec 1, Josh: "I want them to be settled flat": his turn kept,
+                    Tp = B.stl_tris(LIB, rel, B.sidecar(LIB, rel))              # the end face made flush with the adapter top
+                    if side == "L": Tp = mirror_tris(Tp)
+                    Fs = settle_flat(Tp @ L[:3, :3].T + L[:3, 3]); L = Fs @ L
+                    if G.ang(Fs, np.eye(4)) > 0.5: settled.append("%-50s settled flat: %.1f deg" % (o.name[:50], G.ang(Fs, np.eye(4))))
                 X = np.linalg.inv(C) @ L if kind == "hands" else np.linalg.inv(L) @ C        # fit (hand) / socket (arm)
             d, nw = get(rel); stem = d.get("part") or os.path.basename(rel)
             props = {"tiow_from": tag, "kb_josh": os.path.basename(f), "kb_adapter": "flat wrist adapter frame"}
@@ -90,6 +97,7 @@ def main(A):
         if p: raise SystemExit("%s: %s" % (rel, p))
         out[rel] = merged
     print("\n".join(W_)); print("\nMOVED by Josh: %d\n%s" % (len(moved), "\n".join(moved)), flush=True)
+    if settle: print("\nSETTLED FLAT: %d\n%s" % (len(settled), "\n".join(settled)), flush=True)
     if check: print("\n--check: nothing written (%d sidecars)" % len(out)); return
     bk = os.path.join(LIB, "_backups", "wrist batches %s" % time.strftime("%Y-%m-%d %H%M"), "before", "lib")
     for rel in out:
